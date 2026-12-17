@@ -56,8 +56,7 @@ async function checkArticles() {
           !element.querySelector('[aria-busy="true"]'), await host.elementHandle());
         const names = await tabs.allTextContents();
         if (frameworks.some(name => !names.includes(name))) errors.push(route + ' ' + key + ' has ' + names.join(', '));
-        const controls = await host.locator('[aria-label="Source file"]').count();
-        if (!controls) errors.push(route + ' ' + key + ' has no file selector');
+        await host.locator('[aria-label="Source file"]').first().waitFor({ state: 'attached' });
         if (await host.getByText(/Source could not be loaded|The example could not load|Preview could not start|The interactive demo could not load/).count())
           errors.push(route + ' ' + key + ' failed to load');
         if (key === 'component' && !await host.locator('.docs-component:not([inert])').count())
