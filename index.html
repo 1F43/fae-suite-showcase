@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Provides the landing-page host and loads the suite showcase entry point. -->
+
+<html lang="en" data-mode="system">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore the FAE Suite libraries, try working examples and find installation guides.">
+  <title>FAE Suite</title>
+  <link rel="icon" href="./src/showcase-logo.svg">
+  <script>
+    try {
+      const mode = localStorage.getItem('docs:/:mode');
+      if (mode) document.documentElement.dataset.mode = mode;
+    } catch {}
+    const selected = document.documentElement.dataset.mode;
+    if (selected === 'light' || (selected === 'system' && matchMedia('(prefers-color-scheme: light)').matches))
+      document.documentElement.classList.add('light-theme');
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="docs-header">
+    <div class="mast-inner docs-header-inner">
+      <strong class="brand"><img src="./src/showcase-logo.svg" alt=""><a href="/">FAE Suite</a></strong>
+      <div class="libraries"></div>
+      <div class="mast-actions">
+        <div class="theme-switch"></div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="suite-home"></main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

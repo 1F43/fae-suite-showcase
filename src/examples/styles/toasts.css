@@ -1,0 +1,14 @@
+/** Controls layout and spacing for toasts. */
+
+.example-surface .notification-toast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "icon title close" ". body action";
+  row-gap: var(--card-gap);
+}
+.example-surface .notification-toast-content { display: contents; }
+.example-surface .notification-toast-icon { grid-area: icon; }
+.example-surface .notification-toast-heading { grid-area: title; }
+.example-surface .notification-toast-close { grid-area: close; justify-self: end; }
+.example-surface .notification-toast-details { grid-area: body; margin: 0; align-self: center; }
+.example-surface .notification-toast-action { grid-area: action; max-inline-size: none; justify-self: end; }

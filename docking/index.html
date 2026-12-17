@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Provides the browser entry page for the Docking showcase. -->
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Docking</title>
+    <script type="module">
+      const params = new URLSearchParams(location.search);
+      location.replace(params.has('preset') || params.has('embed')
+        ? './playground.html' + location.search
+        : './docking/');
+    </script>
+  </head>
+  <body><a href="./docking/">Open Docking documentation</a></body>
+</html>

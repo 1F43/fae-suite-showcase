@@ -1,0 +1,72 @@
+{
+  "name": "fae-suite-showcase",
+  "private": true,
+  "description": "Documentation, interactive examples and playgrounds for the component libraries.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1F43/fae-suite-showcase.git"
+  },
+  "homepage": "https://github.com/1F43/fae-suite-showcase#readme",
+  "bugs": {
+    "url": "https://github.com/1F43/fae-suite-showcase/issues"
+  },
+  "keywords": [
+    "documentation",
+    "component-library",
+    "examples",
+    "typescript"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check:packages": "node check-packages.mjs",
+    "check": "node check.mjs && node --test test/advanced.test.mjs",
+    "check:examples": "node check-examples.mjs",
+    "check:browser": "node check-browser.mjs",
+    "test:browser": "node --test test/libraries.browser.test.mjs",
+    "preview": "node preview.mjs",
+    "dev": "node build.mjs && node preview.mjs",
+    "check:source": "node scripts/check-source.mjs",
+    "prebuild": "node scripts/check-source.mjs",
+    "check:bundles": "node check-bundles.mjs",
+    "demo:charts": "docs dev charts --port 4399",
+    "build:charts": "docs build charts",
+    "demo:timer": "docs dev docs/pocket-timer",
+    "build:timer": "docs build docs/pocket-timer",
+    "check:timer": "docs check docs/pocket-timer",
+    "preview:timer": "docs preview docs/pocket-timer"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@angular/compiler": "20.3.36",
+    "@angular/core": "20.3.36",
+    "@angular/platform-browser": "20.3.36",
+    "@fae-suite/core": "0.1.0",
+    "@fae-suite/ui": "0.1.0",
+    "@fae-suite/docking": "0.1.0",
+    "@fae-suite/docs": "0.1.0",
+    "@fae-suite/grid": "0.1.0",
+    "@fae-suite/charts-cartesian": "0.1.0",
+    "@fae-suite/charts-core": "0.1.0",
+    "@fae-suite/charts-spatial": "0.1.0",
+    "fflate": "^0.8.3",
+    "jspdf": "^4.2.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "vue": "3.5.47"
+  },
+  "devDependencies": {
+    "@angular/compiler-cli": "20.3.36",
+    "@babel/core": "7.29.7",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.65.2",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  },
+  "version": "0.1.0"
+}

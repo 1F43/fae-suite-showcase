@@ -1,0 +1,9 @@
+/** Controls surface appearance and spacing for type table. */
+
+.example-surface .compact-preview:has(.ui-type-table-frame) {
+  inline-size: 100%;
+  justify-items: stretch;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}

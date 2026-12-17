@@ -1,0 +1,89 @@
+/** Connects declarative Web Component examples to the preview runtime. */
+
+function connectExample(host: HTMLElement) {
+  const find = createFinder(host);
+  let pending = false;
+  const read = createModel(() => {
+    if (pending) return;
+    pending = true;
+    queueMicrotask(() => { pending = false; paint(); });
+  }, find);
+
+  type Scope = Record<string, unknown>;
+  type Binding = (view: ReturnType<typeof read>, scope: Scope, event?: Event) => unknown;
+  const bind: Record<string, Binding> = WEB_BINDINGS;
+  type Update = (view: ReturnType<typeof read>, apply: (() => void)[]) => void;
+
+  function connect(node: Node, scope: Scope): Update {
+    if (!(node instanceof HTMLElement)) return () => {};
+    const actions: Update[] = [];
+    if (node instanceof HTMLTemplateElement) {
+      const conditional = node.dataset.if;
+      const expression = conditional ?? node.dataset.each!;
+      const records = new Map<unknown, { nodes: Node[]; updates: Update[]; scope: Scope }>();
+      actions.push((view, apply) => {
+        const value = bind[expression](view, scope);
+        const list = conditional !== undefined ? (value ? [true] : []) : value as unknown[];
+        const retained = new Set();
+        let after: Node = node;
+        for (const item of list) {
+          const itemScope = node.dataset.item ? { ...scope, [node.dataset.item]: item } : scope;
+          const key = node.dataset.key !== undefined ? bind[node.dataset.key](view, itemScope) : item;
+          retained.add(key);
+          let instance = records.get(key);
+          if (!instance) {
+            const nodes = [...node.content.cloneNode(true).childNodes];
+            const local = { ...itemScope };
+            instance = { nodes, scope: local, updates: nodes.map(child => connect(child, local)) };
+            records.set(key, instance);
+          }
+          Object.assign(instance.scope, itemScope);
+          for (const child of instance.nodes) {
+            if (after.nextSibling !== child) after.parentNode!.insertBefore(child, after.nextSibling);
+            after = child;
+          }
+          for (const update of instance.updates) update(view, apply);
+        }
+        for (const [key, instance] of records) {
+          if (!retained.has(key)) {
+            for (const child of instance.nodes) child.parentNode?.removeChild(child);
+            records.delete(key);
+          }
+        }
+      });
+    } else {
+      for (const { name, value } of [...node.attributes]) {
+        const readBinding = bind[value];
+        if (name === 'data-settings' || name === 'data-options') {
+          actions.push((view, apply) => apply.push(() => {
+            (node as HTMLElement & Record<string, unknown>)[name.slice(5)] = readBinding(view, scope);
+          }));
+        } else if (name === 'data-text' || name === 'data-text-content') {
+          actions.push(view => { node.textContent = String(readBinding(view, scope) ?? ''); });
+        } else if (name.startsWith('data-on-')) {
+          node.addEventListener(name.slice(8), event => readBinding(read(), scope, event));
+        } else if (name.startsWith('data-bind-')) {
+          const attribute = name.slice(10);
+          actions.push(view => {
+            const result = readBinding(view, scope);
+            if (attribute === 'style') Object.assign(node.style, result);
+            else if (typeof result === 'boolean' && !/^(aria|data)-/.test(attribute)) node.toggleAttribute(attribute, result);
+            else if (result == null) node.removeAttribute(attribute);
+            else node.setAttribute(attribute, String(result));
+          });
+        }
+      }
+      if (node.childNodes.length) actions.push(...[...node.childNodes].map(child => connect(child, scope)));
+    }
+    return (view, apply) => { for (const action of actions) action(view, apply); };
+  }
+
+  const update = connect(host, {});
+  function paint() {
+    const apply: (() => void)[] = [];
+    update(read(), apply);
+    for (const action of apply) action();
+  }
+  paint();
+  paint();
+}

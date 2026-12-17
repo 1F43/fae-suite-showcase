@@ -1,0 +1,23 @@
+<!-- Supplies the grid mark used in the showcase product navigation. -->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Grid">
+  <title>Grid</title>
+  <style>
+    .base { fill: #5540C3; }
+    .accent { fill: #947DF5; }
+    .text-fill { fill: #211D32; }
+    @media (prefers-color-scheme: dark) {
+      .base { fill: #7961EF; }
+      .accent { fill: #B5A4FF; }
+      .text-fill { fill: #F1EFFF; }
+    }
+  </style>
+  <g>
+    <rect x="8" y="8" width="16" height="13.5" rx="4" class="base"/>
+    <rect x="8" y="25.25" width="16" height="13.5" rx="4" class="accent"/>
+    <rect x="8" y="42.5" width="16" height="13.5" rx="4" class="base"/>
+    <rect x="28.5" y="8" width="27.5" height="13.5" rx="4" class="base"/>
+    <rect x="28.5" y="25.25" width="27.5" height="13.5" rx="4" class="accent"/>
+    <rect x="28.5" y="42.5" width="27.5" height="13.5" rx="4" class="base"/>
+  </g>
+</svg>

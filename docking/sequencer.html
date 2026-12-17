@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Hosts the sequencer example inside a dockable workspace. -->
+
+<html lang="en" class="dock-theme">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Pulse sequencer</title>
+    <link rel="icon" href="data:,">
+  </head>
+  <body>
+    <main class="ui-scroll-viewport" tabindex="0" aria-label="Pulse sequencer">
+      <fieldset>
+        <legend>Trigger pattern</legend>
+        <div class="matrix"></div>
+      </fieldset>
+      <div id="pattern-name"></div>
+    </main>
+    <script type="module" src="./sequencer.ts"></script>
+  </body>
+</html>

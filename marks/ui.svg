@@ -1,0 +1,19 @@
+<!-- Supplies the UI mark used in the showcase product navigation. -->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="UI">
+  <title>UI</title>
+  <style>
+    .base { fill: #5540C3; }
+    .accent { fill: #947DF5; }
+    .text-fill { fill: #211D32; }
+    @media (prefers-color-scheme: dark) {
+      .base { fill: #7961EF; }
+      .accent { fill: #B5A4FF; }
+      .text-fill { fill: #F1EFFF; }
+    }
+  </style>
+  <g>
+    <rect x="8" y="15" width="48" height="34" rx="17" class="base"/>
+    <circle cx="39" cy="32" r="11" class="accent"/>
+  </g>
+</svg>

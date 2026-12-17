@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- Provides a standalone host for the docking component examples. -->
+
+<html lang="en" class="dock-theme">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Docking · Component examples</title>
+    <link rel="icon" href="data:,">
+  </head>
+  <body class="component-examples">
+    <main class="example-page">
+      <section class="example-card" aria-label="Workspace preview">
+        <div class="example-options">
+          <div class="position-option"><span>Tab position</span><div id="position"></div></div>
+        </div>
+        <div id="example" aria-label="Component workspace" role="region"></div>
+        <p role="status" id="example-status">Loading workspace…</p>
+      </section>
+    </main>
+    <script type="module" src="./components/main.ts"></script>
+  </body>
+</html>

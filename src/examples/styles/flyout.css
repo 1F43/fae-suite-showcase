@@ -1,0 +1,5 @@
+/** Controls sizing for flyout. */
+
+.example-surface:has(.compact-preview) {
+  min-height: var(--preview-flyout-height);
+}

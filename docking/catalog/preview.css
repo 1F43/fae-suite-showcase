@@ -1,0 +1,26 @@
+/** Controls overflow, layout, and surface appearance for catalog preview. */
+
+@layer docs-defaults {
+  :where(:root) {
+    --docs-dock-height: clamp(23rem, 56vh, 34rem);
+  }
+}
+
+.docking-preview-shell { display: grid; gap: var(--panel-padding); }
+.docking-preview-viewport { position: relative; height: var(--docs-dock-height); }
+.docking-preview { width: 100%; height: 100%; border: 0; border-radius: var(--corner-radius); background: var(--surface-primary); }
+.docking-preview:not([data-ready]) { visibility: hidden; }
+.docking-preview-status { position: absolute; inset: 0; padding: var(--panel-padding); background: var(--surface-primary); }
+.docking-preview-shell .docs-preview-toolbar,
+.docking-preview-shell .example-dock-host {
+  background: var(--surface-primary);
+  border-radius: var(--corner-radius);
+}
+.docking-preview-shell .docs-preview-toolbar { padding: var(--card-gap) var(--panel-padding); }
+.docking-preview-shell .example-dock-host {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+.docking-preview-shell .example-dock-surface { flex: 1; min-block-size: 0; }

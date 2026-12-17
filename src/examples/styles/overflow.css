@@ -1,0 +1,39 @@
+/** Controls overflow, layout, and surface appearance for overflow. */
+
+.example-surface .overflow-demo {
+  --_overflow-arrow-size: var(--ui-control-height-compact);
+  --overflow-radius: var(--corner-radius);
+  justify-self: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+  overflow: clip;
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--overflow-radius);
+  background: var(--surface-secondary);
+}
+.overflow-demo .ui-horizontal-overflow-scroller__viewport {
+  margin-inline: var(--_overflow-arrow-size);
+  mask-image: linear-gradient(to right, transparent, currentColor var(--card-gap),
+    currentColor calc(100% - var(--card-gap)), transparent);
+  padding-block: var(--card-gap);
+}
+.overflow-demo .ui-horizontal-overflow-scroller__button:not([hidden]) {
+  inline-size: var(--_overflow-arrow-size);
+  min-inline-size: var(--_overflow-arrow-size);
+}
+.overflow-samples {
+  display: flex;
+  inline-size: max-content;
+  gap: var(--card-gap);
+  padding-inline: var(--card-gap);
+  white-space: nowrap;
+}
+.overflow-item {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ui-control-height-compact);
+  padding-inline: var(--ui-control-padding-x);
+  border-radius: var(--corner-radius);
+  background: var(--surface-primary);
+}

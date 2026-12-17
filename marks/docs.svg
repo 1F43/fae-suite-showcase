@@ -1,0 +1,17 @@
+<!-- Supplies the docs mark used in the showcase product navigation. -->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Docs">
+  <style>
+    .cover { fill: #5540C3; }
+    .page { fill: #947DF5; }
+    .rule { fill: #5540C3; }
+    @media (prefers-color-scheme: dark) {
+      .cover, .rule { fill: #7961EF; }
+      .page { fill: #B5A4FF; }
+    }
+  </style>
+  <rect class="cover" x="10" y="9" width="42" height="47" rx="10"/>
+  <path class="page" d="M26 9h18a10 10 0 0 1 10 10v23a7 7 0 0 1-7 7H26a8 8 0 0 1-8-8V17a8 8 0 0 1 8-8Z"/>
+  <rect class="rule" x="27" y="21" width="18" height="4" rx="2"/>
+  <rect class="rule" x="27" y="31" width="13" height="4" rx="2"/>
+</svg>

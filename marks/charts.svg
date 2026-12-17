@@ -1,0 +1,19 @@
+<!-- Supplies the charts mark used in the showcase product navigation. -->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Charts">
+  <title>Charts</title>
+  <style>
+    .base { fill: #5540C3; }
+    .accent { fill: #947DF5; }
+    .text-fill { fill: #211D32; }
+    @media (prefers-color-scheme: dark) {
+      .base { fill: #7961EF; }
+      .accent { fill: #B5A4FF; }
+      .text-fill { fill: #F1EFFF; }
+    }
+  </style>
+  <g>
+    <path d="M 8 39 C 15 39 17 22 24 22 C 30 22 33 31 38 31 C 43 31 45 20 50 12 Q 56 4 56 15 V 47 Q 56 56 47 56 H 17 Q 8 56 8 47 Z" class="base"/>
+    <path d="M 8 47 C 15 47 19 37 26 37 C 32 37 35 43 40 43 C 47 43 51 31 56 31 V 47 Q 56 56 47 56 H 17 Q 8 56 8 47 Z" class="accent"/>
+  </g>
+</svg>

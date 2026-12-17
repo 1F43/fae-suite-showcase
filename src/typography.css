@@ -1,0 +1,10 @@
+/** Controls text sizing for showcase typography. */
+
+body .ui-horizontal-overflow-scroller__button,
+body .application-tab-control__rename,
+body .app-tooltip-content,
+body .ui-slider input,
+body .timer-card button {
+  font-size: var(--font-size);
+}
+body .timer-card button { font-family: var(--font-family-base); }

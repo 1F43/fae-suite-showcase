@@ -1,0 +1,16 @@
+<!-- Supplies the shared mark for the showcase header and product branding. -->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .base { fill: #5540C3; }
+    .lift { fill: #947DF5; }
+    @media (prefers-color-scheme: dark) {
+      .base { fill: #7961EF; }
+      .lift { fill: #B5A4FF; }
+    }
+  </style>
+  <rect class="base" x="9" y="9" width="12" height="46" rx="5"/>
+  <rect class="base" x="26" y="9" width="29" height="12" rx="5"/>
+  <rect class="lift" x="26" y="26" width="24" height="12" rx="5"/>
+  <rect class="lift" x="26" y="43" width="17" height="12" rx="5"/>
+</svg>

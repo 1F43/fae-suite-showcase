@@ -1,0 +1,6 @@
+/** Controls layout, spacing, and colors for sheet. */
+
+.sheet-activity { display: grid; gap: var(--panel-padding); }
+.sheet-activity p { margin: 0; padding: 0; }
+.sheet-activity p { color: var(--text-secondary); }
+.sheet-activity button { justify-self: end; }

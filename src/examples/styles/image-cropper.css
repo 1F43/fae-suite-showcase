@@ -1,0 +1,8 @@
+/** Controls sizing for image cropper. */
+
+.example-surface > .compact-preview:has(.ui-image-cropper) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--preview-media-width);
+  --image-cropper-max-height: var(--preview-crop-height);
+}

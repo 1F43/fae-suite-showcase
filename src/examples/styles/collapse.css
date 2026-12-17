@@ -1,0 +1,3 @@
+/** Controls layout and spacing for collapse. */
+
+.export-details { display: grid; gap: var(--card-gap); padding: var(--panel-padding); }

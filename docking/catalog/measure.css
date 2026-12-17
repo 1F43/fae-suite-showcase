@@ -1,0 +1,10 @@
+/** Controls overflow and layout for measure. */
+
+.example-pane-size {
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+  overflow: hidden;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

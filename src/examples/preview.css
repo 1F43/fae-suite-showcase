@@ -1,0 +1,126 @@
+/** Controls keyboard focus, layout, and text sizing for examples preview. */
+
+@layer docs-defaults {
+  :where(:root) {
+    --preview-plum: color-mix(in srgb, var(--accent-color) 35%, var(--surface-elevated));
+    --preview-slate: color-mix(in srgb, var(--info-color) 30%, var(--surface-elevated));
+    --preview-forest: color-mix(in srgb, var(--success-color) 24%, var(--surface-elevated));
+    --preview-format-width: min(260px, 75vw);
+    --preview-gallery-width: 64rem;
+    --preview-photo-width: 15rem;
+    --preview-gutter: 2.4vw;
+    --preview-min-height: 182px;
+    --preview-width: 34rem;
+    --preview-width-compact: 25rem;
+    --preview-action-width: 7rem;
+    --preview-gallery-height: 56dvh;
+    --preview-filter-width: 18ch;
+    --preview-filter-max-width: 28ch;
+    --preview-table-height: 330px;
+    --preview-flyout-height: 436px;
+    --preview-icon-width: 118px;
+    --preview-icon-height: 66px;
+    --preview-media-width: 52rem;
+    --preview-crop-height: 32vh;
+    --preview-rail-height: 17rem;
+    --preview-hint-width: 36ch;
+    --preview-hints-width: 82ch;
+    --preview-property-width: 32ch;
+    --preview-property-height: 350px;
+    --preview-menu-width: 24rem;
+    --preview-field-width: 16.5rem;
+    --preview-resize-width: 36rem;
+    --preview-compact-size: 12rem;
+    --preview-column-width: 10rem;
+    --preview-scroll-column-width: 11rem;
+    --preview-scroll-content-width: 44rem;
+    --preview-tab-width: 4rem;
+    --preview-tab-min-width: 64px;
+  }
+}
+
+.example-surface {
+  padding: max(var(--panel-padding), clamp(var(--space-6), var(--preview-gutter), var(--space-16)));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  min-height: var(--preview-min-height);
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-6);
+}
+.example-surface > * { min-inline-size: 0; max-inline-size: 100%; }
+:where(.example-surface, .example-surface *) { box-sizing: border-box; }
+.example-surface [hidden] { display: none !important; }
+.example-surface :where(button, input, textarea, select, code) { font-family: inherit; font-size: inherit; }
+:where(.example-surface) :where(a, button, summary):focus-visible { outline: var(--focus-ring-width) dashed var(--focus-ring); outline-offset: var(--focus-ring-offset-small); }
+.example-surface h2 { margin: 0; font-size: var(--font-size); font-weight: var(--font-weight-emphasis); }
+.example-surface .value { color: var(--text-primary); overflow-wrap: anywhere; }
+.example-surface .value:empty { display: none; }
+.example-surface .toolbar, .example-surface .example-title { display: flex; align-items: center; gap: var(--space-4); }
+.example-surface .example-title { justify-content: space-between; }
+
+.example-surface > :is(.button-preview, .zoom-toolbar, .hint-examples, .accordion-stack),
+.example-surface .form-card,
+.example-surface > .compact-preview {
+  padding: var(--panel-padding);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--corner-radius);
+  background: var(--surface-primary);
+}
+.example-surface .form-card,
+.example-surface > .compact-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: min(100%, var(--preview-width));
+  min-inline-size: 0;
+}
+.example-surface .form-card > * { min-inline-size: 0; }
+.example-surface .form-card { gap: var(--panel-padding); }
+.example-surface > .compact-preview { inline-size: fit-content; }
+.example-surface > .compact-preview:has(.ui-spinner, .slim-loader) {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  line-height: 0;
+}
+.example-surface .field { display: grid; min-width: 0; gap: var(--card-gap); }
+.example-surface .field-label { color: var(--text-secondary); }
+.example-surface .field-control { min-width: 0; }
+.example-surface .toolbar { flex-wrap: wrap; padding-block: var(--space-3); }
+.example-surface .document-list { padding: 0; margin: var(--space-4) 0 0; list-style: none; }
+.example-surface .document-list li { color: var(--text-secondary); padding-block: var(--card-gap); }
+.example-surface .button-preview {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  gap: var(--panel-padding);
+}
+.example-surface > .compact-preview.shortcut-preview {
+  inline-size: min(100%, var(--preview-menu-width));
+  justify-items: stretch;
+}
+.example-surface .shortcut-preview .app-accordion-toggle { justify-content: flex-start; }
+.example-surface .shortcut-preview .value {
+  justify-self: stretch;
+  text-align: start;
+  padding-inline-start: calc(var(--ui-control-padding-x) + var(--ui-chevron-size, var(--icon-size-small)) + var(--card-gap));
+}
+.example-surface .button-preview.page-controls { inline-size: min(100%, var(--preview-width-compact)); }
+.example-surface .zoom-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--card-gap);
+}
+.example-surface .zoom-toolbar button { font-variant-numeric: tabular-nums; }
+.example-surface .zoom-toolbar button:nth-of-type(2) { min-inline-size: calc(2 * var(--ui-control-height)); }
+.example-surface .compact-preview { display: grid; justify-items: center; gap: var(--space-4); }
+.example-surface .mode-preview .app-mode-toggle > button { flex-basis: auto; }
+.example-surface .hint-examples { display: grid; gap: var(--panel-padding); }
+
+.example-surface :is(.example-slot, .example-content),
+.example-surface .example-slot > div:not([class]):not([style]) { display: contents; }
+
+.example-surface :is([data-text], [data-settings], [data-options]) { display: contents; }

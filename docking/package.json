@@ -1,0 +1,49 @@
+{
+  "name": "fae-docking-playground",
+  "private": true,
+  "description": "Interactive docking examples with resizable panels, tabs and saved layouts.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1F43/fae-suite-showcase.git",
+    "directory": "docking"
+  },
+  "homepage": "https://github.com/1F43/fae-suite-showcase/tree/main/docking#readme",
+  "bugs": {
+    "url": "https://github.com/1F43/fae-suite-showcase/issues"
+  },
+  "keywords": [
+    "docking",
+    "playground",
+    "examples"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && npm run build:catalog",
+    "build:catalog": "docs build catalog && node -e \"require('node:fs').cpSync('catalog/dist/docs', 'dist/docking', { recursive: true })\"",
+    "check:source": "node ../scripts/check-source.mjs",
+    "prebuild": "node ../scripts/check-source.mjs"
+  },
+  "dependencies": {
+    "@fae-suite/core": "0.1.0",
+    "@fae-suite/docking": "0.1.0",
+    "@fae-suite/docs": "0.1.0",
+    "@fae-suite/ui": "0.1.0"
+  },
+  "devDependencies": {
+    "@angular/common": "~20.3.0",
+    "@angular/compiler": "~20.3.0",
+    "@angular/core": "~20.3.0",
+    "@angular/platform-browser": "~20.3.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rxjs": "^7.8.2",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vue": "^3.5.47"
+  },
+  "version": "0.1.0"
+}

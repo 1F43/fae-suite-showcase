@@ -1,0 +1,10 @@
+/** Controls spacing for file tree. */
+
+.example-surface > .compact-preview:has(.ui-file-tree) {
+  inline-size: min(100%, var(--preview-width));
+  justify-items: stretch;
+  gap: var(--card-gap);
+}
+.example-surface .ui-file-tree { inline-size: 100%; }
+.example-surface .ui-file-tree.showcase-slow-motion { --animation-speed: .5; }
+.example-surface .ui-file-tree.showcase-off-motion { --animation-enabled: 0; }

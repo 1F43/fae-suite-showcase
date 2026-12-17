@@ -1,0 +1,53 @@
+/** Controls keyboard focus, hover feedback, and disabled states for docking catalog. */
+
+@layer docs-defaults {
+  :where(:root) {
+    --dock-catalog-track: 18rem;
+    --dock-catalog-min-height: 25rem;
+  }
+}
+
+body > .workbench { height: 100%; min-width: 0; min-height: 0; }
+.workbench > .workspace-column { gap: var(--panel-padding); padding: var(--catalog-pad); }
+.workspace-toolbar { justify-content: space-between; }
+.control-page { width: 100%; height: 100%; max-width: none; min-width: 0; min-height: 0; padding: var(--catalog-pad); overflow: auto; }
+.control-page { display: grid; grid-template-rows: auto minmax(var(--dock-catalog-track), 1fr) auto; gap: var(--panel-padding); }
+.view-toolbar, .workspace-toolbar, .workspace-commands, .control-page .button-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--catalog-space); }
+.view-toolbar { justify-content: space-between; }
+.catalog-embed { height: 100dvh; --catalog-space: var(--card-gap); --catalog-pad: var(--card-gap); }
+.catalog-embed > :is(.control-page, .example-page) { height: 100%; }
+.catalog-embed .example-page { display: grid; padding: var(--catalog-pad); }
+.catalog-embed .example-card { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-block-size: 0; }
+.catalog-embed .example-card:not(:has(.example-options)) { grid-template-rows: minmax(0, 1fr) auto; }
+.catalog-embed .control-page { grid-template-rows: auto minmax(0, 1fr); gap: var(--catalog-space); }
+.catalog-embed .example-options { padding: var(--catalog-pad); }
+.catalog-embed #example { block-size: auto; min-block-size: 0; padding: var(--catalog-pad); }
+.catalog-embed .view-toolbar { justify-content: flex-start; }
+.catalog-embed .workspace-commands { flex: 1; }
+.catalog-embed .workspace-commands #options-toggle { margin-inline-start: auto; }
+.catalog-embed .workbench > .workspace-column { gap: var(--catalog-space); padding: var(--catalog-pad); }
+.catalog-embed .workspace-toolbar { min-height: var(--control); }
+#workspace, #view-stage {
+  background: var(--ui-workspace);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--card-radius);
+}
+#view-stage { min-width: 0; min-height: 0; position: relative; }
+.workspace-icon-button { inline-size: var(--control); padding-inline: 0; }
+.workspace-icon-mirror { transform: scaleX(-1); }
+.workspace-action { border: var(--border-width) solid var(--ui-control-border); background: var(--ui-control-surface); }
+.workspace-action:disabled { opacity: var(--disabled-opacity); cursor: default; }
+.workspace-action:is(:hover, :focus-visible):enabled { background: var(--hover-background, var(--hover)); color: var(--ink); }
+.workspace-action:is(:active, .is-open):enabled { background: var(--interaction-pressed-bg, var(--selection-highlight-bg)); }
+.workspace-action:has(.workspace-action-label) { padding-inline: var(--card-gap); }
+.workspace-action-label, .workspace-icon-button > span { display: inline-flex; align-items: center; gap: var(--card-gap); }
+.workspace-action-label > span:first-child { display: grid; place-items: center; }
+.workspace-column footer { flex-wrap: wrap; min-height: var(--control); gap: var(--catalog-space); }
+.workspace-column footer #status:empty { display: none; }
+[hidden]#open-window { display: none; }
+@media (max-width: 800px) {
+  .workspace-commands { justify-content: flex-start; }
+  .workspace-column { overflow: auto; }
+  #workspace { min-block-size: var(--dock-catalog-min-height); }
+  .catalog-embed #workspace { min-block-size: 0; }
+}

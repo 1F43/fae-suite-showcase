@@ -1,0 +1,8 @@
+/** Targets example surface and compact preview elements so image comparison rules stay scoped to their views. */
+
+.example-surface > .compact-preview:has(.ui-image-comparison) {
+  box-sizing: border-box;
+  inline-size: 100%;
+}
+.example-surface .compact-preview .ui-image-comparison { inline-size: 100%; }
+.comparison-lake-sample .ui-image-comparison__pane[data-side='before'] > .ui-image-comparison__image { filter: grayscale(1); }

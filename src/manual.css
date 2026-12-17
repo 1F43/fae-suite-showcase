@@ -1,0 +1,55 @@
+/** Controls keyboard focus, responsive layout, and layout for showcase manual. */
+
+article > :is(p, ul, ol, .table-scroll) code, .docs-callout code {
+  overflow-wrap: anywhere;
+  font: var(--font-size-mono) var(--font-family-mono);
+  background: var(--surface-secondary);
+  border-radius: var(--button-radius);
+  padding-inline: var(--space-2);
+}
+article > :is(p, ul, ol), .lead { max-width: 84ch; }
+article > p + ul { margin-block-start: var(--space-3); }
+article > .live-example:has(.docs-example-info) { min-height: var(--docs-props-max-height); }
+#article { overflow-wrap: anywhere; }
+#article .live-example { overflow-wrap: normal; }
+#reader .docs-sidebar { --rail-text: var(--text-secondary); }
+#reader .shell { --docs-gap: clamp(var(--space-8), 3vw, var(--docs-pad)); }
+
+.docs-example-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--panel-padding);
+  align-items: center;
+  margin-block: var(--docs-pad);
+}
+.docs-example-actions output { font-variant-numeric: tabular-nums; }
+.docs-width-slider { flex: 1; min-width: var(--docs-props-width); }
+.install { margin-block: var(--panel-padding); }
+.install .install-help { margin-block: var(--space-4) 0; color: var(--text-secondary); }
+.reference-fallback h2 { font-size: var(--docs-section-size); }
+.reference-fallback dt, .install dt { font-weight: var(--font-weight-semibold); }
+.reference-fallback dd, .install dd { margin: var(--space-2) 0 var(--panel-padding); }
+.reference-fallback, .install dl { overflow-wrap: anywhere; }
+.related-controls { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-10); }
+.related-controls a { display: inline-flex; align-items: center; min-height: var(--ui-control-height); }
+.related-controls a:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+.live-example[data-component-id],
+.live-example[data-component-id] :is(.docs-example-info, .docs-example-api) {
+  scroll-margin-top: calc(var(--docs-sticky-top) + var(--space-4));
+}
+.mast .mark img { width: var(--control-height); height: var(--control-height); }
+#reader .mast-inner { gap: var(--space-4); }
+#reader .brand { color: var(--text-primary); }
+#reader .suite-back { gap: var(--space-2); }
+#reader .suite-back svg { flex: none; }
+@media (max-width: 640px) {
+  .top-actions .topbar-link:not(.suite-back) { display: none; }
+  #reader .top-actions { gap: var(--space-2); }
+  #reader .mast-inner { gap: var(--space-2); }
+}
+@media (max-width: 420px) {
+  #reader .brand-title { white-space: normal; line-height: var(--line-height-tight); text-wrap: balance; }
+  #reader .topbar-link { padding-inline: var(--space-2); }
+  #reader .mast-inner { padding-inline: var(--space-4); }
+  #reader .topbar { gap: var(--space-2); }
+}

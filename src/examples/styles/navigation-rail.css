@@ -1,0 +1,30 @@
+/** Controls overflow, layout, and surface appearance for navigation rail. */
+
+.example-surface .rail-preview {
+  display: flex;
+  align-items: stretch;
+  inline-size: 100%;
+  min-block-size: var(--preview-rail-height);
+  background: var(--surface-primary);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--corner-radius);
+  overflow: clip;
+}
+.rail-preview-nav {
+  display: grid;
+  min-inline-size: 0;
+  border-inline-end: var(--border-width) solid var(--border-color);
+}
+.rail-preview:has([data-navigation-axis='horizontal']) { flex-direction: column; }
+.rail-preview:has([data-navigation-placement='end'], [data-navigation-placement='bottom']) > .rail-preview-nav { order: 1; }
+.rail-preview-nav:has([data-navigation-placement='end']) { border-inline-width: var(--border-width) 0; border-inline-style: solid; border-inline-color: var(--border-color); }
+.rail-preview-nav:has([data-navigation-axis='horizontal']) { border-inline-end: 0; border-block-end: var(--border-width) solid var(--border-color); }
+.rail-preview-nav:has([data-navigation-placement='bottom']) { border-block-start: var(--border-width) solid var(--border-color); border-block-end: 0; }
+.rail-panels { flex: 1; min-inline-size: 0; }
+.rail-panel {
+  min-inline-size: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--card-gap);
+  padding: var(--panel-padding);
+}

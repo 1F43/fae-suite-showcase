@@ -1,0 +1,5 @@
+@import '@fae-suite/ui/dom.css';
+@import '@fae-suite/docs/theme.css';
+@import '@fae-suite/docs/header.css';
+@import '../charts/theme.css';
+@import './suite.css';

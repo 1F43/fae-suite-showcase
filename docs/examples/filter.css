@@ -1,0 +1,11 @@
+/** Controls layout, surface appearance, and spacing for filter. */
+
+.filter-preview {
+  display: grid;
+  gap: var(--panel-padding);
+  padding: var(--panel-padding);
+  margin: var(--panel-padding);
+  background: var(--surface-primary);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--corner-radius);
+}

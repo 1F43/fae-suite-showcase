@@ -1,0 +1,142 @@
+/** Sets charts theme values consumed by component styles for responsive layout and overflow. */
+
+@import "@fae-suite/charts-cartesian/tooltip.css";
+
+@layer docs-defaults {
+  :where(:root) {
+    --chart-status-height: 1.5em;
+    --chart-preview-height: clamp(16rem, 42vh, 26rem);
+    --chart-preview-height-large: clamp(18rem, 47vh, 32rem);
+    --chart-preview-height-small: clamp(13rem, 34dvh, 21rem);
+  }
+}
+
+:root {
+  --chart-text: var(--text-primary);
+  --chart-text-muted: var(--text-secondary);
+  --chart-background: var(--surface-primary);
+  --chart-surface: var(--surface-secondary);
+  --chart-grid: color-mix(in srgb, var(--border-color) 70%, var(--text-secondary));
+  --chart-border: var(--border-color);
+  --chart-scale-low: light-dark(#6755c7, #7765e9);
+  --chart-scale-mid: light-dark(#2478bc, #489cf2);
+  --chart-scale-high: light-dark(#008685, #47e1cf);
+  --chart-cool: light-dark(#1458c6, #538efd);
+  --chart-thermal-mid: light-dark(#78ccda, #48d3d0);
+  --chart-neutral: var(--surface-elevated);
+  --chart-warm: light-dark(#d95825, #ff9557);
+  --chart-waterfall-start: var(--chart-scale-high);
+  --chart-waterfall-end: var(--chart-scale-low);
+  --chart-signal-mid: var(--chart-scale-low);
+  --chart-signal-high: var(--chart-scale-mid);
+  --chart-signal-peak: var(--chart-scale-high);
+  --chart-spatial-axis: var(--chart-grid);
+  --chart-spatial-grid: var(--chart-grid);
+  --chart-spatial-surface-low: var(--chart-scale-low);
+  --chart-spatial-surface-high: var(--chart-scale-high);
+  --chart-spatial-surface-edge: var(--text-primary);
+  --chart-spatial-point-hover: var(--text-primary);
+  --chart-spatial-tick-text: var(--text-secondary);
+  --chart-spatial-axis-title: var(--text-primary);
+  --chart-accent: var(--accent-color, Highlight);
+  --chart-positive: var(--success-color, LinkText);
+  --chart-negative: var(--danger-color, Mark);
+  --chart-auxiliary: var(--info-color, VisitedText);
+  --chart-warning: var(--warning-color, Mark);
+  --chart-warning-muted: color-mix(in srgb, var(--chart-warning) 25%, transparent);
+  --chart-spatial-volume-low: var(--chart-scale-low);
+  --chart-spatial-volume-high: var(--chart-scale-high);
+  --chart-spatial-vector: var(--chart-accent);
+  --chart-spatial-column: var(--chart-accent);
+  --chart-plot-padding: var(--panel-padding);
+  --chart-label-gap: var(--popup-padding);
+  --chart-bubble-max-radius: var(--font-size);
+  --chart-sankey-node-gap: var(--panel-padding);
+  --chart-font-family: var(--font-family-base);
+  --chart-font-size: var(--font-size);
+  --chart-surface-radius: var(--corner-radius, var(--ui-control-radius));
+  --chart-tooltip-radius: var(--corner-radius);
+  --chart-mark-radius: var(--corner-radius);
+  --chart-animation-update-duration: var(--motion-fast);
+  --chart-gesture-radius: var(--corner-radius, var(--ui-control-radius));
+  --chart-axis-label-radius: var(--corner-radius);
+  --chart-tooltip-background: var(--surface-elevated);
+  --chart-tooltip-border: var(--border-color);
+  --chart-tooltip-text: var(--text-primary);
+  --chart-tooltip-text-muted: var(--text-secondary);
+  --chart-tooltip-font-family: var(--font-family-base);
+  --chart-tooltip-font-size: var(--font-size);
+  --chart-legend-swatch-radius: calc(var(--corner-radius) / 3);
+  --chart-legend-gap: var(--card-gap);
+  --chart-axis-label-gap: var(--card-gap);
+  --chart-heatmap-cell-gap: calc(var(--card-gap) / 2);
+  --chart-tooltip-shadow: var(--shadow-sm);
+  --chart-tooltip-padding: var(--card-gap);
+  --chart-crosshair-label-background: var(--surface-elevated);
+  --chart-crosshair-label-text: var(--text-primary);
+  --chart-marker-label-text: var(--text-on-accent, MarkText);
+}
+
+.chart-stream-counter {
+  display: block;
+  background: var(--chart-background);
+  border-radius: var(--chart-surface-radius);
+  padding: var(--card-gap) var(--panel-padding);
+  min-block-size: var(--chart-status-height);
+  margin-block-end: var(--panel-padding);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.chart-plot {
+  position: relative;
+  inline-size: 100%;
+  block-size: var(--chart-preview-height);
+  min-inline-size: 0;
+  border-radius: var(--chart-surface-radius);
+  background: var(--chart-background);
+  overflow: clip;
+  outline: var(--border-width) solid var(--chart-border);
+  outline-offset: calc(-1 * var(--focus-ring-offset-small));
+}
+.chart-view-actions, .chart-selection-state {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--card-gap);
+}
+.chart-view-actions { justify-content: space-between; padding-block: var(--popup-padding); }
+.chart-view-actions > .app-tab-selector-overflow { align-self: center; }
+.chart-view-actions .app-tab-selector > button { min-inline-size: max-content; white-space: nowrap; }
+.chart-selection-state[hidden] { display: none; }
+@container (max-width: 24rem) {
+  .chart-view-actions { --tab-selector-button-padding: var(--popup-padding); }
+}
+.terminal-chart > .chart-view-actions { padding-inline: var(--panel-padding); }
+.chart-selection-state { color: var(--chart-text-muted); }
+.terminal-chart > div > .chart-range-navigator { border-inline: 0; border-block-end: 0; border-radius: 0; margin: 0; }
+.terminal-chart {
+  position: relative;
+  color: var(--chart-text);
+  background: var(--chart-background);
+  border-radius: var(--chart-surface-radius);
+  border: var(--border-width) solid var(--chart-border);
+  overflow: clip;
+}
+.terminal-chart-summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--card-gap) var(--panel-padding);
+  padding: var(--panel-padding);
+  border-block-end: var(--border-width) solid var(--chart-border);
+  background: var(--chart-surface);
+  font-variant-numeric: tabular-nums;
+}
+.terminal-price { block-size: var(--chart-preview-height-large); outline: none; }
+.terminal-chart > .docs-preview-toolbar { margin-block-start: 0; padding: var(--panel-padding); border-block-start: var(--border-width) solid var(--chart-border); background: var(--chart-surface); }
+.terminal-ohlc[data-direction="up"] { color: var(--chart-positive); }
+.terminal-ohlc[data-direction="down"] { color: var(--chart-negative); }
+.terminal-ohlc { white-space: pre-wrap; }
+@media (max-width: 760px) {
+  .terminal-price { block-size: var(--chart-preview-height-small); }
+}

@@ -1,0 +1,214 @@
+/** Controls keyboard focus, hover feedback, and selection feedback for instruments. */
+
+@layer docs-defaults {
+  :where(:root) {
+    --dock-light-size: 6px;
+    --dock-meter-width: 4rem;
+    --dock-channel-width: 60px;
+  }
+}
+
+.notes-frame {
+  position: relative;
+  min-block-size: 0;
+  flex: 1;
+}
+.notes-frame .ui-field { display: grid; grid-template-rows: auto minmax(var(--control), 1fr); height: 100%; }
+.notes-frame textarea { height: 100%; resize: none; }
+.acquisition-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--panel-padding);
+  width: 100%;
+  height: 100%;
+  padding-inline: var(--card-gap);
+  white-space: nowrap;
+}
+.acquisition-bar strong::before {
+  content: '';
+  display: inline-block;
+  border-radius: 50%;
+  width: var(--dock-light-size);
+  height: var(--dock-light-size);
+  margin-right: var(--space-4);
+  background: var(--ui-tab-accent);
+}
+.acquisition-bar > span {
+  color: var(--ui-tab-muted);
+}
+.acquisition-rate { overflow: hidden; text-overflow: ellipsis; }
+.acquisition-timebase {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--card-gap);
+}
+@media (max-width: 28rem) {
+  .acquisition-timebase > span { display: none; }
+}
+.capture-notebook {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--card-gap);
+  gap: var(--card-gap);
+}
+.capture-notebook h2 {
+  margin: 0;
+}
+.capture-list {
+  display: grid;
+  gap: calc(var(--card-gap) / 2);
+}
+.channels {
+  inline-size: calc(100% - 2 * var(--card-gap));
+  margin: var(--card-gap);
+  text-align: left;
+}
+.channels, .instrument-table {
+  border: var(--border-width) solid var(--line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--corner-radius);
+  overflow: clip;
+  background: var(--catalog-paper);
+}
+.channels thead, .instrument-table thead { background: var(--ui-workspace); }
+.channels tbody tr:nth-child(even), .instrument-table tbody tr:nth-child(even) { background: var(--surface); }
+.channels tbody tr:last-child td, .instrument-table tbody tr:last-child td { border-block-end: 0; }
+.channels .ui-meter__header > :first-child { position: absolute; clip-path: inset(50%); }
+.channels .ui-meter__header { justify-content: flex-end; }
+.channels .ui-meter { min-inline-size: var(--dock-meter-width); }
+.channels td,
+.channels th {
+  padding: var(--card-gap);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  border-bottom: var(--border-width) solid var(--ui-panel-border);
+}
+.channel-status { display: block; color: var(--muted); }
+.channels th {
+  font-weight: var(--font-weight-medium);
+  color: var(--ui-tab-muted);
+}
+.channels :is(td:first-child, td:last-child, th), .instrument-table th { white-space: normal; }
+.scope {
+  height: 100%;
+  padding: var(--card-gap);
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+}
+.scope-toolbar {
+  justify-content: space-between;
+  gap: var(--card-gap);
+}
+.scope-toolbar strong { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scope canvas {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  color: var(--ui-tab-accent);
+  background: var(--catalog-paper);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--corner-radius);
+}
+.scope-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--card-gap) var(--panel-padding);
+  color: var(--ui-tab-muted);
+}
+.scope-legend strong { color: var(--ink); font-weight: var(--font-weight-medium); }
+.capture-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: var(--card-gap);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--corner-radius);
+  background: var(--catalog-paper);
+}
+.capture-details dt { color: var(--muted); }
+.capture-details dd { margin: 0; font-variant-numeric: tabular-nums; }
+.capture-details > * { overflow-wrap: anywhere; }
+.instrument {
+  padding: var(--panel-padding);
+  font-variant-numeric: tabular-nums;
+}
+.instrument h2 {
+  margin: 0 0 var(--card-gap);
+}
+.instrument-table {
+  width: 100%;
+  text-align: left;
+}
+.instrument-table :is(th, td) {
+  padding: var(--card-gap);
+  border-bottom: var(--border-width) solid var(--line);
+  white-space: nowrap;
+}
+.instrument-table td:last-child { white-space: normal; }
+.instrument-table th {
+  color: var(--muted);
+  font-weight: var(--font-weight-medium);
+}
+.preset-list { display: grid; gap: var(--card-gap); }
+.preset-list .preset {
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: auto;
+  padding: var(--card-gap) var(--panel-padding);
+  font: inherit;
+}
+.preset-list .preset:hover:not([aria-pressed='true']) { background: var(--hover); }
+.preset-list .preset:focus-visible { outline-offset: calc(-1 * calc(var(--focus-ring-offset) + var(--border-width))); }
+.preset-content {
+  display: grid;
+  inline-size: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: calc(var(--card-gap) / 2) var(--card-gap);
+  text-align: left;
+}
+.preset-content > span { white-space: nowrap; }
+.preset small { grid-column: 1 / -1; color: var(--muted); font-size: inherit; }
+.spectrum {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.spectrum-plot {
+  display: flex;
+  align-items: end;
+  flex: 1 0 var(--dock-channel-width);
+  gap: var(--space-half);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--corner-radius);
+  overflow: clip;
+  padding-inline: var(--card-gap);
+  background: repeating-linear-gradient(to top, var(--line) 0 var(--border-width), transparent var(--border-width) 25%) var(--catalog-paper);
+}
+.spectrum-plot i {
+  flex: 1;
+  background: linear-gradient(to top, color-mix(in srgb, var(--accent) 25%, transparent), var(--accent));
+  border-radius: var(--corner-radius) var(--corner-radius) 0 0;
+}
+.spectrum-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-block: calc(var(--card-gap) / 2) var(--card-gap);
+  color: var(--muted);
+}
+.ui-panel-body iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+.ui-panel-body iframe[aria-busy='true'] { visibility: hidden; }
+#view-stage[data-view='pane'] .instrument > h2 { display: none; }
