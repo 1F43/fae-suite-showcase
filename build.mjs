@@ -58,6 +58,12 @@ for (const dependency of Object.keys(dependencies)) {
 readerAliases.push({ find: /^@fae-suite\/ui\/([a-z-]+)$/, replacement: installed('@fae-suite/ui') + '/dist/entries/$1.js' });
 
 const config = { configFile: false, base: siteBase, cacheDir: path('.cache/vite'), logLevel: 'warn' };
+// Keep generated names predictable in the published bundles.
+const minification = {
+  minify: 'terser',
+  terserOptions: { mangle: { nth_identifier: { get: index => 'v' + index.toString(36) } } },
+};
+const outputOptions = { minifyInternalExports: false };
 const pdfBuilds = new Map();
 function sharedPdf() {
   const entries = new Map();
@@ -71,8 +77,8 @@ function sharedPdf() {
       if (!pdfBuilds.has(resolved.id)) {
         pdfBuilds.set(resolved.id, build({
           ...config, publicDir: false,
-          build: { write: false, target: 'es2022',
-            rollupOptions: { input: { pdf: resolved.id }, preserveEntrySignatures: 'strict' } },
+          build: { ...minification, write: false, target: 'es2022',
+            rollupOptions: { input: { pdf: resolved.id }, output: outputOptions, preserveEntrySignatures: 'strict' } },
         }));
       }
       const { output } = await pdfBuilds.get(resolved.id);
@@ -247,8 +253,8 @@ async function buildManuals(products, readerStyles) {
     ...config, root: here, resolve: { alias: readerAliases, dedupe: frameworks }, publicDir: false,
     plugins: [angular, sharedPdf(), sharedStyles, controlStyles(), playgroundPaths, previewModules(manuals, examples), previewExamples(), typeTables(tables, publicTypeNotes)],
     build: {
-      outDir: dist, emptyOutDir: false, target: 'es2022',
-      rollupOptions: { input, output: { assetFileNames } },
+      ...minification, outDir: dist, emptyOutDir: false, target: 'es2022',
+      rollupOptions: { input, output: { ...outputOptions, assetFileNames } },
     },
   });
   const files = new Map(assets.map(file => [file.fileName, file]));
@@ -299,8 +305,8 @@ async function writeManual(product, { pages, search, base }, readerStyles, reade
     const examples = ['playground', 'layouts', 'components', 'sequencer'];
     const { output: playground } = await build({
       ...config, root: dock, publicDir: false, plugins: [angular, playgroundPaths], resolve: { alias, dedupe: [...frameworks, '@fae-suite/core', '@fae-suite/ui'] },
-      build: { write: false,
-        rollupOptions: { input: examples.map(name => dock + '/' + name + '.html') } },
+      build: { ...minification, write: false,
+        rollupOptions: { input: examples.map(name => dock + '/' + name + '.html'), output: outputOptions } },
     });
     for (const asset of playground) {
       if (!asset.fileName.endsWith('.html')) {
@@ -321,8 +327,9 @@ async function writeManual(product, { pages, search, base }, readerStyles, reade
 
 if (!selected || selected === 'suite') {
   await build({ ...config, root: here, resolve: { alias: readerAliases }, plugins: [sharedPdf(), sharedStyles, controlStyles()],
-    build: { outDir: dist, emptyOutDir: !selected, target: 'es2022', copyPublicDir: false,
+    build: { ...minification, outDir: dist, emptyOutDir: !selected, target: 'es2022', copyPublicDir: false,
       rollupOptions: { output: {
+        ...outputOptions,
         assetFileNames,
         experimentalMinChunkSize: 3500,
         manualChunks(id) {
