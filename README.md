@@ -6,12 +6,12 @@ Run the component demos and browse their source code in the same window.
 
 | Manual | Try it |
 | --- | --- |
-| [Core](./core/docs/index.md) | Share state and browser behavior across views. |
-| UI | Build forms, menus, and editors. |
-| Grid | Sort records and edit properties. |
-| Docking | Drag tabs, resize panels, and save a layout. |
-| Charts | Inspect time series, heatmaps, and 3D surfaces. |
-| Docs | Read a guide with live examples and searchable navigation. |
+| [Core](https://1f43.github.io/fae-suite-showcase/core/) | Share state and browser behavior across views. |
+| [UI](https://1f43.github.io/fae-suite-showcase/ui/) | Build forms, menus, and editors. |
+| [Grid](https://1f43.github.io/fae-suite-showcase/grid/) | Sort records and edit properties. |
+| [Docking](https://1f43.github.io/fae-suite-showcase/docking/) | Drag tabs, resize panels, and save a layout. |
+| [Charts](https://1f43.github.io/fae-suite-showcase/charts/) | Inspect time series, heatmaps, and 3D surfaces. |
+| [Docs](https://1f43.github.io/fae-suite-showcase/docs/) | Read a guide with live examples and searchable navigation. |
 
 ## Run locally
 

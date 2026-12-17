@@ -1,6 +1,6 @@
 # Docking demo
 
-The [suite website](../README.md) includes the playground at `/docking/playground.html`. For the standalone server, run these commands in `docking/` with Node.js 22.18 or later. The package versions in the lockfile must be available from npm.
+Explore the [Docking showcase](https://1f43.github.io/fae-suite-showcase/products/docking/) or open the [playground](https://1f43.github.io/fae-suite-showcase/docking/playground.html). For the standalone server, run these commands in `docking/` with Node.js 22.18 or later. The package versions in the lockfile must be available from npm.
 
 | Task | npm | pnpm | Yarn | Bun |
 | --- | --- | --- | --- | --- |
@@ -23,4 +23,4 @@ The layout and framework links below open the matching documentation page. Choos
 | Splitview, Gridview, Paneview | `/layouts.html?view=split`, `grid`, or `pane` |
 | Quick starts with editable panel contents and source | `/components.html?framework=typescript`, `react`, `vue`, `angular`, or `element` |
 
-The static build writes to `dist`. [API quick starts](https://github.com/1F43/fae-docking/blob/main/README.md)
+The static build writes to `dist`. [API quick start](https://1f43.github.io/fae-suite-showcase/docking/getting-started/)
