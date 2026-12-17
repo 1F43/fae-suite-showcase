@@ -1,0 +1,85 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docs/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Validate internal links and example bundles, then serve the static output at the configured base path."><title>Check and publish · FAE Docs</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docs.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docs/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></span><span class="brand-title">FAE Docs</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docs/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docs/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docs/authoring/" data-page-id="authoring" >Writing articles</a><a href="/fae-suite-showcase/docs/navigation/" data-page-id="navigation" >Navigation and routes</a><a href="/fae-suite-showcase/docs/search/" data-page-id="search" >Search and indexing</a></details><details data-group="1" data-expanded="true" open><summary>Interactive examples</summary><a href="/fae-suite-showcase/docs/examples/" data-page-id="examples" >Live examples</a><a href="/fae-suite-showcase/docs/frameworks/" data-page-id="frameworks" >Framework examples</a><a href="/fae-suite-showcase/docs/previews/" data-page-id="previews" >Editable previews</a></details><details data-group="2" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docs/configuration/" data-page-id="configuration" >Configuration</a><a href="/fae-suite-showcase/docs/theming/" data-page-id="theming" >Typography, layout and themes</a><a href="/fae-suite-showcase/docs/catalog/" data-page-id="catalog" >Client-side catalog</a><a href="/fae-suite-showcase/docs/publishing/" data-page-id="publishing" aria-current="page">Check and publish</a><a href="/fae-suite-showcase/docs/troubleshooting/" data-page-id="troubleshooting" >Troubleshooting</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Check and publish</span></nav>
+<header class="article-head"><h1>Check and publish</h1><p class="lead">Validate internal links and example bundles, then serve the static output at the configured base path.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#run-the-project-scripts" data-level="2">Run the project scripts</a><a href="#cli-reference" data-level="2">CLI reference</a><a href="#serve-the-files" data-level="2">Serve the files</a><a href="#troubleshoot-a-build" data-level="2">Troubleshoot a build</a><a href="#check-the-deployed-output-before-sharing-it" data-level="2">Check the deployed output before sharing it</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#run-the-project-scripts" data-level="2">Run the project scripts</a><a href="#cli-reference" data-level="2">CLI reference</a><a href="#serve-the-files" data-level="2">Serve the files</a><a href="#troubleshoot-a-build" data-level="2">Troubleshoot a build</a><a href="#check-the-deployed-output-before-sharing-it" data-level="2">Check the deployed output before sharing it</a></nav></details></div>
+<article><h2 id="run-the-project-scripts">Run the project scripts</h2>
+<p>Use the scripts from <a href="/fae-suite-showcase/docs/">Create a manual</a>. Run the checks before building. Preview reads the generated files so you can test a deep link and reload it directly.</p>
+<div class="install" data-example="install"><dl><dt>npm</dt><dd><code>npm run check
+npm run build
+npm run preview</code></dd><dt>pnpm</dt><dd><code>pnpm run check
+pnpm run build
+pnpm run preview</code></dd><dt>Yarn</dt><dd><code>yarn run check
+yarn run build
+yarn run preview</code></dd><dt>Bun</dt><dd><code>bun run check
+bun run build
+bun run preview</code></dd></dl></div>
+<h2 id="cli-reference">CLI reference</h2>
+<p>The scripts call <code>docs &lt;command&gt; &lt;project&gt;</code>. The project is the directory containing <code>docs/</code> and the optional <code>docs.config.ts</code>. Use <code>.</code> for the current directory. Run a local binary through your package scripts.</p>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Reads</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dev .</code></td>
+<td>Source files</td>
+<td>Serves an in-memory build on loopback, watches changes and reports rebuilds. Refresh the browser after editing.</td>
+</tr>
+<tr>
+<td><code>check .</code></td>
+<td>Source files</td>
+<td>Checks settings, page IDs, Markdown links and browser bundles without replacing the output directory.</td>
+</tr>
+<tr>
+<td><code>build .</code></td>
+<td>Source files</td>
+<td>Writes a static site and <code>docs-build.json</code> to <code>dist/docs/</code>.</td>
+</tr>
+<tr>
+<td><code>preview .</code></td>
+<td>Last build</td>
+<td>Serves the static output. Rebuild to see edits.</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>Both servers default to port <code>4397</code>. To preview while the development server is still running, use a separate port. Open the printed URL, including the configured path. Restart the server when changing the base path.</p>
+<div class="install" data-example="install"><dl><dt>npm</dt><dd><code>npm run preview -- --port 4398</code></dd><dt>pnpm</dt><dd><code>pnpm run preview --port 4398</code></dd><dt>Yarn</dt><dd><code>yarn run preview --port 4398</code></dd><dt>Bun</dt><dd><code>bun run preview --port 4398</code></dd></dl></div>
+<h2 id="serve-the-files">Serve the files</h2>
+<p>The build writes <code>dist/docs/</code>. Serve its contents at the configured base. For <code>base: '/manual/'</code>, the index belongs at <code>/manual/index.html</code> and assets belong under <code>/manual/assets/</code>. Configure directory indexes so an article such as <code>/manual/filters/</code> resolves to its own HTML file.</p>
+<h2 id="troubleshoot-a-build">Troubleshoot a build</h2>
+<ul>
+<li><strong>Output directory belongs to another build</strong> — Check which project owns <code>dist/docs/</code>. The CLI looks for its own build marker before replacing an existing directory. Keep other build output separate.</li>
+<li><strong>Preview cannot find the build marker</strong> — Run the build script in the same project first.</li>
+<li><strong>Unresolved link</strong> — Check the relative filename and heading slug. A renamed heading changes its anchor.</li>
+<li><strong>Unknown example</strong> — Match the directive key to the examples map, then check the module path and its exported <code>mount</code> function.</li>
+<li><strong>Missing navigation entry</strong> — Add the page ID once or remove the explicit list to use automatic discovery.</li>
+<li><strong>Missing styles after publishing</strong> — Compare the asset URL with the configured base and the directory the server exposes.</li>
+</ul>
+<p>Test the built site with a direct page load, a search result and a live example. Rebuild after changing content or the site path.</p>
+<h2 id="check-the-deployed-output-before-sharing-it">Check the deployed output before sharing it</h2>
+<p>Serve the static folder using the intended URL prefix, then open a nested article directly. Follow its browser-loaded assets, choose an example, and run a search that leads to a section anchor.</p>
+<p>If preview works but deployment fails, inspect network requests for the reader script and search index. Verify content types and path prefixes before rebuilding examples.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docs/catalog/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Client-side catalog</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docs/troubleshooting/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Troubleshooting</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#run-the-project-scripts" data-level="2">Run the project scripts</a><a href="#cli-reference" data-level="2">CLI reference</a><a href="#serve-the-files" data-level="2">Serve the files</a><a href="#troubleshoot-a-build" data-level="2">Troubleshoot a build</a><a href="#check-the-deployed-output-before-sharing-it" data-level="2">Check the deployed output before sharing it</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docs/","title":"FAE Docs","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"publishing","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docs-DBuARY1k.js"></script>
+</body></html>

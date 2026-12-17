@@ -1,0 +1,1 @@
+import{reactExports as v0}from"./index-C01bxEy5.js";import{useNativeControl as v1}from"./useNativeControl-SYxoUk4i.js";import{attachActionButton as v2}from"./reader-B7bHN_f1.js";function v3(v3,v4,v5){const v6=v0.useCallback((v0,v1)=>v2(v0,v3,v1,!1),[v3]),v7=v1(v6,v4);return v0.useImperativeHandle(v5,()=>v7.current,[v7]),v7}export{v3 as useActionButton};

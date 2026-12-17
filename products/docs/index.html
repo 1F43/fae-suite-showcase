@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- Provides the landing-page host and loads the suite showcase entry point. -->
+
+<html lang="en" data-mode="system">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Publish a searchable manual with topic navigation, live component examples and an API reference.">
+  <title>FAE Docs</title>
+  <link rel="icon" href="/fae-suite-showcase/assets/docs.svg">
+  <script>
+    try {
+      const mode = localStorage.getItem('docs:/:mode');
+      if (mode) document.documentElement.dataset.mode = mode;
+    } catch {}
+    const selected = document.documentElement.dataset.mode;
+    if (selected === 'light' || (selected === 'system' && matchMedia('(prefers-color-scheme: light)').matches))
+      document.documentElement.classList.add('light-theme');
+  </script>
+  <script type="module" crossorigin src="/fae-suite-showcase/assets/index-DwujMazU.js"></script>
+  <link rel="modulepreload" crossorigin href="/fae-suite-showcase/assets/site-Bc8iRa0x.js">
+<link rel="stylesheet" href="/fae-suite-showcase/assets/landing-D78FqLH1.css"></head>
+<body data-product="docs">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="docs-header">
+    <div class="mast-inner docs-header-inner">
+      <strong class="brand"><img src="data:image/svg+xml,%3c!--%20Supplies%20the%20shared%20mark%20for%20the%20showcase%20header%20and%20product%20branding.%20--%3e%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cstyle%3e%20.base%20{%20fill:%20%235540C3;%20}%20.lift%20{%20fill:%20%23947DF5;%20}%20@media%20(prefers-color-scheme:%20dark)%20{%20.base%20{%20fill:%20%237961EF;%20}%20.lift%20{%20fill:%20%23B5A4FF;%20}%20}%20%3c/style%3e%3crect%20class='base'%20x='9'%20y='9'%20width='12'%20height='46'%20rx='5'/%3e%3crect%20class='base'%20x='26'%20y='9'%20width='29'%20height='12'%20rx='5'/%3e%3crect%20class='lift'%20x='26'%20y='26'%20width='24'%20height='12'%20rx='5'/%3e%3crect%20class='lift'%20x='26'%20y='43'%20width='17'%20height='12'%20rx='5'/%3e%3c/svg%3e" alt=""><a href="/fae-suite-showcase/">FAE Suite</a></strong>
+      <div class="libraries"><a href="/fae-suite-showcase/products/ui/">UI</a><a href="/fae-suite-showcase/products/grid/">Grid</a><a href="/fae-suite-showcase/products/docking/">Docking</a><a href="/fae-suite-showcase/products/charts/">Charts</a><a href="/fae-suite-showcase/products/docs/" aria-current="page">Docs</a></div>
+      <div class="mast-actions">
+        <div class="theme-switch"></div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="suite-home">
+      <section class="overview" aria-labelledby="hero-title">
+    <div class="overview-bar">
+      <strong class="library-name"><img class="product-mark" alt="" src="/fae-suite-showcase/assets/docs.svg"> FAE Docs</strong>
+      <div data-action="Get started"><a href="/fae-suite-showcase/docs/#create-a-manual">Get started</a></div>
+    </div>
+    <div class="intro">
+      <h1 id="hero-title">Documentation with working examples</h1>
+      <p>Publish a searchable manual with topic navigation, live component examples and an API reference.</p>
+    </div>
+  </section>
+  <section class="product-detail" aria-label="Docs demonstration and guides">
+    <figure class="example">
+      <div class="demo-frame">
+        <div class="sample-workspace demo-docs" data-demo="docs" role="group" aria-label="Documentation reader" aria-describedby="hint"><article class="guide-page" data-guide="index"><strong>Filter and sort</strong><p>Open the filter beside <strong>Group</strong> and clear <strong>Editing</strong> to see navigation controls only. Select a column heading to change the sort order.</p>
+<div class="live-example" data-example="filter"><noscript>Enable JavaScript to try this example.</noscript></div><p><a href="/fae-suite-showcase/grid/data-grid/">Read the Data Grid guide</a></p>
+</article><article class="guide-page" data-guide="keyboard" hidden><strong>Keyboard shortcuts</strong><p>Use the keyboard to move through navigation and return to the control you opened. Expand a shortcut to see the steps.</p>
+<div class="live-example" data-example="shortcuts"><noscript>Enable JavaScript to try this example.</noscript></div><p><a href="/fae-suite-showcase/ui/navigation-menu/">Explore Navigation Menu</a></p>
+</article><article class="guide-page" data-guide="workspace" hidden><strong>Arrange a workspace</strong><p>Docking lets users arrange tools around their work. The drop target determines whether a panel joins a tab group or gets its own pane.</p>
+<div class="live-example" data-example="workspace"><noscript>Enable JavaScript to try this example.</noscript></div><p><a href="/fae-suite-showcase/docking/playground.html">Open the Docking playground</a></p>
+</article><article class="guide-page" data-guide="properties" hidden><strong>Edit component properties</strong><p>Property Grid maps named properties to editors. Change the value or step below to update the same Number Input without recreating it.</p>
+<div class="live-example" data-example="properties"><noscript>Enable JavaScript to try this example.</noscript></div><p><a href="/fae-suite-showcase/grid/property-grid/">Read the Property Grid guide</a></p>
+</article><article class="guide-page" data-guide="dates" hidden><strong>Select a date range</strong><p>A date range uses one picker for its start and end dates. Pick a new range to see both dates update together.</p>
+<div class="live-example" data-example="dates"><noscript>Enable JavaScript to try this example.</noscript></div><p><a href="/fae-suite-showcase/ui/temporal-picker/">Explore Date Picker</a></p>
+</article><article class="guide-page" data-guide="chart" hidden><strong>Navigate live charts</strong><p>Linked panes share a time window so you can compare series at the same instant. Each pane keeps its own value scale.</p>
+<div class="live-example" data-example="chart"><noscript>Enable JavaScript to try this example.</noscript></div><p><a href="/fae-suite-showcase/charts/panes/">Read the linked panes guide</a></p>
+</article></div>
+      </div>
+      <figcaption id="hint">Browse a topic or try an example directly inside the guide.</figcaption>
+    </figure>
+    <section class="product-example" aria-labelledby="additional-example">
+      <div class="product-section-heading"><h2 id="additional-example">Look up a component option</h2><p>Search the API reference by property, type or description.</p></div>
+      <div class="demo-frame"><div class="additional-demo additional-docs" data-demo="docs" data-additional-demo></div></div>
+    </section>
+    <section class="product-guides" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">Guides and examples</h2>
+      <nav class="guide-rail" aria-label="Docs guides">
+        <div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/docs/authoring/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="EditIcon"></span>
+            <div><strong>Writing articles</strong><p>Organize headings, add notes and link to another task.</p></div>
+          </a>
+        </div><div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/docs/examples/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="PlayIcon"></span>
+            <div><strong>Live examples</strong><p>Mount a component inside an article and expose the source.</p></div>
+          </a>
+        </div><div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/docs/theming/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="SettingsIcon"></span>
+            <div><strong>Theming</strong><p>Try a reading width, copy the CSS and adjust spacing for different screens.</p></div>
+          </a>
+        </div><div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/docs/configuration/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="SettingsIcon"></span>
+            <div><strong>Configuration</strong><p>Customize the navigation, page layout and site identity.</p></div>
+          </a>
+        </div><div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/docs/frameworks/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="ConnectionsIcon"></span>
+            <div><strong>Frameworks</strong><p>Mount a component inside an article and clean it up when readers leave.</p></div>
+          </a>
+        </div><div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/docs/publishing/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="ExportIcon"></span>
+            <div><strong>Publishing</strong><p>Check the links and deploy the static build.</p></div>
+          </a>
+        </div>
+      </nav>
+    </section>
+  </section>
+      </main><footer class="site-footer"><nav aria-label="All libraries"><a href="/fae-suite-showcase/products/ui/">UI</a><a href="/fae-suite-showcase/products/grid/">Grid</a><a href="/fae-suite-showcase/products/docking/">Docking</a><a href="/fae-suite-showcase/products/charts/">Charts</a><a href="/fae-suite-showcase/products/docs/" aria-current="page">Docs</a></nav></footer>
+</body>
+</html>

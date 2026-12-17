@@ -1,0 +1,98 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/charts/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Compare values across two independent coordinates."><title>3D columns · FAE Charts</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/charts.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/charts.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/charts/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/charts.svg" alt=""></span></span><span class="brand-title">FAE Charts</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Guide</summary><a href="/fae-suite-showcase/charts/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/charts/package/" data-page-id="package" >Imports and SSR</a></details><details data-group="1" data-expanded="true" open><summary>Canvas charts</summary><a href="/fae-suite-showcase/charts/line-area/" data-page-id="line-area" >Line</a><a href="/fae-suite-showcase/charts/area/" data-page-id="area" >Area</a><a href="/fae-suite-showcase/charts/candlesticks/" data-page-id="candlesticks" >Candlesticks</a><a href="/fae-suite-showcase/charts/panes/" data-page-id="panes" >Linked panes</a><a href="/fae-suite-showcase/charts/heatmap/" data-page-id="heatmap" >Heatmap</a></details><details data-group="2" data-expanded="true" open><summary>3D charts</summary><a href="/fae-suite-showcase/charts/spatial/" data-page-id="spatial" >Spatial scatter</a><a href="/fae-suite-showcase/charts/line-3d/" data-page-id="line-3d" >3D line</a><a href="/fae-suite-showcase/charts/bubble-3d/" data-page-id="bubble-3d" >3D bubble</a><a href="/fae-suite-showcase/charts/columns-3d/" data-page-id="columns-3d" aria-current="page">3D columns</a></details><details data-group="3" data-expanded="true" open><summary>Surfaces and volumes</summary><a href="/fae-suite-showcase/charts/surface/" data-page-id="surface" >3D surface</a><a href="/fae-suite-showcase/charts/volume/" data-page-id="volume" >Volume rendering</a><a href="/fae-suite-showcase/charts/isosurface/" data-page-id="isosurface" >Isosurface</a><a href="/fae-suite-showcase/charts/vector-field/" data-page-id="vector-field" >Vector field</a></details><details data-group="4" data-expanded="true" open><summary>Customization</summary><a href="/fae-suite-showcase/charts/custom-chart/" data-page-id="custom-chart" >Custom charts</a><a href="/fae-suite-showcase/charts/custom-painting/" data-page-id="custom-painting" >Custom painting</a><a href="/fae-suite-showcase/charts/live-painting/" data-page-id="live-painting" >Live painting</a></details><details data-group="5" data-expanded="true" open><summary>Categories</summary><a href="/fae-suite-showcase/charts/grouped-bars/" data-page-id="grouped-bars" >Grouped bars</a><a href="/fae-suite-showcase/charts/stacked-area/" data-page-id="stacked-area" >Percent stacked area</a><a href="/fae-suite-showcase/charts/doughnut/" data-page-id="doughnut" >Doughnut</a></details><details data-group="6" data-expanded="true" open><summary>Distributions</summary><a href="/fae-suite-showcase/charts/scatter/" data-page-id="scatter" >Scatter</a><a href="/fae-suite-showcase/charts/histogram/" data-page-id="histogram" >Histogram</a><a href="/fae-suite-showcase/charts/box-plot/" data-page-id="box-plot" >Box plot</a><a href="/fae-suite-showcase/charts/violin/" data-page-id="violin" >Violin</a><a href="/fae-suite-showcase/charts/floating-bars/" data-page-id="floating-bars" >Floating bars</a><a href="/fae-suite-showcase/charts/range-band/" data-page-id="range-band" >Range band</a></details><details data-group="7" data-expanded="true" open><summary>Comparisons</summary><a href="/fae-suite-showcase/charts/waterfall/" data-page-id="waterfall" >Waterfall</a><a href="/fae-suite-showcase/charts/baseline/" data-page-id="baseline" >Baseline</a><a href="/fae-suite-showcase/charts/radar/" data-page-id="radar" >Radar</a><a href="/fae-suite-showcase/charts/polar-area/" data-page-id="polar-area" >Polar area</a><a href="/fae-suite-showcase/charts/bubble/" data-page-id="bubble" >Bubble</a><a href="/fae-suite-showcase/charts/gauge/" data-page-id="gauge" >Gauge</a></details><details data-group="8" data-expanded="true" open><summary>Hierarchy and flow</summary><a href="/fae-suite-showcase/charts/treemap/" data-page-id="treemap" >Treemap</a><a href="/fae-suite-showcase/charts/sunburst/" data-page-id="sunburst" >Sunburst</a><a href="/fae-suite-showcase/charts/funnel/" data-page-id="funnel" >Funnel</a><a href="/fae-suite-showcase/charts/sankey/" data-page-id="sankey" >Sankey</a></details><details data-group="9" data-expanded="true" open><summary>Geography</summary><a href="/fae-suite-showcase/charts/map/" data-page-id="map" >Map</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/charts/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">3D columns</span></nav>
+<header class="article-head"><h1>3D columns</h1><p class="lead">Compare values across two independent coordinates.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#preview" data-level="2">Preview</a><a href="#use-a-consistent-base-level" data-level="2">Use a consistent base level</a><a href="#props" data-level="2">Props</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#preview" data-level="2">Preview</a><a href="#use-a-consistent-base-level" data-level="2">Use a consistent base level</a><a href="#props" data-level="2">Props</a></nav></details></div>
+<article><h2 id="preview">Preview</h2>
+<p>Pass <code>{ x, y, z }</code> observations. The chart measures column spacing in data coordinates. Hover a face to inspect its value.</p>
+<div class="live-example" data-example="columns-3d"><noscript>Enable JavaScript to try this example.</noscript></div><h2 id="use-a-consistent-base-level">Use a consistent base level</h2>
+<p>Put comparable measurements on the same pair of spatial coordinates and give each bar a common value baseline. Compare values along one row of the coordinate grid, then rotate the camera to reveal the columns behind it.</p>
+<p>Leave missing measurements out or represent them explicitly in surrounding notes. A zero-height bar implies a measured zero.</p>
+<h2 id="props">Props</h2>
+<p>Import <code>columnSeries</code> from <code>@fae-suite/charts-spatial</code> and pass the result to <code>createSpatialChart</code>.</p>
+<div class="table-scroll"><div class="ui-type-table-frame"><table data-docs-type-table="" class="ui-type-table">
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mesh</code></td>
+<td><code>boolean</code></td>
+<td>Overlay edges on the filled geometry. Adjust the edge weight with <code>--chart-spatial-mesh-opacity</code>.</td>
+</tr>
+<tr>
+<td><code>showGrid</code></td>
+<td><code>boolean</code></td>
+<td>Show the reference grid independently of the axes.</td>
+</tr>
+<tr>
+<td><code>showAxes</code></td>
+<td><code>boolean</code></td>
+<td>Show the three axes, titles and tick labels.</td>
+</tr>
+<tr>
+<td><code>legend</code></td>
+<td><code>boolean</code></td>
+<td>Show an interactive series legend.</td>
+</tr>
+<tr>
+<td><code>tooltip</code></td>
+<td><code>ChartTooltipOptions</code></td>
+<td>Set to false to hide hover details.</td>
+</tr>
+<tr>
+<td><code>xAxis, yAxis, zAxis</code></td>
+<td><code>SpatialAxisOptions</code></td>
+<td>Define the domain, title, tick count and formatter per axis.</td>
+</tr>
+<tr>
+<td><code>baseline</code></td>
+<td>number</td>
+<td>Height from which columns extend. Defaults to zero.</td>
+</tr>
+<tr>
+<td><code>widthRatio</code></td>
+<td>number</td>
+<td>Fraction of the nearest spacing used for each column.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>string</td>
+<td>Overrides <code>--chart-spatial-column</code>. Corners use <code>--chart-mark-radius</code>.</td>
+</tr>
+<tr>
+<td><code>camera</code></td>
+<td>object</td>
+<td>Sets azimuth, elevation and distance on the chart.</td>
+</tr>
+<tr>
+<td><code>interaction</code></td>
+<td>object</td>
+<td>Toggle drag and zoom independently.</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>Drag to rotate, Shift-drag to pan, and scroll to zoom. With the chart focused, use the arrow keys to rotate and Home to reset. Brush and lasso select projected samples.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/charts/bubble-3d/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>3D bubble</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/charts/surface/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>3D surface</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#preview" data-level="2">Preview</a><a href="#use-a-consistent-base-level" data-level="2">Use a consistent base level</a><a href="#props" data-level="2">Props</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/charts/","title":"FAE Charts","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"columns-3d","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-charts-XErhxsS1.js"></script>
+</body></html>

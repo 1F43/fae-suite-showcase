@@ -1,0 +1,1 @@
+function v0(v0){return void 0!==v0.maxSelected&&Number.isFinite(v0.maxSelected)?Math.max(0,Math.trunc(v0.maxSelected)):1/0}function v1(v1,v2){const v3=[...v1.value],v4=new Set(v3),v5=v0(v1);for(const v0 of v2){if(v3.length>=v5)break;v0&&!v4.has(v0)&&(v4.add(v0),v3.push(v0))}v3.length!==v1.value.length&&v1.onChange(v3)}export{v1 as appendTokens,v0 as selectionLimit};

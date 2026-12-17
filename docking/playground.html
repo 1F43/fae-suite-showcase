@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Hosts the interactive docking workspace used to try panel placement and controls. -->
+
+<html lang="en" class="dock-theme">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>FAE Docking · Playground</title>
+    <link rel="icon" href="/fae-suite-showcase/assets/docking.svg">
+    <script type="module" crossorigin src="/fae-suite-showcase/assets/playground-BQ_A9XQm.js"></script>
+    <link rel="modulepreload" crossorigin href="/fae-suite-showcase/assets/inputAttributes-Bnx5uH_4.js">
+    <link rel="modulepreload" crossorigin href="/fae-suite-showcase/assets/ui-C6-SA1Sk.js">
+    <link rel="modulepreload" crossorigin href="/fae-suite-showcase/assets/checkbox-V1gaxWjU.js">
+    <link rel="modulepreload" crossorigin href="/fae-suite-showcase/assets/instruments-CAyifBaj.js">
+    <link rel="modulepreload" crossorigin href="/fae-suite-showcase/assets/textField-CnrLicNX.js">
+    <link rel="stylesheet" crossorigin href="/fae-suite-showcase/assets/inputAttributes-CWJqT687.css">
+    <link rel="stylesheet" crossorigin href="/fae-suite-showcase/assets/ui-Cnupte_f.css">
+    <link rel="stylesheet" crossorigin href="/fae-suite-showcase/assets/instruments-DLrdWYzV.css">
+    <link rel="stylesheet" crossorigin href="/fae-suite-showcase/assets/playground-CKs3OotF.css">
+  </head>
+  <body class="docking-playground">
+    <header class="docs-header docs-header-inner playground-topbar">
+      <a class="skip" href="#content">Skip to workspace</a>
+      <div class="playground-brand">
+        <span class="brand"><img class="brand-mark" src="/fae-suite-showcase/assets/docking.svg" alt="">FAE Docking</span>
+        <h1>Playground</h1>
+      </div>
+      <div id="layout-tabs"></div>
+      <div class="playground-links">
+        <div id="playground-docs"></div>
+        <div id="playground-theme"></div>
+      </div>
+    </header>
+    <main id="content" class="workbench" tabindex="-1">
+      <section class="workspace-column" aria-label="Workspace">
+        <div class="workspace-toolbar">
+          <div class="workspace-commands">
+            <div id="add"></div><span id="undo"></span><span id="redo"></span>
+            <span id="show-toolbar"></span><span id="open-window"></span>
+          </div>
+          <div class="workspace-commands workspace-actions" id="workspace-actions">
+            <span id="save"></span><span id="restore"></span><span id="reset-layout"></span>
+            <span id="options-toggle" hidden></span>
+          </div>
+        </div>
+        <div id="workspace"></div>
+        <p role="status" id="status"></p>
+      </section>
+      <aside id="options-panel" aria-labelledby="options-heading" inert aria-hidden="true">
+        <div class="settings-tools">
+          <div class="settings-heading">
+            <h2 id="options-heading" tabindex="-1">Options</h2>
+            <span id="defaults"></span>
+          </div>
+          <div id="options-search"></div>
+        </div>
+        <div class="settings-list">
+          <div class="settings-viewport" id="settings-viewport">
+            <form id="controls"></form>
+            <p id="options-empty" role="status" hidden>No matching options</p>
+
+          </div>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,226 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docking/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Look up workspace options, commands, state, and events."><title>Workspace API · FAE Docking</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docking.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docking/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></span><span class="brand-title">FAE Docking</span></a><div class="top-actions"><a class="topbar-link ui-standard-button" href="/fae-suite-showcase/docking/playground.html">Playground</a><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docking/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docking/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docking/getting-started/" data-page-id="getting-started" >Create a workspace</a><a href="/fae-suite-showcase/docking/frameworks/" data-page-id="frameworks" >Framework integration</a><a href="/fae-suite-showcase/docking/workspace/" data-page-id="workspace" >Build a workspace</a></details><details data-group="1" data-expanded="true" open><summary>Workspaces</summary><a href="/fae-suite-showcase/docking/compact-grid/" data-page-id="compact-grid" >Layout tree</a><a href="/fae-suite-showcase/docking/panels/" data-page-id="panels" >Open and close panels</a><a href="/fae-suite-showcase/docking/tabs/" data-page-id="tabs" >Tabs and tab groups</a><a href="/fae-suite-showcase/docking/acquisition/" data-page-id="acquisition" >Dock and auto-hide</a></details><details data-group="2" data-expanded="true" open><summary>Windows and state</summary><a href="/fae-suite-showcase/docking/floating/" data-page-id="floating" >Floating panels</a><a href="/fae-suite-showcase/docking/windows/" data-page-id="windows" >Pop-out windows</a><a href="/fae-suite-showcase/docking/persistence/" data-page-id="persistence" >Save and restore layouts</a><a href="/fae-suite-showcase/docking/customization/" data-page-id="customization" >Customize a workspace</a></details><details data-group="3" data-expanded="true" open><summary>Layout components</summary><a href="/fae-suite-showcase/docking/splitview/" data-page-id="splitview" >Splitview</a><a href="/fae-suite-showcase/docking/gridview/" data-page-id="gridview" >Gridview</a><a href="/fae-suite-showcase/docking/paneview/" data-page-id="paneview" >Paneview</a><a href="/fae-suite-showcase/docking/splitter/" data-page-id="splitter" >Splitter</a></details><details data-group="4" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docking/workspace-api/" data-page-id="workspace-api" aria-current="page">Workspace API</a><a href="/fae-suite-showcase/docking/panel-api/" data-page-id="panel-api" >Panel lifecycle</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docking/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Workspace API</span></nav>
+<header class="article-head"><h1>Workspace API</h1><p class="lead">Look up workspace options, commands, state, and events.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#creation-options" data-level="2">Creation options</a><a href="#commands" data-level="2">Commands</a><a href="#events" data-level="2">Events</a><a href="#use-change-events-to-keep-the-app-in-sync" data-level="2">Use change events to keep the app in sync</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#creation-options" data-level="2">Creation options</a><a href="#commands" data-level="2">Commands</a><a href="#events" data-level="2">Events</a><a href="#use-change-events-to-keep-the-app-in-sync" data-level="2">Use change events to keep the app in sync</a></nav></details></div>
+<article><p><code>createDock(host, options)</code> returns a <code>BrowserDock</code>. React, Vue, Angular, and the custom element expose the same object through their ready callback or event. See <a href="/fae-suite-showcase/docking/getting-started/">Create a workspace</a> and <a href="/fae-suite-showcase/docking/frameworks/">Framework integration</a>.</p>
+<h2 id="creation-options">Creation options</h2>
+<div class="table-scroll"><div class="ui-type-table-frame"><table data-docs-type-table="" class="ui-type-table">
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>panels</code></td>
+<td><code>Readonly&lt;Record&lt;string, DockPanelDefinition&gt;&gt;</code></td>
+<td>Register definitions by component key. Supply either <code>panels</code> or <code>panel</code>.</td>
+</tr>
+<tr>
+<td><code>panel</code></td>
+<td><code>(id: string) =&gt; DockPanelDefinition</code></td>
+<td>Resolve a panel definition by component key.</td>
+</tr>
+<tr>
+<td><code>initialPanels</code></td>
+<td><code>readonly DockPanelOptions[]</code></td>
+<td>Start from an ordered list of panel instances. Supply either <code>initialPanels</code> or <code>layout</code>.</td>
+</tr>
+<tr>
+<td><code>layout</code></td>
+<td><code>BrowserLayout</code></td>
+<td>Start from a <a href="/fae-suite-showcase/docking/compact-grid/">layout tree</a>.</td>
+</tr>
+<tr>
+<td><code>appearance</code></td>
+<td><code>Partial&lt;DockAppearance&gt;</code></td>
+<td>Configure headers, spacing, tab overflow, floating behavior, and rendering defaults.</td>
+</tr>
+<tr>
+<td><code>panelOptions</code></td>
+<td><code>DockPanelOptionsResolver</code></td>
+<td>Override definition settings for a specific instance.</td>
+</tr>
+<tr>
+<td><code>resolveComponent</code></td>
+<td><code>(panelId: string) =&gt; string</code></td>
+<td>Resolve a component key when a panel entry supplies only an ID.</td>
+</tr>
+<tr>
+<td><code>missingComponent</code></td>
+<td><code>'error' | 'placeholder'</code></td>
+<td>With a component map, choose <code>error</code> or <code>placeholder</code> for unknown keys.</td>
+</tr>
+<tr>
+<td><code>canDrop</code></td>
+<td><code>(sourceId: string | undefined, target: DockTarget, wholeGroup: boolean) =&gt; boolean</code></td>
+<td>Accept or reject a drop destination.</td>
+</tr>
+<tr>
+<td><code>keyboardShortcuts</code></td>
+<td><code>boolean</code></td>
+<td>Enable workspace keyboard shortcuts. Enabled by default.</td>
+</tr>
+<tr>
+<td><code>fixedBars</code></td>
+<td><code>readonly DockFixedBar[]</code></td>
+<td>Reserve space for top or bottom bars.</td>
+</tr>
+<tr>
+<td><code>contextMenu</code></td>
+<td><code>DockMenuProvider</code></td>
+<td>Supply context menu items.</td>
+</tr>
+<tr>
+<td><code>onAddTab</code></td>
+<td><code>(reference: string, dock: BrowserDock, anchor: DockMenuAnchor) =&gt; void</code></td>
+<td>Handle a request to add a tab.</td>
+</tr>
+<tr>
+<td><code>groupActions</code></td>
+<td><code>(group: BrowserGroup, dock: BrowserDock) =&gt; HTMLElement | undefined</code></td>
+<td>Provide custom actions for a group.</td>
+</tr>
+<tr>
+<td><code>mountEmpty</code></td>
+<td><code>(host: HTMLElement, dock: BrowserDock) =&gt; void | (() =&gt; void)</code></td>
+<td>Render content for an empty workspace.</td>
+</tr>
+<tr>
+<td><code>locale</code></td>
+<td><code>string</code></td>
+<td>Set the workspace language.</td>
+</tr>
+<tr>
+<td><code>messages</code></td>
+<td><code>Readonly&lt;Record&lt;string, string | undefined&gt;&gt;</code></td>
+<td>Override built-in messages.</td>
+</tr>
+</tbody>
+</table></div></div>
+<h2 id="commands">Commands</h2>
+<p>Commands that identify a group take the ID of a panel in that group. Use <code>getPanelLocation(id)</code> to read the current location and <code>getPanePanelIds(id)</code> to read the tabs in its visible pane.</p>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/fae-suite-showcase/docking/panels/">Open or close panels</a></td>
+<td><code>addPanel()</code>, <code>close()</code>, <code>closePane()</code>, <code>closeGroup()</code>, <code>getClosedPanels()</code>, <code>reopen()</code>, <code>forgetClosedPanel()</code></td>
+</tr>
+<tr>
+<td><a href="/fae-suite-showcase/docking/tabs/">Work with tabs</a></td>
+<td><code>activate()</code>, <code>rename()</code>, <code>pin()</code>, <code>setTabGroup()</code>, <code>moveTabGroup()</code>, <code>removeTabGroup()</code>, <code>setHeaderPosition()</code></td>
+</tr>
+<tr>
+<td><a href="/fae-suite-showcase/docking/acquisition/">Place or auto-hide panels</a></td>
+<td><code>move()</code>, <code>moveGroup()</code>, <code>canDrop()</code>, <code>canPerform()</code>, <code>dockToEdge()</code>, <code>autoHide()</code>, <code>autoHideGroup()</code>, <code>openFlyout()</code>, <code>closeFlyout()</code>, <code>getOpenFlyout()</code></td>
+</tr>
+<tr>
+<td><a href="/fae-suite-showcase/docking/floating/">Float and dock groups</a></td>
+<td><code>floatPanel()</code>, <code>floatGroup()</code>, <code>dockPanel()</code>, <code>dockGroup()</code></td>
+</tr>
+<tr>
+<td><a href="/fae-suite-showcase/docking/windows/">Manage pop-outs</a></td>
+<td><code>popoutGroup()</code>, <code>returnPopout()</code>, <code>returnPopoutTab()</code>, <code>getPopouts()</code></td>
+</tr>
+<tr>
+<td>Resize or fold groups</td>
+<td><code>setPaneSize(id, pixels, axis?)</code>, <code>setGroupConstraints()</code>, <code>fold()</code>, <code>maximize(id)</code>, <code>maximize(null)</code> to restore</td>
+</tr>
+<tr>
+<td>Focus panels</td>
+<td><code>focusPanel()</code>, <code>focusNextPanel()</code></td>
+</tr>
+<tr>
+<td><a href="/fae-suite-showcase/docking/persistence/">Save or replace layouts</a></td>
+<td><code>saveLayout()</code>, <code>restoreLayout()</code>, <code>setLayout()</code>, <code>syncLayout()</code>, <code>undo()</code>, <code>redo()</code></td>
+</tr>
+<tr>
+<td><a href="/fae-suite-showcase/docking/customization/">Update appearance and bars</a></td>
+<td><code>setOptions()</code>, <code>setLocale()</code>, <code>setFixedBarVisible()</code>, <code>setFixedBarFolded()</code></td>
+</tr>
+<tr>
+<td><a href="/fae-suite-showcase/docking/panel-api/">Read or update panel data</a></td>
+<td><code>getPanelHandle()</code>, <code>getPanelTitle()</code>, <code>getPanelData()</code>, <code>setPanelData()</code></td>
+</tr>
+</tbody>
+</table></div></div>
+<p>The current layout is available through <code>dock.layout</code>. Read <code>dock.options</code> for resolved appearance options and <code>dock.canUndo</code> or <code>dock.canRedo</code> to check history. Call <code>dispose()</code> when removing a workspace mounted with <code>createDock()</code>.</p>
+<h2 id="events">Events</h2>
+<p><code>dock.on(type, handler)</code> returns an unsubscribe function. Use events to update surrounding UI or enforce application rules. Cancel a proposed layout change with <code>preventDefault()</code> during the callback.</p>
+<pre><code class="language-ts">const stop = dock.on('beforeLayoutChange', ({ next, preventDefault }) =&gt; {
+  if (!layoutIsAllowed(next)) preventDefault();
+});
+</code></pre>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Payload or timing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>beforeLayoutChange</code></td>
+<td><code>previous</code>, <code>next</code>, and <code>preventDefault()</code> before a proposed change is applied.</td>
+</tr>
+<tr>
+<td><code>layoutChanged</code></td>
+<td><code>previous</code> and <code>layout</code> after a change. <code>dataOnly</code> is true for a change made through <code>setPanelData()</code>.</td>
+</tr>
+<tr>
+<td><code>beforeDrag</code>, <code>beforeDrop</code></td>
+<td>Cancellable interaction events. <code>beforeDrop</code> includes the destination <code>target</code>.</td>
+</tr>
+<tr>
+<td><code>panelAdded</code>, <code>panelRemoved</code>, <code>panelActivated</code>, <code>panelMoved</code></td>
+<td>The affected panel ID.</td>
+</tr>
+<tr>
+<td><code>panelTitleChanged</code>, <code>panelDataChanged</code></td>
+<td>Panel ID and the updated title or data.</td>
+</tr>
+<tr>
+<td><code>groupAdded</code>, <code>groupRemoved</code>, <code>groupChanged</code></td>
+<td>The affected group. <code>groupChanged</code> also includes the previous group.</td>
+</tr>
+<tr>
+<td><code>panelLocationChanged</code></td>
+<td>Panel ID and its previous and current locations, where available.</td>
+</tr>
+<tr>
+<td><code>popoutResult</code>, <code>popoutClosed</code></td>
+<td>The outcome of an attempt to pop out a group, or the window and panel IDs when it closes.</td>
+</tr>
+</tbody>
+</table></div></div>
+<h2 id="use-change-events-to-keep-the-app-in-sync">Use change events to keep the app in sync</h2>
+<p>Inspect the workspace layout after a move and subscribe to the change you need for saving or updating a toolbar. Use commands for layout modifications so the workspace can update rendering and notify the application together.</p>
+<p>If a stored layout stays unchanged, confirm you are calling a workspace command and saving after its change event rather than mutating a previously read tree.</p>
+<p>Choose your framework and copy all files from the file menu into the same folder. Use the supplied <code>index.html</code> and entry module in a project configured for that framework. In Angular, place the files under <code>src</code> and let the Angular builder load <code>main.ts</code>.</p><div class="live-example" data-example="view-source"></div></article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docking/splitter/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Splitter</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docking/panel-api/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Panel lifecycle</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#creation-options" data-level="2">Creation options</a><a href="#commands" data-level="2">Commands</a><a href="#events" data-level="2">Events</a><a href="#use-change-events-to-keep-the-app-in-sync" data-level="2">Use change events to keep the app in sync</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docking/","title":"FAE Docking","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"workspace-api","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docking-Bo0RZfpU.js"></script>
+</body></html>

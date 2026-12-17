@@ -1,0 +1,72 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docking/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Move panels into splits or tab groups, or open them on demand from edge rails."><title>Dock and auto-hide · FAE Docking</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docking.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docking/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></span><span class="brand-title">FAE Docking</span></a><div class="top-actions"><a class="topbar-link ui-standard-button" href="/fae-suite-showcase/docking/playground.html">Playground</a><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docking/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docking/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docking/getting-started/" data-page-id="getting-started" >Create a workspace</a><a href="/fae-suite-showcase/docking/frameworks/" data-page-id="frameworks" >Framework integration</a><a href="/fae-suite-showcase/docking/workspace/" data-page-id="workspace" >Build a workspace</a></details><details data-group="1" data-expanded="true" open><summary>Workspaces</summary><a href="/fae-suite-showcase/docking/compact-grid/" data-page-id="compact-grid" >Layout tree</a><a href="/fae-suite-showcase/docking/panels/" data-page-id="panels" >Open and close panels</a><a href="/fae-suite-showcase/docking/tabs/" data-page-id="tabs" >Tabs and tab groups</a><a href="/fae-suite-showcase/docking/acquisition/" data-page-id="acquisition" aria-current="page">Dock and auto-hide</a></details><details data-group="2" data-expanded="true" open><summary>Windows and state</summary><a href="/fae-suite-showcase/docking/floating/" data-page-id="floating" >Floating panels</a><a href="/fae-suite-showcase/docking/windows/" data-page-id="windows" >Pop-out windows</a><a href="/fae-suite-showcase/docking/persistence/" data-page-id="persistence" >Save and restore layouts</a><a href="/fae-suite-showcase/docking/customization/" data-page-id="customization" >Customize a workspace</a></details><details data-group="3" data-expanded="true" open><summary>Layout components</summary><a href="/fae-suite-showcase/docking/splitview/" data-page-id="splitview" >Splitview</a><a href="/fae-suite-showcase/docking/gridview/" data-page-id="gridview" >Gridview</a><a href="/fae-suite-showcase/docking/paneview/" data-page-id="paneview" >Paneview</a><a href="/fae-suite-showcase/docking/splitter/" data-page-id="splitter" >Splitter</a></details><details data-group="4" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docking/workspace-api/" data-page-id="workspace-api" >Workspace API</a><a href="/fae-suite-showcase/docking/panel-api/" data-page-id="panel-api" >Panel lifecycle</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docking/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Dock and auto-hide</span></nav>
+<header class="article-head"><h1>Dock and auto-hide</h1><p class="lead">Move panels into splits or tab groups, or open them on demand from edge rails.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#move-a-panel-or-group" data-level="2">Move a panel or group</a><a href="#auto-hide-tools" data-level="2">Auto-hide tools</a><a href="#restrict-moves" data-level="2">Restrict moves</a><a href="#choose-where-a-panel-opens" data-level="2">Choose where a panel opens</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#move-a-panel-or-group" data-level="2">Move a panel or group</a><a href="#auto-hide-tools" data-level="2">Auto-hide tools</a><a href="#restrict-moves" data-level="2">Restrict moves</a><a href="#choose-where-a-panel-opens" data-level="2">Choose where a panel opens</a></nav></details></div>
+<article><div class="live-example" data-example="acquisition"><noscript>Enable JavaScript to try this example.</noscript></div><h2 id="move-a-panel-or-group">Move a panel or group</h2>
+<p>To move a panel relative to an existing one, pass both instance IDs and a direction. An edge direction creates a split beside the target. <code>center</code> joins its tab strip. Pass <code>before</code> as a fourth argument to place the moved tab before another tab in the destination.</p>
+<p>Use the workspace API from the <a href="/fae-suite-showcase/docking/frameworks/#get-the-workspace-api">ready callback</a> to connect these commands to a control in your app.</p>
+<div data-docs-code-group>
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">dock.move('outline', 'editor', 'left');
+dock.move('notes', 'editor', 'center', 'editor');
+</code></pre>
+</div>
+<div data-code-label="React"><p>React</p><pre><code class="language-tsx">&lt;button type=&quot;button&quot; onClick={() =&gt; dock.move('outline', 'editor', 'left')}&gt;
+  Dock outline left
+&lt;/button&gt;
+</code></pre>
+</div>
+<div data-code-label="Vue"><p>Vue</p><pre><code class="language-vue">&lt;button type=&quot;button&quot; @click=&quot;dock.move('outline', 'editor', 'left')&quot;&gt;
+  Dock outline left
+&lt;/button&gt;
+</code></pre>
+</div>
+<div data-code-label="Angular"><p>Angular</p><pre><code class="language-html">&lt;button type=&quot;button&quot; (click)=&quot;dock.move('outline', 'editor', 'left')&quot;&gt;
+  Dock outline left
+&lt;/button&gt;
+</code></pre>
+</div>
+<div data-code-label="Web Components"><p>Web Components</p><pre><code class="language-ts">import type { DockWorkspaceElement } from '@fae-suite/docking/element';
+
+const workspace = document.querySelector&lt;DockWorkspaceElement&gt;('ui-workspace')!;
+document.querySelector('#dock-outline')?.addEventListener('click', () =&gt; {
+  workspace.api?.move('outline', 'editor', 'left');
+});
+</code></pre>
+</div>
+</div>
+<p>Use <code>dock.moveGroup(sourcePanel, targetPanel, direction)</code> when all the source group's panels should move together. Use <code>dock.dockToEdge(panelId, edge)</code> to place one panel at an outer edge of the workspace, independent of a target panel.</p>
+<h2 id="auto-hide-tools">Auto-hide tools</h2>
+<p>An auto-hidden panel appears on an edge rail without taking up space in the main docked layout. Users open the panel as a flyout by selecting its rail tab. Pass any group's member to <code>autoHideGroup()</code> to put the group on the rail together.</p>
+<pre><code class="language-ts">dock.autoHide('outline', 'left');
+dock.autoHideGroup('console', 'bottom');
+
+dock.openFlyout('outline');
+dock.closeFlyout();
+</code></pre>
+<p>All four edges are supported. If you omit the edge, Docking chooses one based on the current split. <code>openFlyout()</code> returns whether the panel opened. Read <code>getOpenFlyout()</code> to find the current flyout's panel ID.</p>
+<p><code>dock.dockPanel(id)</code> returns one panel to the docked layout. For a panel auto-hidden with an explicit edge, it docks at that edge. <code>dock.dockGroup(id)</code> returns the group.</p>
+<h2 id="restrict-moves">Restrict moves</h2>
+<p>Set a panel definition's <code>capabilities</code> to disable operations such as <code>autoHide</code> for a specific component. Use the workspace's <code>canDrop(sourceId, target, wholeGroup)</code> option to enforce placement rules based on the destination. For a toolbar or status area that always belongs at the top or bottom, use a <a href="/fae-suite-showcase/docking/customization/#add-a-fixed-bar">fixed bar</a>.</p>
+<h2 id="choose-where-a-panel-opens">Choose where a panel opens</h2>
+<p>Put a tool in a tab group when it belongs alongside an existing document. Use an edge split when both tools need to remain visible, and an edge rail for a panel readers open briefly.</p>
+<p>If the drop result differs from the preview, check the target group ID and which edge the pointer is over. Retest a drop with the source and target panels having different minimum sizes.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docking/tabs/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Tabs and tab groups</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docking/floating/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Floating panels</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#move-a-panel-or-group" data-level="2">Move a panel or group</a><a href="#auto-hide-tools" data-level="2">Auto-hide tools</a><a href="#restrict-moves" data-level="2">Restrict moves</a><a href="#choose-where-a-panel-opens" data-level="2">Choose where a panel opens</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docking/","title":"FAE Docking","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"acquisition","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docking-Bo0RZfpU.js"></script>
+</body></html>

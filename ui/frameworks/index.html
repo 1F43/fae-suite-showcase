@@ -1,0 +1,295 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/ui/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Find the correct entry point and connect the lifetime of a component to the lifetime of its view."><title>Framework integration · FAE UI</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/ui.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/ui.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/ui/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/ui.svg" alt=""></span></span><span class="brand-title">FAE UI</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="Overview" data-expanded="true" open><summary>Overview</summary><a href="/fae-suite-showcase/ui/" data-page-id="ui" >FAE UI</a><a href="/fae-suite-showcase/ui/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/ui/getting-started/" data-page-id="getting-started" >Getting started</a><a href="/fae-suite-showcase/ui/first-component/" data-page-id="first-component" >First component</a><a href="/fae-suite-showcase/ui/frameworks/" data-page-id="frameworks" aria-current="page">Framework integration</a><a href="/fae-suite-showcase/ui/theme/" data-page-id="theme" >Themes and spacing</a></details><details data-group="Reference" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/ui/accessibility/" data-page-id="accessibility" >Accessibility</a><a href="/fae-suite-showcase/ui/releases/" data-page-id="releases" >Releases</a></details><details data-group="Guides" data-expanded="true" open><summary>Guides</summary><a href="/fae-suite-showcase/ui/styling/" data-page-id="styling" >Styling</a><a href="/fae-suite-showcase/ui/animation/" data-page-id="animation" >Animation</a><a href="/fae-suite-showcase/ui/composition/" data-page-id="composition" >Composition</a><a href="/fae-suite-showcase/ui/server-side-rendering/" data-page-id="server-side-rendering" >Server-side rendering</a></details><details data-group="Buttons" data-expanded="true" open><summary>Buttons</summary><a href="/fae-suite-showcase/ui/button-group/" data-page-id="button-group" >Button group</a><a href="/fae-suite-showcase/ui/icon-button/" data-page-id="icon-button" >Icon buttons</a><a href="/fae-suite-showcase/ui/split-button/" data-page-id="split-button" >Split buttons and toggles</a><a href="/fae-suite-showcase/ui/theme-switch/" data-page-id="theme-switch" >Theme switch</a><a href="/fae-suite-showcase/ui/toggle/" data-page-id="toggle" >Toggle button</a></details><details data-group="Choices" data-expanded="true" open><summary>Choices</summary><a href="/fae-suite-showcase/ui/checkbox/" data-page-id="checkbox" >Checkbox</a><a href="/fae-suite-showcase/ui/checkbox-group/" data-page-id="checkbox-group" >Checkbox group</a><a href="/fae-suite-showcase/ui/choice-toggle/" data-page-id="choice-toggle" >Choice toggle</a><a href="/fae-suite-showcase/ui/multi-toggle/" data-page-id="multi-toggle" >Multi-toggle</a><a href="/fae-suite-showcase/ui/radio-group/" data-page-id="radio-group" >Radio group</a><a href="/fae-suite-showcase/ui/switch/" data-page-id="switch" >Switch</a></details><details data-group="Contact and sign-in" data-expanded="true" open><summary>Contact and sign-in</summary><a href="/fae-suite-showcase/ui/email-input/" data-page-id="email-input" >Email input</a><a href="/fae-suite-showcase/ui/one-time-password/" data-page-id="one-time-password" >One-time password</a><a href="/fae-suite-showcase/ui/password-input/" data-page-id="password-input" >Password input</a><a href="/fae-suite-showcase/ui/phone-input/" data-page-id="phone-input" >Phone input</a></details><details data-group="Data display" data-expanded="true" open><summary>Data display</summary><a href="/fae-suite-showcase/ui/code-block/" data-page-id="code-block" >Code block</a><a href="/fae-suite-showcase/ui/copyable-label/" data-page-id="copyable-label" >Copyable label</a><a href="/fae-suite-showcase/ui/type-table/" data-page-id="type-table" >Type table</a></details><details data-group="Dialogs and sheets" data-expanded="true" open><summary>Dialogs and sheets</summary><a href="/fae-suite-showcase/ui/confirmation-dialog/" data-page-id="confirmation-dialog" >Confirmation dialog</a><a href="/fae-suite-showcase/ui/dialog/" data-page-id="dialog" >Dialog</a><a href="/fae-suite-showcase/ui/sheet/" data-page-id="sheet" >Sheet</a><a href="/fae-suite-showcase/ui/text-input-dialog/" data-page-id="text-input-dialog" >Text input dialog</a></details><details data-group="Files and trees" data-expanded="true" open><summary>Files and trees</summary><a href="/fae-suite-showcase/ui/tree/" data-page-id="tree" >Check tree</a><a href="/fae-suite-showcase/ui/drop-zone/" data-page-id="drop-zone" >Drop zone</a><a href="/fae-suite-showcase/ui/file-picker/" data-page-id="file-picker" >File input</a><a href="/fae-suite-showcase/ui/file-tree/" data-page-id="file-tree" >File tree</a></details><details data-group="Filters and tags" data-expanded="true" open><summary>Filters and tags</summary><a href="/fae-suite-showcase/ui/filter-chips/" data-page-id="filter-chips" >Filter selectors and mode toggles</a><a href="/fae-suite-showcase/ui/multi-select/" data-page-id="multi-select" >Multi-select</a><a href="/fae-suite-showcase/ui/tag-group/" data-page-id="tag-group" >Tag group</a><a href="/fae-suite-showcase/ui/tag-input/" data-page-id="tag-input" >Tag input</a></details><details data-group="Images and color" data-expanded="true" open><summary>Images and color</summary><a href="/fae-suite-showcase/ui/colors/" data-page-id="colors" >Color picker</a><a href="/fae-suite-showcase/ui/color-picker-popover/" data-page-id="color-picker-popover" >Color picker popover</a><a href="/fae-suite-showcase/ui/image/" data-page-id="image" >Image</a><a href="/fae-suite-showcase/ui/image-comparison/" data-page-id="image-comparison" >Image comparison</a><a href="/fae-suite-showcase/ui/image-cropper/" data-page-id="image-cropper" >Image cropper</a></details><details data-group="Layout" data-expanded="true" open><summary>Layout</summary><a href="/fae-suite-showcase/ui/overflow/" data-page-id="overflow" >Horizontal overflow</a><a href="/fae-suite-showcase/ui/scroll-area/" data-page-id="scroll-area" >Scroll area</a><a href="/fae-suite-showcase/ui/separator/" data-page-id="separator" >Separator</a><a href="/fae-suite-showcase/ui/resize/" data-page-id="resize" >Splitter</a></details><details data-group="Menus and commands" data-expanded="true" open><summary>Menus and commands</summary><a href="/fae-suite-showcase/ui/menus/" data-page-id="menus" >Context menu</a><a href="/fae-suite-showcase/ui/menu/" data-page-id="menu" >Menu</a><a href="/fae-suite-showcase/ui/menu-bar/" data-page-id="menu-bar" >Menu bar</a></details><details data-group="Messages" data-expanded="true" open><summary>Messages</summary><a href="/fae-suite-showcase/ui/hint-message/" data-page-id="hint-message" >Hint message</a><a href="/fae-suite-showcase/ui/panel-hint-message/" data-page-id="panel-hint-message" >Panel hint message</a><a href="/fae-suite-showcase/ui/toasts/" data-page-id="toasts" >Toast notifications</a></details><details data-group="Navigation" data-expanded="true" open><summary>Navigation</summary><a href="/fae-suite-showcase/ui/breadcrumbs/" data-page-id="breadcrumbs" >Breadcrumbs</a><a href="/fae-suite-showcase/ui/hamburger-menu/" data-page-id="hamburger-menu" >Hamburger menu</a><a href="/fae-suite-showcase/ui/link/" data-page-id="link" >Link</a><a href="/fae-suite-showcase/ui/navigation-menu/" data-page-id="navigation-menu" >Navigation menu</a><a href="/fae-suite-showcase/ui/sidebar-navigation/" data-page-id="sidebar-navigation" >Sidebar navigation</a></details><details data-group="Numbers and dates" data-expanded="true" open><summary>Numbers and dates</summary><a href="/fae-suite-showcase/ui/temporal-picker/" data-page-id="temporal-picker" >Date and time picker</a><a href="/fae-suite-showcase/ui/number-input/" data-page-id="number-input" >Number input</a><a href="/fae-suite-showcase/ui/range-slider/" data-page-id="range-slider" >Range slider</a><a href="/fae-suite-showcase/ui/slider/" data-page-id="slider" >Slider</a></details><details data-group="Panels" data-expanded="true" open><summary>Panels</summary><a href="/fae-suite-showcase/ui/accordion/" data-page-id="accordion" >Accordion</a><a href="/fae-suite-showcase/ui/accordion-group/" data-page-id="accordion-group" >Accordion group</a><a href="/fae-suite-showcase/ui/accordion-toggle/" data-page-id="accordion-toggle" >Accordion toggle</a><a href="/fae-suite-showcase/ui/card/" data-page-id="card" >Card</a><a href="/fae-suite-showcase/ui/collapse/" data-page-id="collapse" >Collapse</a><a href="/fae-suite-showcase/ui/section/" data-page-id="section" >Section</a></details><details data-group="Popovers and tips" data-expanded="true" open><summary>Popovers and tips</summary><a href="/fae-suite-showcase/ui/flyout/" data-page-id="flyout" >Flyout</a><a href="/fae-suite-showcase/ui/hover-card/" data-page-id="hover-card" >Hover card</a><a href="/fae-suite-showcase/ui/preview-trigger/" data-page-id="preview-trigger" >Preview trigger</a><a href="/fae-suite-showcase/ui/tooltip/" data-page-id="tooltip" >Tooltip</a></details><details data-group="Progress" data-expanded="true" open><summary>Progress</summary><a href="/fae-suite-showcase/ui/meter/" data-page-id="meter" >Meter</a><a href="/fae-suite-showcase/ui/progress-bar/" data-page-id="progress-bar" >Progress bar</a><a href="/fae-suite-showcase/ui/progress-list/" data-page-id="progress-list" >Progress list</a><a href="/fae-suite-showcase/ui/spinner/" data-page-id="spinner" >Spinner and slim loader</a></details><details data-group="Search and selection" data-expanded="true" open><summary>Search and selection</summary><a href="/fae-suite-showcase/ui/autocomplete/" data-page-id="autocomplete" >Autocomplete</a><a href="/fae-suite-showcase/ui/combo-box/" data-page-id="combo-box" >Combo box</a><a href="/fae-suite-showcase/ui/country-selector/" data-page-id="country-selector" >Country selector</a><a href="/fae-suite-showcase/ui/search/" data-page-id="search" >Search input</a></details><details data-group="Tabs" data-expanded="true" open><summary>Tabs</summary><a href="/fae-suite-showcase/ui/tabs/" data-page-id="tabs" >Application tabs</a><a href="/fae-suite-showcase/ui/tab-selector/" data-page-id="tab-selector" >Tab selector</a></details><details data-group="Text and forms" data-expanded="true" open><summary>Text and forms</summary><a href="/fae-suite-showcase/ui/form/" data-page-id="form" >Form</a><a href="/fae-suite-showcase/ui/text-area/" data-page-id="text-area" >Text area</a><a href="/fae-suite-showcase/ui/text-field/" data-page-id="text-field" >Text box</a><a href="/fae-suite-showcase/ui/token-field/" data-page-id="token-field" >Token field</a></details><details data-group="Toolbars" data-expanded="true" open><summary>Toolbars</summary><a href="/fae-suite-showcase/ui/mode-dropdown/" data-page-id="mode-dropdown" >Mode selector</a><a href="/fae-suite-showcase/ui/toolbar-button/" data-page-id="toolbar-button" >Toolbar button</a><a href="/fae-suite-showcase/ui/toolbar-dropdown/" data-page-id="toolbar-dropdown" >Toolbar dropdown</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/ui/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Framework integration</span></nav>
+<header class="article-head"><h1>Framework integration</h1><p class="lead">Find the correct entry point and connect the lifetime of a component to the lifetime of its view.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#pick-an-adapter" data-level="2">Pick an adapter</a><a href="#choose-who-owns-the-value" data-level="2">Choose who owns the value</a><a href="#run-an-example" data-level="2">Run an example</a><a href="#typescript-and-web-components" data-level="2">TypeScript and Web Components</a><a href="#react" data-level="2">React</a><a href="#vue-and-angular" data-level="2">Vue and Angular</a><a href="#share-settings-across-frameworks" data-level="2">Share settings across frameworks</a><a href="#filter-a-local-list" data-level="2">Filter a local list</a><a href="#search-remote-results" data-level="2">Search remote results</a><a href="#application-tabs" data-level="2">Application tabs</a><a href="#dates-and-times" data-level="2">Dates and times</a><a href="#file-trees-and-check-trees" data-level="2">File trees and check trees</a><a href="#color-and-code-components" data-level="2">Color and code components</a><a href="#server-rendering" data-level="2">Server rendering</a><a href="#check-the-mount-boundary" data-level="2">Check the mount boundary</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#pick-an-adapter" data-level="2">Pick an adapter</a><a href="#choose-who-owns-the-value" data-level="2">Choose who owns the value</a><a href="#run-an-example" data-level="2">Run an example</a><a href="#typescript-and-web-components" data-level="2">TypeScript and Web Components</a><a href="#react" data-level="2">React</a><a href="#vue-and-angular" data-level="2">Vue and Angular</a><a href="#share-settings-across-frameworks" data-level="2">Share settings across frameworks</a><a href="#filter-a-local-list" data-level="2">Filter a local list</a><a href="#search-remote-results" data-level="2">Search remote results</a><a href="#application-tabs" data-level="2">Application tabs</a><a href="#dates-and-times" data-level="2">Dates and times</a><a href="#file-trees-and-check-trees" data-level="2">File trees and check trees</a><a href="#color-and-code-components" data-level="2">Color and code components</a><a href="#server-rendering" data-level="2">Server rendering</a><a href="#check-the-mount-boundary" data-level="2">Check the mount boundary</a></nav></details></div>
+<article><h2 id="pick-an-adapter">Pick an adapter</h2>
+<p>Add UI to an application that already has your framework. Select the corresponding source tab on a component page.</p>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>UI entry point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TypeScript</td>
+<td><code>@fae-suite/ui</code></td>
+</tr>
+<tr>
+<td>React</td>
+<td><code>@fae-suite/ui/react</code></td>
+</tr>
+<tr>
+<td>Vue</td>
+<td><code>@fae-suite/ui/vue</code></td>
+</tr>
+<tr>
+<td>Angular</td>
+<td><code>@fae-suite/ui/angular</code></td>
+</tr>
+<tr>
+<td>Web Components</td>
+<td><code>@fae-suite/ui/element</code></td>
+</tr>
+</tbody>
+</table></div></div>
+<p>See the <a href="/fae-suite-showcase/ui/getting-started/">favorite button</a> for the same component written five ways.</p>
+<h2 id="choose-who-owns-the-value">Choose who owns the value</h2>
+<p>For tabs, pass <code>defaultValue</code> to choose the initial tab and let the component handle clicks. To keep the active tab in your app, pass <code>value</code> and handle <code>onChange</code>. Update <code>value</code> to accept a change. Leaving the value unchanged keeps the current tab selected.</p>
+<p>The same pattern applies to <code>open</code> and <code>defaultOpen</code> on menus and to <code>selectedIds</code> and <code>defaultSelectedIds</code> on file trees. Omit the controlled option to resume local updates from the last supplied value. Use an empty selection to clear the selection while keeping control.</p>
+<h2 id="run-an-example">Run an example</h2>
+<p>Choose a framework above the source in a UI or Grid preview. The file menu lists the files for that framework. Copy each file into the same directory and keep its name. The copy button copies the open file. A relative import such as <code>./model</code> loads another example file.</p>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Standalone example</th>
+<th>In an existing screen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TypeScript</td>
+<td>Serve <code>index.html</code> through a TypeScript bundler. Its module calls <code>mountExample(host)</code>.</td>
+<td>Call the function once after the host exists. Call its returned function before removing the screen.</td>
+</tr>
+<tr>
+<td>React</td>
+<td>Use <code>main.tsx</code> in a project with React DOM and the automatic JSX runtime.</td>
+<td>Import the default component from the example entry and render <code>&lt;Example /&gt;</code> inside your existing root.</td>
+</tr>
+<tr>
+<td>Vue</td>
+<td>Use <code>main.ts</code> with Vue 3 and support for <code>.vue</code> files.</td>
+<td>Import the default export as <code>Example</code> and place <code>&lt;Example /&gt;</code> in the template.</td>
+</tr>
+<tr>
+<td>Angular</td>
+<td>In an Angular 20.3 app, use the example’s <code>main.ts</code> and <code>index.html</code> under <code>src</code>. The Angular builder adds the script.</td>
+<td>Import the standalone example in the parent’s <code>imports</code> and render <code>&lt;ui-example-page /&gt;</code>.</td>
+</tr>
+<tr>
+<td>Web Components</td>
+<td>Serve <code>index.html</code> through a bundler that resolves npm imports.</td>
+<td>Copy the example markup and run the registration and binding code after the markup exists. The icon gallery instead exports <code>connectExample(host)</code>.</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>Use your project’s development script. For an Angular CLI application the command is often <code>ng serve</code>. If your project defines a <code>dev</code> script, run it with your package manager.</p>
+<div class="install" data-example="install"><dl><dt>npm</dt><dd><code>npm run dev</code></dd><dt>pnpm</dt><dd><code>pnpm run dev</code></dd><dt>Yarn</dt><dd><code>yarn run dev</code></dd><dt>Bun</dt><dd><code>bun run dev</code></dd></dl></div>
+<p>Opening an HTML file directly from disk leaves package imports unresolved. If the example already lives inside your app, keep the app’s existing entry point and HTML.</p>
+<p><strong>If the component looks unstyled</strong>, check <a href="/fae-suite-showcase/ui/theme/">stylesheet order</a>. <strong>If the preview works but the copied view is empty</strong>, inspect the host’s height and check for missing local files in the browser console. Grids and split panes need a sized container.</p>
+<h2 id="typescript-and-web-components">TypeScript and Web Components</h2>
+<p>DOM factories take a host and settings. Store the returned handle and update it when application state changes. Replacing the host without disposing can leave listeners or observers attached. For a custom element, use its registration export and assign objects, arrays and callbacks through JavaScript properties. Set initial options before connecting the element when its first render depends on them.</p>
+<h2 id="react">React</h2>
+<p>Keep edited values in state and pass the next value back after a callback. Keep large option lists stable across renders. If you wrap a DOM factory yourself, mount it in an effect and return a cleanup function. This also handles a development remount. See <a href="/fae-suite-showcase/ui/combo-box/">Combo box</a> for the component and data bindings.</p>
+<h2 id="vue-and-angular">Vue and Angular</h2>
+<p>In Vue, derive settings from reactive state. In Angular, bind the settings object and replace it when inputs change. Put shared styles in the app stylesheet so overlays outside the component subtree can inherit them. For direct browser APIs, wait for the view to mount and dispose before its host disappears.</p>
+<h2 id="share-settings-across-frameworks">Share settings across frameworks</h2>
+<p>Pass a complete settings object to <code>update</code>. Keep array references stable between edits and replace the array when its contents change. Give each option a unique string value. Labels can change with the language.</p>
+<p>For <code>ComboBox</code> and <code>TabSelector</code>, feed the selected string back into <code>value</code> using the event for your adapter.</p>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>Adapter</th>
+<th>Selection handler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TypeScript and React</td>
+<td><code>onChange(value)</code></td>
+</tr>
+<tr>
+<td>Vue</td>
+<td><code>@change=&quot;setValue&quot;</code></td>
+</tr>
+<tr>
+<td>Angular</td>
+<td><code>(selectionChange)=&quot;setValue($event)&quot;</code></td>
+</tr>
+<tr>
+<td>Web Components</td>
+<td>Read <code>event.detail</code> from <code>selection-change</code></td>
+</tr>
+</tbody>
+</table></div></div>
+<p><code>SearchInput</code> uses the native React input event, so read <code>event.currentTarget.value</code> there. Its DOM settings take <code>onChange(text)</code>. Use <code>name</code> to include a field in form data. Read-only fields still submit their values. Disabled fields are omitted. A named <code>NumberInput</code> submits the displayed text, including regional formatting. Use its numeric <code>onChange</code> value for calculations.</p>
+<h2 id="filter-a-local-list">Filter a local list</h2>
+<p>Use <code>ComboBox</code> for a fixed selection and <code>Autocomplete</code> for editable text with suggestions. Both search the label, group and value by default. With automatic search, <code>ComboBox</code> shows the field at five options or when you supply <code>onQueryChange</code>. Use <code>showSearch</code> to override that choice.</p>
+<p>Save the options in <code>cities.ts</code>. Use the value as the stored ID and the label as the text people see.</p>
+<pre><code class="language-ts">export const cities = [
+  { value: 'ber', label: 'Berlin' },
+  { value: 'mad', label: 'Madrid' },
+];
+</code></pre>
+<p>For TypeScript or Web Components, put <code>&lt;div id=&quot;city&quot;&gt;&lt;/div&gt;</code> on the page first. Choose Madrid, then reopen the list. Madrid should still be selected.</p>
+<p>Copy all files for your framework into one folder. The file menu includes the entry point and page markup.</p><div data-example="guide-files">
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">import { createComboBox } from '@fae-suite/ui';
+import { cities } from './cities';
+
+const host = document.querySelector&lt;HTMLElement&gt;('#city')!;
+const settings = {
+  ariaLabel: 'City', options: cities, value: 'ber', showSearch: true,
+  onChange(value: string) {
+    settings.value = value;
+    picker.update(settings);
+  },
+};
+const picker = createComboBox(host, settings);
+</code></pre>
+</div>
+<div data-code-label="React"><p>React</p><pre><code class="language-tsx">import { useState } from 'react';
+import { ComboBox } from '@fae-suite/ui/react';
+import { cities } from './cities';
+
+export function CityPicker() {
+  const [city, setCity] = useState('ber');
+  return &lt;ComboBox ariaLabel=&quot;City&quot; options={cities} value={city}
+    onChange={setCity} showSearch /&gt;;
+}
+</code></pre>
+</div>
+<div data-code-label="Vue"><p>Vue</p><pre><code class="language-vue">&lt;script setup lang=&quot;ts&quot;&gt;
+import { ref } from 'vue';
+import { ComboBox } from '@fae-suite/ui/vue';
+import { cities } from './cities';
+
+const city = ref('ber');
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;ComboBox :settings=&quot;{ ariaLabel: 'City', options: cities, value: city, showSearch: true }&quot;
+    @change=&quot;city = $event&quot; /&gt;
+&lt;/template&gt;
+</code></pre>
+</div>
+<div data-code-label="Angular"><p>Angular</p><pre><code class="language-ts">import { Component, signal } from '@angular/core';
+import { ComboBox } from '@fae-suite/ui/angular';
+import { cities } from './cities';
+
+@Component({
+  selector: 'app-city',
+  standalone: true,
+  imports: [ComboBox],
+  template: `&lt;ui-combo-box [settings]=&quot;{ ariaLabel: 'City', options: cities,
+    value: city(), showSearch: true }&quot; (selectionChange)=&quot;city.set($event)&quot; /&gt;`,
+})
+export class CityPicker {
+  readonly cities = cities;
+  readonly city = signal('ber');
+}
+</code></pre>
+</div>
+<div data-code-label="Web Components"><p>Web Components</p><pre><code class="language-ts">import { defineComboBox, type ComboBoxElement } from '@fae-suite/ui/element';
+import { cities } from './cities';
+
+defineComboBox();
+const picker = document.createElement('ui-combo-box') as ComboBoxElement;
+const settings = { ariaLabel: 'City', options: cities, value: 'ber', showSearch: true };
+picker.settings = settings;
+picker.addEventListener('selection-change', event =&gt; {
+  picker.settings = { ...settings, value: (event as CustomEvent&lt;string&gt;).detail };
+});
+document.getElementById('city')!.append(picker);
+</code></pre>
+</div>
+</div>
+<h2 id="search-remote-results">Search remote results</h2>
+<p>Keep the selected option alongside the search text so its label stays visible when a new page arrives. Set <code>filter={false}</code> to display the server's matches in order. This example expects the application to provide a search function that accepts an abort signal.</p>
+<pre><code class="language-tsx">import { useEffect, useState } from 'react';
+import { ComboBox, type ComboBoxOption } from '@fae-suite/ui/react';
+
+type Search = (query: string, signal: AbortSignal) =&gt; Promise&lt;ComboBoxOption[]&gt;;
+
+export function RemoteCityPicker({ search }: { search: Search }) {
+  const [selected, setSelected] = useState&lt;ComboBoxOption&gt;();
+  const [query, setQuery] = useState('');
+  const [options, setOptions] = useState&lt;ComboBoxOption[]&gt;([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState&lt;string&gt;();
+
+  useEffect(() =&gt; {
+    const request = new AbortController();
+    const { signal } = request;
+    setLoading(true);
+    setOptions([]);
+    setError(undefined);
+    search(query, signal)
+      .then(rows =&gt; { if (!signal.aborted) setOptions(rows); })
+      .catch(() =&gt; { if (!signal.aborted) setError('Could not load cities'); })
+      .finally(() =&gt; { if (!signal.aborted) setLoading(false); });
+    return () =&gt; request.abort();
+  }, [query, search]);
+
+  return &lt;ComboBox ariaLabel=&quot;City&quot; options={options} loading={loading}
+    query={query} onQueryChange={setQuery} filter={false} emptyMessage={error}
+    value={selected?.value ?? ''} selectedOption={selected}
+    onChange={value =&gt; setSelected(options.find(city =&gt; city.value === value))} /&gt;;
+}
+</code></pre>
+<p>For paged results, supply <code>onLoadMore</code> while more pages exist. Both pickers disable the button while <code>loading</code> is true. They virtualize lists above 100 rows including group headings. Set <code>virtualize</code> explicitly to override this.</p>
+<p>React enables the combo box backdrop and trigger tooltip by default. The DOM, Vue, Angular and Web Component adapters opt in. Set <code>showBackdrop</code> and <code>showTooltips</code> explicitly for the same behavior in every host.</p>
+<h2 id="application-tabs">Application tabs</h2>
+<p>Give each tab a stable <code>id</code>. Set <code>activeTabId</code> and update it from <code>onActivate(tab)</code>. To let users move focus before activating a tab, set <code>activationMode</code> to <code>'manual'</code>. Enter or Space activates the focused tab.</p>
+<p>Add <code>onRequestClose(tab)</code> to enable closing. Your app removes the tab from <code>tabs</code> and chooses the next active ID. Return the promise from a save or confirmation so the component blocks repeat requests for that tab. Use <code>onCloseError(tab, error)</code> to show a failure. The default <code>minimumTabCount</code> is one.</p>
+<h2 id="dates-and-times">Dates and times</h2>
+<p>Pass the new value from <code>onChange</code> back as <code>value</code>. Use <code>YYYY-MM-DD</code> for dates, <code>HH:mm</code> for times and <code>YYYY-MM-DDTHH:mm</code> for local date and time. The locale and <code>clockFormat</code> change the display.</p>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Example value</th>
+<th>Clear value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>single</code> (default)</td>
+<td><code>'2026-12-14'</code></td>
+<td><code>''</code></td>
+</tr>
+<tr>
+<td><code>multiple</code></td>
+<td><code>['2026-12-14', '2026-12-18']</code></td>
+<td><code>[]</code></td>
+</tr>
+<tr>
+<td><code>range</code></td>
+<td><code>{ start: '2026-12-14', end: '2026-12-18' }</code></td>
+<td><code>{}</code></td>
+</tr>
+</tbody>
+</table></div></div>
+<p>For a range, either endpoint can be empty. Type shared settings as <code>TemporalPickerSettings&lt;'range'&gt;</code> and stored values as <code>TemporalValue&lt;'range'&gt;</code>. The calendar uses arrows for days and weeks, Home and End for week boundaries, and Page Up and Page Down for months. Hold Shift with the page keys to move by year. Navigation skips disabled days. Enter or Space chooses a date.</p>
+<h2 id="file-trees-and-check-trees">File trees and check trees</h2>
+<p>Give nodes unique IDs across the whole tree. Pass <code>defaultExpandedIds</code> once for initial expansion. To control expansion, pass <code>expandedIds</code> as a set and replace it from <code>onExpandedChange(ids, node)</code>. Check trees also accept the older <code>initiallyExpandedIds</code> name.</p>
+<p>For a lazy file tree, mark folders with <code>folder: true</code> and leave <code>children</code> unset. Return child nodes from <code>loadChildren(node, signal)</code> and pass the signal to your request. Keep node references stable to reuse loaded children. Change <code>loadKey</code> when you switch projects or refresh the data. This cancels pending work, clears cached results and reloads expanded folders. A new callback alone keeps the cache. Use <code>onLoadError(node, error)</code> to report failures. Collapse and reopen the folder to retry.</p>
+<h2 id="color-and-code-components">Color and code components</h2>
+<p>Use <code>onChange</code> for live color updates, <code>onApply</code> for explicit confirmation and <code>onOpenChange</code> for popup visibility. A custom code highlighter receives <code>(code, language, signal)</code>. Stop work when the signal is aborted. Use <code>onHighlightError(error)</code> to report failed highlighting while plain text stays visible.</p>
+<h2 id="server-rendering">Server rendering</h2>
+<p>Keep data preparation separate from DOM work. Defer any code that reads element size, creates a canvas or mounts a popup to the browser. Match the initial theme on the server and client to avoid a change in color during hydration. See <a href="/fae-suite-showcase/ui/server-side-rendering/">server-side rendering</a>.</p>
+<h2 id="check-the-mount-boundary">Check the mount boundary</h2>
+<p>Use the entry for the framework that owns the host, and keep one component instance for that host. To test the boundary, change a setting, leave the page, and return. The initial state should come from the current application store and each interaction should fire once.</p>
+<p>Duplicate callbacks usually point to mounting again without cleanup. In browser-only examples, make sure the stylesheet and the compiler or bundler setup match the files in the example.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/ui/first-component/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>First component</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/ui/theme/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Themes and spacing</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#pick-an-adapter" data-level="2">Pick an adapter</a><a href="#choose-who-owns-the-value" data-level="2">Choose who owns the value</a><a href="#run-an-example" data-level="2">Run an example</a><a href="#typescript-and-web-components" data-level="2">TypeScript and Web Components</a><a href="#react" data-level="2">React</a><a href="#vue-and-angular" data-level="2">Vue and Angular</a><a href="#share-settings-across-frameworks" data-level="2">Share settings across frameworks</a><a href="#filter-a-local-list" data-level="2">Filter a local list</a><a href="#search-remote-results" data-level="2">Search remote results</a><a href="#application-tabs" data-level="2">Application tabs</a><a href="#dates-and-times" data-level="2">Dates and times</a><a href="#file-trees-and-check-trees" data-level="2">File trees and check trees</a><a href="#color-and-code-components" data-level="2">Color and code components</a><a href="#server-rendering" data-level="2">Server rendering</a><a href="#check-the-mount-boundary" data-level="2">Check the mount boundary</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/ui/","title":"FAE UI","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"frameworks","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-ui-D7XFVTrz.js"></script>
+</body></html>

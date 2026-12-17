@@ -1,0 +1,96 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/grid/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Choose where a query runs and how many records to keep in the browser."><title>Filtering and remote data · FAE Grid</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/grid.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/grid.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/grid/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/grid.svg" alt=""></span></span><span class="brand-title">FAE Grid</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/grid/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/grid/package/" data-page-id="package" >Imports and SSR</a></details><details data-group="Components" data-expanded="true" open><summary>Components</summary><a href="/fae-suite-showcase/grid/data-grid/" data-page-id="data-grid" >Data grid</a><a href="/fae-suite-showcase/grid/property-grid/" data-page-id="property-grid" >Property grid</a></details><details data-group="1" data-expanded="true" open><summary>Data grid guides</summary><a href="/fae-suite-showcase/grid/columns/" data-page-id="columns" >Columns and editors</a><a href="/fae-suite-showcase/grid/data/" data-page-id="data" aria-current="page">Filtering and remote data</a><a href="/fae-suite-showcase/grid/layout/" data-page-id="layout" >Layout and export</a></details><details data-group="2" data-expanded="true" open><summary>Property grid guides</summary><a href="/fae-suite-showcase/grid/schema/" data-page-id="schema" >Property schemas and editors</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/grid/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Filtering and remote data</span></nav>
+<header class="article-head"><h1>Filtering and remote data</h1><p class="lead">Choose where a query runs and how many records to keep in the browser.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#filter-local-rows" data-level="2">Filter local rows</a><a href="#explain-an-empty-view" data-level="2">Explain an empty view</a><a href="#request-a-page" data-level="2">Request a page</a><a href="#connect-the-endpoint" data-level="2">Connect the endpoint</a><a href="#handle-loading-and-errors" data-level="2">Handle loading and errors</a><a href="#group-and-summarize" data-level="2">Group and summarize</a><a href="#test-a-filter-change-during-a-request" data-level="2">Test a filter change during a request</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#filter-local-rows" data-level="2">Filter local rows</a><a href="#explain-an-empty-view" data-level="2">Explain an empty view</a><a href="#request-a-page" data-level="2">Request a page</a><a href="#connect-the-endpoint" data-level="2">Connect the endpoint</a><a href="#handle-loading-and-errors" data-level="2">Handle loading and errors</a><a href="#group-and-summarize" data-level="2">Group and summarize</a><a href="#test-a-filter-change-during-a-request" data-level="2">Test a filter change during a request</a></nav></details></div>
+<article><h2 id="filter-local-rows">Filter local rows</h2>
+<p>Use <code>globalFilter</code> for text that searches across columns. Connect a <a href="/fae-suite-showcase/ui/search/">Search input</a> by sending the new string in the next grid settings. Set <code>searchable: false</code> on columns to exclude. Use <code>columnFilters</code> for column-specific criteria, <code>valueFilters</code> for included or excluded values and <code>comparisons</code> for numeric comparisons.</p>
+<p>The viewport only paints nearby rows. It can still sort and filter every record in the supplied array. Use <code>overscan</code> to trade extra mounted rows for smoother fast scrolling. For wide tables enable <code>columnVirtualization</code>. If rows are uniform, use a fixed <code>rowHeight</code>.</p>
+<h2 id="explain-an-empty-view">Explain an empty view</h2>
+<p>An empty collection and a search with no matches need different instructions. Use <code>emptyContent</code> to explain how to add the first record. Use <code>noResultsContent</code> to tell users how to clear their filters. A search should preserve the original collection so that clearing the input restores the rows.</p>
+<pre><code class="language-ts">const messages = {
+  emptyContent: 'Add a project to get started.',
+  noResultsContent: 'No matches. Clear the search to see all projects.',
+  loadingContent: 'Loading projects…',
+};
+</code></pre>
+<p>Spread <code>messages</code> into the options passed to <code>createDataGrid</code>. When updating the grid, include those messages in the next options together with the rows, columns and filter. Set <code>loading: true</code> while the initial request is pending. Only supply <code>errorContent</code> while an error is active. The grid displays that message even if it already has rows. Clear the option when retrying or after a successful load.</p>
+<h2 id="request-a-page">Request a page</h2>
+<p>Use one source at a time. Supply <code>rows</code> for an array, <code>store</code> for a shared grid store or <code>dataSource</code> for a paged window. The following function expects an application endpoint that accepts the current query, cursor, direction and limit and returns a page. Apply filters and sorting on the server before slicing the result.</p>
+<pre><code class="language-ts">import { createDataGrid, type DataGridOptions } from '@fae-suite/grid';
+import { createDataGridPageSource } from '@fae-suite/grid/data';
+
+type RecordRow = { id: string; name: string };
+export function mountRecords(host: HTMLElement, endpoint?: string) {
+  const getRowId = (row: RecordRow) =&gt; row.id;
+  const options: DataGridOptions&lt;RecordRow&gt; = {
+    getRowId,
+    ariaLabel: 'Records',
+    columns: [{ id: 'name', header: 'Name', accessor: row =&gt; row.name, sortable: true, filterable: true }],
+  };
+  if (!endpoint) {
+    const rows = [{ id: 'a', name: 'Design' }, { id: 'b', name: 'Research' }];
+    const grid = createDataGrid(host, { ...options, rows });
+    return () =&gt; grid.dispose();
+  }
+
+  const source = createDataGridPageSource&lt;RecordRow&gt;({
+    getRowId, pageSize: 50, maxPages: 6,
+    async load({ signal, ...request }) {
+      const response = await fetch(endpoint, {
+        method: 'POST', signal,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(request),
+      });
+      if (!response.ok) throw Error('Could not load records');
+      return response.json();
+    },
+  });
+  const grid = createDataGrid(host, {
+    ...options, dataSource: source,
+    remoteOperations: { sorting: true, filtering: true },
+  });
+  return () =&gt; { grid.dispose(); source.dispose(); };
+}
+</code></pre>
+<p>A response includes the rows and a cursor for each adjacent page. Return <code>null</code> at a boundary. The grid can evict older pages, so an earlier cursor must be usable again. Pass the supplied abort signal to your transport so a superseded request can stop.</p>
+<pre><code class="language-json">{ &quot;rows&quot;: [{ &quot;id&quot;: &quot;a&quot;, &quot;name&quot;: &quot;Design&quot; }], &quot;before&quot;: null, &quot;after&quot;: &quot;page-2&quot; }
+</code></pre>
+<h2 id="connect-the-endpoint">Connect the endpoint</h2>
+<p>Save <code>mountRecords</code> as <code>records.ts</code>. Put the following in <code>view.ts</code>. Run it first without a backend. You should see Design and Research. Open the Name filter and clear Research to confirm local filtering works. Then call <code>mountRecords(host, '/api/records')</code> with a POST endpoint that returns the page format above to enable server-side filtering and sorting.</p>
+<pre><code class="language-ts">import '@fae-suite/grid/dom.css';
+import { mountRecords } from './records';
+
+export function mount(host: HTMLElement) {
+  host.style.height = '22rem';
+  return mountRecords(host);
+}
+</code></pre>
+
+<p>Choose your framework and copy all files from the file menu into the same folder. Use the supplied <code>index.html</code> and entry module in a project configured for that framework. In Angular, place the files under <code>src</code> and let the Angular builder load <code>main.ts</code>.</p><div class="live-example" data-example="view-source"><noscript>Enable JavaScript to try this example.</noscript></div><p>After connecting the endpoint, inspect the first POST in the browser network panel. Sort the Name column and check that the next request includes the new sort order. Call <code>dispose()</code> before removing the TypeScript host. The other examples run cleanup on unmount.</p>
+<h2 id="handle-loading-and-errors">Handle loading and errors</h2>
+<p>Read <code>source.getSnapshot()</code> after a change and subscribe with <code>source.subscribe(listener)</code>. Use <code>loading</code> to distinguish initial loading from adding pages on either side. Show a retry action for <code>error</code> and call <code>source.retry()</code> on demand. Call the subscription’s return value before disposing the source.</p>
+<h2 id="group-and-summarize">Group and summarize</h2>
+<p>For local groups, set <code>grouping.getPath</code> to return a list of group IDs and labels from outermost to innermost. Configure <code>summaries.totalItems</code> for the table or <code>groupItems</code> for each group. With partial data, return the server totals through <code>remoteValues</code> and <code>remoteGroupValues</code> so the result covers the complete query. In the <a href="/fae-suite-showcase/grid/data-grid/">live example</a>, compare <strong>Group by collection</strong> with <strong>Use paged source</strong>.</p>
+<h2 id="test-a-filter-change-during-a-request">Test a filter change during a request</h2>
+<p>Start one request, change the filter, then let the earlier response finish. The visible rows should belong to the current filter. Reset pagination for a new query and preserve the existing token only while fetching more rows for that query.</p>
+<p>If sorting or filtering looks correct on just one page, check where those operations run. For a remote data set, apply the query to the collection before paging it.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/grid/columns/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Columns and editors</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/grid/layout/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Layout and export</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#filter-local-rows" data-level="2">Filter local rows</a><a href="#explain-an-empty-view" data-level="2">Explain an empty view</a><a href="#request-a-page" data-level="2">Request a page</a><a href="#connect-the-endpoint" data-level="2">Connect the endpoint</a><a href="#handle-loading-and-errors" data-level="2">Handle loading and errors</a><a href="#group-and-summarize" data-level="2">Group and summarize</a><a href="#test-a-filter-change-during-a-request" data-level="2">Test a filter change during a request</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/grid/","title":"FAE Grid","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"data","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-grid-VlQKsxuP.js"></script>
+</body></html>

@@ -1,0 +1,130 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docking/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Persist workspace arrangement and panel data and handle changes between sessions."><title>Save and restore layouts · FAE Docking</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docking.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docking/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></span><span class="brand-title">FAE Docking</span></a><div class="top-actions"><a class="topbar-link ui-standard-button" href="/fae-suite-showcase/docking/playground.html">Playground</a><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docking/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docking/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docking/getting-started/" data-page-id="getting-started" >Create a workspace</a><a href="/fae-suite-showcase/docking/frameworks/" data-page-id="frameworks" >Framework integration</a><a href="/fae-suite-showcase/docking/workspace/" data-page-id="workspace" >Build a workspace</a></details><details data-group="1" data-expanded="true" open><summary>Workspaces</summary><a href="/fae-suite-showcase/docking/compact-grid/" data-page-id="compact-grid" >Layout tree</a><a href="/fae-suite-showcase/docking/panels/" data-page-id="panels" >Open and close panels</a><a href="/fae-suite-showcase/docking/tabs/" data-page-id="tabs" >Tabs and tab groups</a><a href="/fae-suite-showcase/docking/acquisition/" data-page-id="acquisition" >Dock and auto-hide</a></details><details data-group="2" data-expanded="true" open><summary>Windows and state</summary><a href="/fae-suite-showcase/docking/floating/" data-page-id="floating" >Floating panels</a><a href="/fae-suite-showcase/docking/windows/" data-page-id="windows" >Pop-out windows</a><a href="/fae-suite-showcase/docking/persistence/" data-page-id="persistence" aria-current="page">Save and restore layouts</a><a href="/fae-suite-showcase/docking/customization/" data-page-id="customization" >Customize a workspace</a></details><details data-group="3" data-expanded="true" open><summary>Layout components</summary><a href="/fae-suite-showcase/docking/splitview/" data-page-id="splitview" >Splitview</a><a href="/fae-suite-showcase/docking/gridview/" data-page-id="gridview" >Gridview</a><a href="/fae-suite-showcase/docking/paneview/" data-page-id="paneview" >Paneview</a><a href="/fae-suite-showcase/docking/splitter/" data-page-id="splitter" >Splitter</a></details><details data-group="4" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docking/workspace-api/" data-page-id="workspace-api" >Workspace API</a><a href="/fae-suite-showcase/docking/panel-api/" data-page-id="panel-api" >Panel lifecycle</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docking/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Save and restore layouts</span></nav>
+<header class="article-head"><h1>Save and restore layouts</h1><p class="lead">Persist workspace arrangement and panel data and handle changes between sessions.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#save-and-restore-a-snapshot" data-level="2">Save and restore a snapshot</a><a href="#keep-layout-history" data-level="2">Keep layout history</a><a href="#restore-pop-out-windows" data-level="2">Restore pop-out windows</a><a href="#test-a-saved-layout-from-an-earlier-version" data-level="2">Test a saved layout from an earlier version</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#save-and-restore-a-snapshot" data-level="2">Save and restore a snapshot</a><a href="#keep-layout-history" data-level="2">Keep layout history</a><a href="#restore-pop-out-windows" data-level="2">Restore pop-out windows</a><a href="#test-a-saved-layout-from-an-earlier-version" data-level="2">Test a saved layout from an earlier version</a></nav></details></div>
+<article><p><code>dock.saveLayout()</code> returns a versioned JSON string. It records panel IDs, component keys, tabs, docked and floating positions, and serializable data set through <code>addPanel()</code> or <code>setPanelData()</code>. Store the contents of documents and other application records separately, and keep their stable identifiers in panel data.</p>
+<h2 id="save-and-restore-a-snapshot">Save and restore a snapshot</h2>
+<p>Register your panel types before restoring a layout. Keep component keys stable across releases so previously saved panels can be resolved. The TypeScript tab defines the shared save and restore functions. The other tabs connect them to buttons once the workspace <a href="/fae-suite-showcase/docking/frameworks/#get-the-workspace-api">reports that it is ready</a>.</p>
+<div data-docs-code-group>
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">import type { BrowserDock } from '@fae-suite/docking';
+
+const layoutKey = 'report-workspace:v1';
+
+export function saveWorkspace(dock: BrowserDock) {
+  localStorage.setItem(layoutKey, dock.saveLayout());
+}
+
+export function restoreWorkspace(dock: BrowserDock) {
+  const snapshot = localStorage.getItem(layoutKey);
+  if (snapshot === null) return;
+
+  try {
+    dock.restoreLayout(snapshot, { unavailablePanels: 'skip' });
+  } catch (error) {
+    console.error('Unable to restore the saved workspace', error);
+  }
+}
+</code></pre>
+</div>
+<div data-code-label="React"><p>React</p><pre><code class="language-tsx">import { saveWorkspace, restoreWorkspace } from './workspace-storage';
+
+&lt;&gt;
+  &lt;button type=&quot;button&quot; onClick={() =&gt; saveWorkspace(dock)}&gt;Save layout&lt;/button&gt;
+  &lt;button type=&quot;button&quot; onClick={() =&gt; restoreWorkspace(dock)}&gt;Restore layout&lt;/button&gt;
+&lt;/&gt;
+</code></pre>
+</div>
+<div data-code-label="Vue"><p>Vue</p><pre><code class="language-vue">&lt;script setup lang=&quot;ts&quot;&gt;
+import type { BrowserDock } from '@fae-suite/docking';
+import { saveWorkspace, restoreWorkspace } from './workspace-storage';
+
+defineProps&lt;{ dock: BrowserDock }&gt;();
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button type=&quot;button&quot; @click=&quot;saveWorkspace(dock)&quot;&gt;Save layout&lt;/button&gt;
+  &lt;button type=&quot;button&quot; @click=&quot;restoreWorkspace(dock)&quot;&gt;Restore layout&lt;/button&gt;
+&lt;/template&gt;
+</code></pre>
+</div>
+<div data-code-label="Angular"><p>Angular</p><pre><code class="language-ts">import { Component, input } from '@angular/core';
+import type { BrowserDock } from '@fae-suite/docking';
+import { saveWorkspace, restoreWorkspace } from './workspace-storage';
+
+@Component({
+  selector: 'app-layout-storage',
+  template: `
+    &lt;button type=&quot;button&quot; (click)=&quot;saveWorkspace(dock())&quot;&gt;Save layout&lt;/button&gt;
+    &lt;button type=&quot;button&quot; (click)=&quot;restoreWorkspace(dock())&quot;&gt;Restore layout&lt;/button&gt;
+  `,
+})
+export class LayoutStorage {
+  readonly dock = input.required&lt;BrowserDock&gt;();
+  readonly saveWorkspace = saveWorkspace;
+  readonly restoreWorkspace = restoreWorkspace;
+}
+</code></pre>
+</div>
+<div data-code-label="Web Components"><p>Web Components</p><pre><code class="language-ts">import type { DockWorkspaceElement } from '@fae-suite/docking/element';
+import { saveWorkspace, restoreWorkspace } from './workspace-storage';
+
+const workspace = document.querySelector&lt;DockWorkspaceElement&gt;('ui-workspace')!;
+document.querySelector('#save-layout')?.addEventListener('click', () =&gt; {
+  if (workspace.api) saveWorkspace(workspace.api);
+});
+document.querySelector('#restore-layout')?.addEventListener('click', () =&gt; {
+  if (workspace.api) restoreWorkspace(workspace.api);
+});
+</code></pre>
+</div>
+</div>
+<p>This example uses browser storage for one device. Catch restore errors so a malformed or incompatible snapshot leaves users with a working default layout.</p>
+<div class="table-scroll"><div class="ui-type-table-frame"><table data-docs-type-table="" class="ui-type-table">
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>existingPanels</code></td>
+<td><code>'close' | 'keep'</code></td>
+<td>The default <code>close</code> closes open panels absent from the snapshot. Use <code>keep</code> to retain them.</td>
+</tr>
+<tr>
+<td><code>unavailablePanels</code></td>
+<td><code>'configured' | 'skip'</code></td>
+<td>The default <code>configured</code> uses the workspace’s missing-component policy. With a registered component map, <code>skip</code> omits unavailable panels.</td>
+</tr>
+</tbody>
+</table></div></div>
+<h2 id="keep-layout-history">Keep layout history</h2>
+<p>Use <code>undo()</code> and <code>redo()</code> to step through changes in the current workspace session. Use <code>canUndo</code> and <code>canRedo</code> to enable history buttons. Use <code>setLayout(defaultLayout)</code> for a Reset command that should participate in history. Store a separate snapshot when the arrangement must survive a reload.</p>
+<p>For a layout driven by external state, <code>syncLayout(layout)</code> applies an accepted replacement without recording it in history or calling <code>onLayoutChange</code>. An applied replacement clears the previous history. Use this for controlled updates and <code>setLayout()</code> for ordinary layout commands.</p>
+<h2 id="restore-pop-out-windows">Restore pop-out windows</h2>
+<p>Save with <code>saveLayout({ includePopouts: true })</code> to record native window placement. Restore with <code>restoreLayout(snapshot, { restorePopouts: true })</code> to try reopening those windows. Call restore in a user gesture and account for the browser's popup policy. If a window cannot open, its group remains in the workspace layout. See <a href="/fae-suite-showcase/docking/windows/">Pop-out windows</a>.</p>
+<h2 id="test-a-saved-layout-from-an-earlier-version">Test a saved layout from an earlier version</h2>
+<p>Open a previously saved layout after renaming or removing one panel type. Decide how your app maps older IDs and supply a fresh layout when a record is unusable. Keep arbitrary panel state separate from the arrangement when they have different lifetimes.</p>
+<p>If restore succeeds but a panel is blank, verify that its saved definition still exists and that any panel state uses the expected format.</p>
+<p>Choose your framework and copy all files from the file menu into the same folder. Use the supplied <code>index.html</code> and entry module in a project configured for that framework. In Angular, place the files under <code>src</code> and let the Angular builder load <code>main.ts</code>.</p><div class="live-example" data-example="view-source"></div></article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docking/windows/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Pop-out windows</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docking/customization/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Customize a workspace</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#save-and-restore-a-snapshot" data-level="2">Save and restore a snapshot</a><a href="#keep-layout-history" data-level="2">Keep layout history</a><a href="#restore-pop-out-windows" data-level="2">Restore pop-out windows</a><a href="#test-a-saved-layout-from-an-earlier-version" data-level="2">Test a saved layout from an earlier version</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docking/","title":"FAE Docking","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"persistence","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docking-Bo0RZfpU.js"></script>
+</body></html>

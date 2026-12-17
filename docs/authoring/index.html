@@ -1,0 +1,154 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docs/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Give each task a stable page, link to related tasks and keep code and option tables close to the instructions that use them."><title>Writing articles · FAE Docs</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docs.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docs/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></span><span class="brand-title">FAE Docs</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docs/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docs/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docs/authoring/" data-page-id="authoring" aria-current="page">Writing articles</a><a href="/fae-suite-showcase/docs/navigation/" data-page-id="navigation" >Navigation and routes</a><a href="/fae-suite-showcase/docs/search/" data-page-id="search" >Search and indexing</a></details><details data-group="1" data-expanded="true" open><summary>Interactive examples</summary><a href="/fae-suite-showcase/docs/examples/" data-page-id="examples" >Live examples</a><a href="/fae-suite-showcase/docs/frameworks/" data-page-id="frameworks" >Framework examples</a><a href="/fae-suite-showcase/docs/previews/" data-page-id="previews" >Editable previews</a></details><details data-group="2" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docs/configuration/" data-page-id="configuration" >Configuration</a><a href="/fae-suite-showcase/docs/theming/" data-page-id="theming" >Typography, layout and themes</a><a href="/fae-suite-showcase/docs/catalog/" data-page-id="catalog" >Client-side catalog</a><a href="/fae-suite-showcase/docs/publishing/" data-page-id="publishing" >Check and publish</a><a href="/fae-suite-showcase/docs/troubleshooting/" data-page-id="troubleshooting" >Troubleshooting</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Writing articles</span></nav>
+<header class="article-head"><h1>Writing articles</h1><p class="lead">Give each task a stable page, link to related tasks and keep code and option tables close to the instructions that use them.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#page-titles-and-links" data-level="2">Page titles and links</a><a href="#what-belongs-in-frontmatter" data-level="3">What belongs in frontmatter</a><a href="#code-variants" data-level="2">Code variants</a><a href="#package-manager-tabs" data-level="2">Package manager tabs</a><a href="#property-tables-and-notes" data-level="2">Property tables and notes</a><a href="#inspect-this-article" data-level="2">Inspect this article</a><a href="#turn-a-feature-list-into-a-task" data-level="2">Turn a feature list into a task</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#page-titles-and-links" data-level="2">Page titles and links</a><a href="#what-belongs-in-frontmatter" data-level="3">What belongs in frontmatter</a><a href="#code-variants" data-level="2">Code variants</a><a href="#package-manager-tabs" data-level="2">Package manager tabs</a><a href="#property-tables-and-notes" data-level="2">Property tables and notes</a><a href="#inspect-this-article" data-level="2">Inspect this article</a><a href="#turn-a-feature-list-into-a-task" data-level="2">Turn a feature list into a task</a></nav></details></div>
+<article><h2 id="page-titles-and-links">Page titles and links</h2>
+<p>Open <code>docs/filters.md</code> from the <a href="/fae-suite-showcase/docs/#add-a-second-article">introduction</a>, or create it if you are starting here. A frontmatter description appears underneath the title and contributes to search. Use second- and third-level headings for the page outline. Link to another Markdown file relative to the current file. Docs checks the target page and heading when it compiles.</p>
+<pre><code class="language-markdown">---
+title: Filter records
+description: Narrow the visible list by name.
+---
+
+## Apply a filter
+
+Enter a name in the search field. Clear the field to restore every record.
+
+Return to [Open a collection](./index.md#open-a-collection).
+</code></pre>
+<p>Add <code>[Filter records](./filters.md)</code> to the index. If you configured an explicit navigation order, include the ID <code>filters</code> in that list too. Keep the filename or set a stable <code>id</code> before sharing a public URL.</p>
+<h3 id="what-belongs-in-frontmatter">What belongs in frontmatter</h3>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td>Sets the page heading, sidebar label and search title. When omitted, a leading level-one heading becomes the title.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Gives readers a summary under the title and supplies searchable text.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>Overrides the route derived from the filename. Use a stable ID when moving a published page.</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>Names a supported sidebar icon. Enable <code>navigationIcons</code> in the config.</td>
+</tr>
+<tr>
+<td><code>layout</code></td>
+<td>Overrides selected site layout settings for this article.</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>The reader removes a leading level-one heading from the article body. When you supply both, the frontmatter title wins. Start the first section with <code>##</code> and use <code>###</code> for subsections. See <a href="/fae-suite-showcase/docs/navigation/">Navigation and routes</a> for filename changes and section anchors.</p>
+<h2 id="code-variants">Code variants</h2>
+<p>Place fenced blocks side by side and add a distinct <code>tab</code> label to each language. The reader combines adjacent blocks into a CodeBlock. A paragraph between the blocks starts a separate example.</p>
+<pre><code class="language-markdown">```ts tab=&quot;TypeScript&quot;
+const options: { clearable: boolean } = { clearable: true };
+```
+
+```js tab=&quot;JavaScript&quot;
+const options = { clearable: true };
+```
+</code></pre>
+<p>This is how the pair above renders. Choose a language to compare the declaration and use the copy button to take just the selected code.</p>
+<div data-docs-code-group>
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">const options: { clearable: boolean } = { clearable: true };
+</code></pre>
+</div>
+<div data-code-label="JavaScript"><p>JavaScript</p><pre><code class="language-js">const options = { clearable: true };
+</code></pre>
+</div>
+</div>
+<h2 id="package-manager-tabs">Package manager tabs</h2>
+<p>In your own project, use separate labeled command fences when commands differ between package managers. Keep all four fences together. The reader only copies the command in the active tab.</p>
+<pre><code class="language-markdown">```sh tab=&quot;npm&quot;
+npm install @fae-suite/docs
+```
+
+```sh tab=&quot;pnpm&quot;
+pnpm add @fae-suite/docs
+```
+
+```sh tab=&quot;Yarn&quot;
+yarn add @fae-suite/docs
+```
+
+```sh tab=&quot;Bun&quot;
+bun add @fae-suite/docs
+```
+</code></pre>
+<p>For comparison, try the package selector used in this manual.</p>
+<div class="install" data-example="install" data-packages="@fae-suite/docs"><dl><dt>npm</dt><dd><code>npm install @fae-suite/docs</code></dd><dt>pnpm</dt><dd><code>pnpm add @fae-suite/docs</code></dd><dt>Yarn</dt><dd><code>yarn add @fae-suite/docs</code></dd><dt>Bun</dt><dd><code>bun add @fae-suite/docs</code></dd></dl></div>
+<h2 id="property-tables-and-notes">Property tables and notes</h2>
+<p>Use three headers, <strong>Property</strong>, <strong>Type</strong> and <strong>Description</strong>, to get a searchable API table. Begin a blockquote with <code>[!NOTE]</code>, <code>[!TIP]</code>, <code>[!IMPORTANT]</code>, <code>[!WARNING]</code> or <code>[!CAUTION]</code> on a separate line to provide context at the point of use.</p>
+<pre><code class="language-markdown">| Property | Type | Description |
+| --- | --- | --- |
+| clearable | boolean | Show a button that clears the filter. |
+
+&gt; [!TIP]
+&gt; Clear the field before changing collections.
+</code></pre>
+<aside class="docs-callout" data-docs-callout="success" aria-label="Tip">
+<div class="app-panel-hint"><div class="app-hint-message app-hint-message--success"><div class="app-hint-message__content"><div class="docs-callout-content"><strong>Tip</strong><div class="docs-callout-body">
+<p>Use the same option name in the table, code and instructions. Readers can then search for it directly.</p>
+</div></div></div></div></div></aside>
+<p>The following table uses the same syntax. Type a property name into the table filter to narrow the list.</p>
+<div class="table-scroll"><div class="ui-type-table-frame"><table data-docs-type-table="" class="ui-type-table">
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clearable</td>
+<td>boolean</td>
+<td>Show a button that clears the filter.</td>
+</tr>
+<tr>
+<td>disabled</td>
+<td>boolean</td>
+<td>Prevent text entry and interaction.</td>
+</tr>
+<tr>
+<td>placeholder</td>
+<td>string</td>
+<td>Show a prompt when the field is empty.</td>
+</tr>
+</tbody>
+</table></div></div>
+<h2 id="inspect-this-article">Inspect this article</h2>
+<p>Compare this source with the rendered headings, linked sections, tabs and callouts above. The outer four-tilde fences let an article display an example that contains its own three-backtick fences.</p>
+<div class="live-example" data-example="article-source"><noscript>Enable JavaScript to try this example.</noscript></div><h2 id="turn-a-feature-list-into-a-task">Turn a feature list into a task</h2>
+<p>Write the result in the opening sentence. Place installation, sample files, and configuration next to the first exercise that uses them. Put constraints where the reader will encounter them, such as next to a setting that controls an empty state.</p>
+<p>After renaming a heading, follow inbound links and a saved search result. A heading ID is part of the route readers can bookmark.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docs/package/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Imports and SSR</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docs/navigation/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Navigation and routes</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#page-titles-and-links" data-level="2">Page titles and links</a><a href="#what-belongs-in-frontmatter" data-level="3">What belongs in frontmatter</a><a href="#code-variants" data-level="2">Code variants</a><a href="#package-manager-tabs" data-level="2">Package manager tabs</a><a href="#property-tables-and-notes" data-level="2">Property tables and notes</a><a href="#inspect-this-article" data-level="2">Inspect this article</a><a href="#turn-a-feature-list-into-a-task" data-level="2">Turn a feature list into a task</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docs/","title":"FAE Docs","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"authoring","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docs-DBuARY1k.js"></script>
+</body></html>

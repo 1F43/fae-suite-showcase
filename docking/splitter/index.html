@@ -1,0 +1,151 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docking/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Add a resize handle to two regions whose sizing is owned by your application."><title>Splitter · FAE Docking</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docking.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docking/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></span><span class="brand-title">FAE Docking</span></a><div class="top-actions"><a class="topbar-link ui-standard-button" href="/fae-suite-showcase/docking/playground.html">Playground</a><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docking/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docking/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docking/getting-started/" data-page-id="getting-started" >Create a workspace</a><a href="/fae-suite-showcase/docking/frameworks/" data-page-id="frameworks" >Framework integration</a><a href="/fae-suite-showcase/docking/workspace/" data-page-id="workspace" >Build a workspace</a></details><details data-group="1" data-expanded="true" open><summary>Workspaces</summary><a href="/fae-suite-showcase/docking/compact-grid/" data-page-id="compact-grid" >Layout tree</a><a href="/fae-suite-showcase/docking/panels/" data-page-id="panels" >Open and close panels</a><a href="/fae-suite-showcase/docking/tabs/" data-page-id="tabs" >Tabs and tab groups</a><a href="/fae-suite-showcase/docking/acquisition/" data-page-id="acquisition" >Dock and auto-hide</a></details><details data-group="2" data-expanded="true" open><summary>Windows and state</summary><a href="/fae-suite-showcase/docking/floating/" data-page-id="floating" >Floating panels</a><a href="/fae-suite-showcase/docking/windows/" data-page-id="windows" >Pop-out windows</a><a href="/fae-suite-showcase/docking/persistence/" data-page-id="persistence" >Save and restore layouts</a><a href="/fae-suite-showcase/docking/customization/" data-page-id="customization" >Customize a workspace</a></details><details data-group="3" data-expanded="true" open><summary>Layout components</summary><a href="/fae-suite-showcase/docking/splitview/" data-page-id="splitview" >Splitview</a><a href="/fae-suite-showcase/docking/gridview/" data-page-id="gridview" >Gridview</a><a href="/fae-suite-showcase/docking/paneview/" data-page-id="paneview" >Paneview</a><a href="/fae-suite-showcase/docking/splitter/" data-page-id="splitter" aria-current="page">Splitter</a></details><details data-group="4" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docking/workspace-api/" data-page-id="workspace-api" >Workspace API</a><a href="/fae-suite-showcase/docking/panel-api/" data-page-id="panel-api" >Panel lifecycle</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docking/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Splitter</span></nav>
+<header class="article-head"><h1>Splitter</h1><p class="lead">Add a resize handle to two regions whose sizing is owned by your application.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#resize-two-columns" data-level="2">Resize two columns</a><a href="#bind-the-ratio" data-level="2">Bind the ratio</a><a href="#preview-and-commit-changes" data-level="2">Preview and commit changes</a><a href="#verify-both-pointer-and-keyboard-resizing" data-level="2">Verify both pointer and keyboard resizing</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#resize-two-columns" data-level="2">Resize two columns</a><a href="#bind-the-ratio" data-level="2">Bind the ratio</a><a href="#preview-and-commit-changes" data-level="2">Preview and commit changes</a><a href="#verify-both-pointer-and-keyboard-resizing" data-level="2">Verify both pointer and keyboard resizing</a></nav></details></div>
+<article><p>Use a standalone Splitter when you already have two regions and need a handle between them. Your application measures the available space and applies each new ratio. Use <a href="/fae-suite-showcase/docking/splitview/">Splitview</a> when the component should create and size the pane layout.</p>
+<h2 id="resize-two-columns">Resize two columns</h2>
+<p>A <code>vertical</code> separator adjusts widths. A <code>horizontal</code> separator adjusts heights. The two panes below share the row width left over after the handle is measured. Save this helper as <code>splitter-options.ts</code>. It limits each pane to at least 20% of the available space.</p>
+<pre><code class="language-ts">import type { StandaloneSplitterOptions } from '@fae-suite/docking';
+import '@fae-suite/docking/splitter.css';
+
+export function options(ratio: number, onRatioChange: (next: number) =&gt; void,
+  measure: () =&gt; number): StandaloneSplitterOptions {
+  return {
+    direction: 'vertical', ratio, minRatio: 0.2, maxRatio: 0.8,
+    label: 'Resize columns', getContainerSize: measure, onRatioChange,
+  };
+}
+</code></pre>
+<p>Apply these rules in your application stylesheet. Setting the flex basis to zero lets the ratio control the widths even when one pane contains a long line.</p>
+<pre><code class="language-css">.columns { display: flex; height: 20rem; }
+.columns &gt; section { flex: 1 1 0px; min-width: 0; overflow: auto; }
+</code></pre>
+<h2 id="bind-the-ratio">Bind the ratio</h2>
+<p>For TypeScript and Web Components, put this row on the page before running the script. The other examples render their own row.</p>
+<pre><code class="language-html">&lt;div class=&quot;columns&quot; id=&quot;row&quot;&gt;
+  &lt;section id=&quot;left&quot;&gt;Files&lt;/section&gt;
+  &lt;section id=&quot;right&quot;&gt;Editor&lt;/section&gt;
+&lt;/div&gt;
+</code></pre>
+<div data-docs-code-group>
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">import { createSplitter } from '@fae-suite/docking';
+import { options } from './splitter-options';
+
+const row = document.getElementById('row')!;
+const left = document.getElementById('left')!;
+const right = document.getElementById('right')!;
+const measure = () =&gt; left.offsetWidth + right.offsetWidth;
+function resize(ratio: number) {
+  left.style.flexGrow = String(ratio);
+  right.style.flexGrow = String(1 - ratio);
+  splitter.update(options(ratio, resize, measure));
+}
+const splitter = createSplitter(row, options(0.5, resize, measure));
+right.before(splitter.element);
+</code></pre>
+</div>
+<div data-code-label="React"><p>React</p><pre><code class="language-tsx">import { useRef, useState } from 'react';
+import { Splitter } from '@fae-suite/docking/react';
+import { options } from './splitter-options';
+
+export function Columns() {
+  const [ratio, setRatio] = useState(0.5);
+  const left = useRef&lt;HTMLElement&gt;(null);
+  const right = useRef&lt;HTMLElement&gt;(null);
+  const measure = () =&gt; left.current!.offsetWidth + right.current!.offsetWidth;
+  return &lt;div className=&quot;columns&quot;&gt;
+    &lt;section ref={left} style={{ flexGrow: ratio }}&gt;Files&lt;/section&gt;
+    &lt;Splitter {...options(ratio, setRatio, measure)} /&gt;
+    &lt;section ref={right} style={{ flexGrow: 1 - ratio }}&gt;Editor&lt;/section&gt;
+  &lt;/div&gt;;
+}
+</code></pre>
+</div>
+<div data-code-label="Vue"><p>Vue</p><pre><code class="language-vue">&lt;script setup lang=&quot;ts&quot;&gt;
+import { ref } from 'vue';
+import { Splitter } from '@fae-suite/docking/vue';
+import { options } from './splitter-options';
+
+const ratio = ref(0.5);
+const left = ref&lt;HTMLElement&gt;();
+const right = ref&lt;HTMLElement&gt;();
+const measure = () =&gt; left.value!.offsetWidth + right.value!.offsetWidth;
+function resize(next: number) { ratio.value = next; }
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class=&quot;columns&quot;&gt;
+    &lt;section ref=&quot;left&quot; :style=&quot;{ flexGrow: ratio }&quot;&gt;Files&lt;/section&gt;
+    &lt;Splitter :options=&quot;options(ratio, resize, measure)&quot; /&gt;
+    &lt;section ref=&quot;right&quot; :style=&quot;{ flexGrow: 1 - ratio }&quot;&gt;Editor&lt;/section&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+</code></pre>
+</div>
+<div data-code-label="Angular"><p>Angular</p><pre><code class="language-ts">import { Component, signal } from '@angular/core';
+import { Splitter } from '@fae-suite/docking/angular';
+import { options } from './splitter-options';
+
+@Component({
+  selector: 'app-columns',
+  standalone: true,
+  imports: [Splitter],
+  template: `&lt;div class=&quot;columns&quot;&gt;
+    &lt;section #left [style.flex-grow]=&quot;ratio()&quot;&gt;Files&lt;/section&gt;
+    &lt;ui-splitter [options]=&quot;handle(left, right)&quot; /&gt;
+    &lt;section #right [style.flex-grow]=&quot;1 - ratio()&quot;&gt;Editor&lt;/section&gt;
+  &lt;/div&gt;`,
+})
+export class Columns {
+  readonly ratio = signal(0.5);
+  handle(left: HTMLElement, right: HTMLElement) {
+    return options(this.ratio(), n =&gt; this.ratio.set(n),
+      () =&gt; left.offsetWidth + right.offsetWidth);
+  }
+}
+</code></pre>
+</div>
+<div data-code-label="Web Components"><p>Web Components</p><pre><code class="language-ts">import { defineSplitter, type SplitterElement } from '@fae-suite/docking/element';
+import { options } from './splitter-options';
+
+defineSplitter();
+const left = document.getElementById('left')!;
+const right = document.getElementById('right')!;
+const splitter = document.createElement('ui-splitter') as SplitterElement;
+const measure = () =&gt; left.offsetWidth + right.offsetWidth;
+function resize(ratio: number) {
+  left.style.flexGrow = String(ratio);
+  right.style.flexGrow = String(1 - ratio);
+  splitter.options = options(ratio, resize, measure);
+}
+resize(0.5);
+right.before(splitter);
+</code></pre>
+</div>
+</div>
+<p>Drag the handle toward the editor. The file pane should grow and stop at 80%. For a horizontal separator, use a flex column, measure pane heights and let the panes shrink with <code>min-height: 0</code>.</p>
+<h2 id="preview-and-commit-changes">Preview and commit changes</h2>
+<p>Use <code>onRatioChange</code> for live resizing. For separate preview and persistence, supply <code>onRatioPreview</code> for visible updates and <code>onRatioCommit</code> to store the final ratio. In TypeScript, <code>update()</code> applies new options and refreshes the accessible separator value. Call <code>splitter.dispose()</code> when removing the view.</p>
+<h2 id="verify-both-pointer-and-keyboard-resizing">Verify both pointer and keyboard resizing</h2>
+<p>Try dragging between the two regions, then focus the handle and use the arrow keys. Both should update the same ratio. Keep the ratio in the application when it should persist or drive another view.</p>
+<p>If the handle moves while the panes stay fixed, check that the resize callback updates the pane tracks using the measured container extent.</p>
+<p>Choose your framework and copy all files from the file menu into the same folder. Use the supplied <code>index.html</code> and entry module in a project configured for that framework. In Angular, place the files under <code>src</code> and let the Angular builder load <code>main.ts</code>.</p><div class="live-example" data-example="view-source"></div></article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docking/paneview/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Paneview</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docking/workspace-api/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Workspace API</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#resize-two-columns" data-level="2">Resize two columns</a><a href="#bind-the-ratio" data-level="2">Bind the ratio</a><a href="#preview-and-commit-changes" data-level="2">Preview and commit changes</a><a href="#verify-both-pointer-and-keyboard-resizing" data-level="2">Verify both pointer and keyboard resizing</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docking/","title":"FAE Docking","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"splitter","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docking-Bo0RZfpU.js"></script>
+</body></html>

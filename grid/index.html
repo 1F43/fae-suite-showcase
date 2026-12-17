@@ -1,0 +1,142 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/grid/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Display records in a Data Grid or edit the settings of one object in a Property Grid. Both components are part of the dedicated @fae-suite/grid package."><title>FAE Grid · Documentation</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/grid.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/grid.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/grid/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/grid.svg" alt=""></span></span><span class="brand-title">FAE Grid</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/grid/" data-page-id="index" aria-current="page">Overview</a><a href="/fae-suite-showcase/grid/package/" data-page-id="package" >Imports and SSR</a></details><details data-group="Components" data-expanded="true" open><summary>Components</summary><a href="/fae-suite-showcase/grid/data-grid/" data-page-id="data-grid" >Data grid</a><a href="/fae-suite-showcase/grid/property-grid/" data-page-id="property-grid" >Property grid</a></details><details data-group="1" data-expanded="true" open><summary>Data grid guides</summary><a href="/fae-suite-showcase/grid/columns/" data-page-id="columns" >Columns and editors</a><a href="/fae-suite-showcase/grid/data/" data-page-id="data" >Filtering and remote data</a><a href="/fae-suite-showcase/grid/layout/" data-page-id="layout" >Layout and export</a></details><details data-group="2" data-expanded="true" open><summary>Property grid guides</summary><a href="/fae-suite-showcase/grid/schema/" data-page-id="schema" >Property schemas and editors</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/grid/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">FAE Grid</span></nav>
+<header class="article-head"><h1>FAE Grid</h1><p class="lead">Display records in a Data Grid or edit the settings of one object in a Property Grid. Both components are part of the dedicated @fae-suite/grid package.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#choose-a-grid" data-level="2">Choose a grid</a><a href="#install-and-size-the-host" data-level="2">Install and size the host</a><a href="#bind-rows" data-level="2">Bind rows</a><a href="#refresh-records" data-level="2">Refresh records</a><a href="#pick-a-grid-based-on-what-the-rows-represent" data-level="2">Pick a grid based on what the rows represent</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#choose-a-grid" data-level="2">Choose a grid</a><a href="#install-and-size-the-host" data-level="2">Install and size the host</a><a href="#bind-rows" data-level="2">Bind rows</a><a href="#refresh-records" data-level="2">Refresh records</a><a href="#pick-a-grid-based-on-what-the-rows-represent" data-level="2">Pick a grid based on what the rows represent</a></nav></details></div>
+<article><h2 id="choose-a-grid">Choose a grid</h2>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Component</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compare records across columns</td>
+<td><a href="/fae-suite-showcase/grid/data-grid/">Data Grid</a></td>
+<td>Supply rows, a row key and column accessors.</td>
+</tr>
+<tr>
+<td>Edit several fields on a selected object</td>
+<td><a href="/fae-suite-showcase/grid/property-grid/">Property Grid</a></td>
+<td>Supply a schema, a value map and a change callback.</td>
+</tr>
+<tr>
+<td>Load data as the user scrolls</td>
+<td><a href="/fae-suite-showcase/grid/data/">Paged source</a></td>
+<td>Translate the grid query into a server request.</td>
+</tr>
+<tr>
+<td>Restore column choices and export data</td>
+<td><a href="/fae-suite-showcase/grid/layout/">Layout and export</a></td>
+<td>Capture layout changes and use the grid API.</td>
+</tr>
+</tbody>
+</table></div></div>
+<h2 id="install-and-size-the-host">Install and size the host</h2>
+<div class="install" data-example="install" data-packages="@fae-suite/grid @fae-suite/ui"><dl><dt>npm</dt><dd><code>npm install @fae-suite/grid @fae-suite/ui</code></dd><dt>pnpm</dt><dd><code>pnpm add @fae-suite/grid @fae-suite/ui</code></dd><dt>Yarn</dt><dd><code>yarn add @fae-suite/grid @fae-suite/ui</code></dd><dt>Bun</dt><dd><code>bun add @fae-suite/grid @fae-suite/ui</code></dd></dl></div>
+<p>Load the theme and grid styles once. Both grids virtualize their rows, which means they create elements for the visible region and a small buffer. Give the viewport a height so it can measure how many rows fit. Inside flex or grid containers, allow the host to shrink with <code>min-height: 0</code> and <code>min-width: 0</code>.</p>
+<p>Put the shared options below in <code>collections.ts</code>. The ID returned by <code>getRowId</code> follows each record through sorting and filtering. Use a stable ID from your data. An array index can point to a different record after a refresh.</p>
+<pre><code class="language-ts">import '@fae-suite/ui/dom.css';
+import '@fae-suite/grid/dom.css';
+import type { DataGridOptions } from '@fae-suite/grid';
+
+export type Collection = { id: string; name: string; files: number };
+
+export const settings: DataGridOptions&lt;Collection&gt; = {
+  rows: [
+    { id: 'a', name: 'Design', files: 12 },
+    { id: 'b', name: 'Research', files: 4 },
+  ],
+  getRowId: row =&gt; row.id, ariaLabel: 'Collections',
+  fitColumnsToWidth: true,
+  columns: [
+    { id: 'name', header: 'Collection', accessor: row =&gt; row.name, sortable: true, grow: 1 },
+    { id: 'files', header: 'Files', accessor: row =&gt; row.files, dataType: 'number', sortable: true },
+  ],
+};
+</code></pre>
+<h2 id="bind-rows">Bind rows</h2>
+<p>Place the view next to <code>collections.ts</code>. For TypeScript or Web Components, add <code>&lt;div id=&quot;records&quot; style=&quot;height: 22rem&quot;&gt;&lt;/div&gt;</code> before the script. For React, Vue or Angular, render the component in your application.</p>
+<p>Copy all files for your framework into one folder. The file menu includes the entry point and page markup.</p><div data-example="guide-files">
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">import { createDataGrid } from '@fae-suite/grid';
+import { settings } from './collections';
+
+const host = document.querySelector&lt;HTMLElement&gt;('#records')!;
+const grid = createDataGrid(host, settings);
+</code></pre>
+</div>
+<div data-code-label="React"><p>React</p><pre><code class="language-tsx">import { DataGrid } from '@fae-suite/grid/react';
+import { settings } from './collections';
+
+export function Collections() {
+  return &lt;div style={{ height: '22rem' }}&gt;
+    &lt;DataGrid settings={settings} /&gt;
+  &lt;/div&gt;;
+}
+</code></pre>
+</div>
+<div data-code-label="Vue"><p>Vue</p><pre><code class="language-vue">&lt;script setup lang=&quot;ts&quot;&gt;
+import { DataGrid } from '@fae-suite/grid/vue';
+import { settings } from './collections';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div style=&quot;height: 22rem&quot;&gt;&lt;DataGrid :settings=&quot;settings&quot; /&gt;&lt;/div&gt;
+&lt;/template&gt;
+</code></pre>
+</div>
+<div data-code-label="Angular"><p>Angular</p><pre><code class="language-ts">import { Component } from '@angular/core';
+import { DataGrid } from '@fae-suite/grid/angular';
+import { settings } from './collections';
+
+@Component({
+  selector: 'app-collections',
+  standalone: true,
+  imports: [DataGrid],
+  template: '&lt;div style=&quot;height: 22rem&quot;&gt;&lt;ui-data-grid [settings]=&quot;options&quot; /&gt;&lt;/div&gt;',
+})
+export class Collections {
+  readonly options = settings;
+}
+</code></pre>
+</div>
+<div data-code-label="Web Components"><p>Web Components</p><pre><code class="language-ts">import { defineDataGrid, type DataGridElement } from '@fae-suite/grid/element';
+import { settings, type Collection } from './collections';
+
+defineDataGrid();
+const grid = document.createElement('ui-data-grid') as DataGridElement&lt;Collection&gt;;
+grid.style.cssText = 'display: block; height: 100%';
+grid.settings = settings;
+document.getElementById('records')!.append(grid);
+</code></pre>
+</div>
+</div>
+<p>Click <strong>Files</strong> to sort. In ascending order, Research (4) appears before Design (12). If the header appears without rows, check the computed height of the grid and its parent. If numbers sort alphabetically, check that the accessor returns numbers and the column uses <code>dataType: 'number'</code>.</p>
+<h2 id="refresh-records">Refresh records</h2>
+<p>When the server returns a new array, create <code>const next = { ...settings, rows: newRows }</code>. Pass <code>next</code> to <code>grid.update(next)</code> in TypeScript, replace the bound settings in React, Vue or Angular, or assign <code>grid.settings = next</code> on a custom element. Keep column IDs stable to retain users’ column choices.</p>
+<p>Call <code>grid.dispose()</code> when removing a TypeScript view. The other adapters clean up on unmount. For larger datasets, use a <a href="/fae-suite-showcase/grid/data/">paged source</a>. For editing the fields of one record, start with a <a href="/fae-suite-showcase/grid/schema/">property schema</a>.</p>
+<h2 id="pick-a-grid-based-on-what-the-rows-represent">Pick a grid based on what the rows represent</h2>
+<p>Use Data Grid when every row is a record with the same columns. Use Property Grid when each row describes a different setting on one object. Try ordering the sample records, then use the property example to change one field and see where its value is stored.</p>
+<p>Give either view a measurable height. If a virtual viewport looks empty, inspect the host's computed height and check that the data or schema actually reached the view.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="next" href="/fae-suite-showcase/grid/package/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Imports and SSR</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#choose-a-grid" data-level="2">Choose a grid</a><a href="#install-and-size-the-host" data-level="2">Install and size the host</a><a href="#bind-rows" data-level="2">Bind rows</a><a href="#refresh-records" data-level="2">Refresh records</a><a href="#pick-a-grid-based-on-what-the-rows-represent" data-level="2">Pick a grid based on what the rows represent</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/grid/","title":"FAE Grid","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"index","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-grid-VlQKsxuP.js"></script>
+</body></html>

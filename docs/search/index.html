@@ -1,0 +1,76 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docs/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Decide where search appears, understand what goes into the index and test which section opens for a query."><title>Search and indexing · FAE Docs</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docs.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docs/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></span><span class="brand-title">FAE Docs</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docs/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docs/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docs/authoring/" data-page-id="authoring" >Writing articles</a><a href="/fae-suite-showcase/docs/navigation/" data-page-id="navigation" >Navigation and routes</a><a href="/fae-suite-showcase/docs/search/" data-page-id="search" aria-current="page">Search and indexing</a></details><details data-group="1" data-expanded="true" open><summary>Interactive examples</summary><a href="/fae-suite-showcase/docs/examples/" data-page-id="examples" >Live examples</a><a href="/fae-suite-showcase/docs/frameworks/" data-page-id="frameworks" >Framework examples</a><a href="/fae-suite-showcase/docs/previews/" data-page-id="previews" >Editable previews</a></details><details data-group="2" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docs/configuration/" data-page-id="configuration" >Configuration</a><a href="/fae-suite-showcase/docs/theming/" data-page-id="theming" >Typography, layout and themes</a><a href="/fae-suite-showcase/docs/catalog/" data-page-id="catalog" >Client-side catalog</a><a href="/fae-suite-showcase/docs/publishing/" data-page-id="publishing" >Check and publish</a><a href="/fae-suite-showcase/docs/troubleshooting/" data-page-id="troubleshooting" >Troubleshooting</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Search and indexing</span></nav>
+<header class="article-head"><h1>Search and indexing</h1><p class="lead">Decide where search appears, understand what goes into the index and test which section opens for a query.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#try-search-in-this-manual" data-level="2">Try search in this manual</a><a href="#choose-the-trigger-location" data-level="2">Choose the trigger location</a><a href="#understand-what-gets-indexed" data-level="2">Understand what gets indexed</a><a href="#check-the-deployed-index" data-level="2">Check the deployed index</a><a href="#verify-the-result-opens-the-relevant-section" data-level="2">Verify the result opens the relevant section</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#try-search-in-this-manual" data-level="2">Try search in this manual</a><a href="#choose-the-trigger-location" data-level="2">Choose the trigger location</a><a href="#understand-what-gets-indexed" data-level="2">Understand what gets indexed</a><a href="#check-the-deployed-index" data-level="2">Check the deployed index</a><a href="#verify-the-result-opens-the-relevant-section" data-level="2">Verify the result opens the relevant section</a></nav></details></div>
+<article><h2 id="try-search-in-this-manual">Try search in this manual</h2>
+<p>Open search with <strong>Ctrl K</strong> or <strong>⌘ K</strong>. Type <strong>Match case</strong>. Use the arrow keys to select the result under <strong>Editable previews</strong> and press Enter. The reader opens the section where the switch is explained. Open search again and use Escape to return to the page.</p>
+<p>A search result points to a section, so a useful heading takes readers closer to the answer. Compare a heading like <strong>Restore column widths</strong> with a generic heading like <strong>Options</strong>.</p>
+<h2 id="choose-the-trigger-location">Choose the trigger location</h2>
+<p>Set <code>layout.search</code> in <code>docs.config.ts</code>. Use the header when the sidebar is often hidden. Use the sidebar when header space is limited.</p>
+<pre><code class="language-ts">import { defineConfig } from '@fae-suite/docs';
+
+export default defineConfig({
+  title: 'Library guide',
+  layout: { sidebar: true, search: 'sidebar' },
+});
+</code></pre>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layout.search: 'header'</code></td>
+<td>Places the trigger in the topbar. This is the default.</td>
+</tr>
+<tr>
+<td><code>layout.search: 'sidebar'</code></td>
+<td>Places the trigger above page navigation.</td>
+</tr>
+<tr>
+<td><code>layout.search: false</code></td>
+<td>Hides the trigger for this layout. The site can still generate an index.</td>
+</tr>
+<tr>
+<td><code>search: false</code></td>
+<td>Disables site search and omits the generated search index.</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>A page can override <code>layout.search</code> in its frontmatter. Site-wide <code>search: false</code> still takes precedence.</p>
+<h2 id="understand-what-gets-indexed">Understand what gets indexed</h2>
+<p>During a static build, Docs writes <code>assets/search.json</code> under the output directory. A page’s title, description, heading hierarchy, article text, inline code and code fences supply terms. The search engine splits camel-case identifiers into words. Try searching for a callback by its exact name as well as by the words in it.</p>
+<p>The index is built before a live example runs. If a setting only appears in a dynamic component, write its name and purpose in the surrounding article or a property table. The <a href="/fae-suite-showcase/docs/catalog/">client-side catalog</a> also accepts <code>keywords</code> on pages assembled from JavaScript.</p>
+<h2 id="check-the-deployed-index">Check the deployed index</h2>
+<ol>
+<li>Search for a distinctive word from a newly added section in development.</li>
+<li>Build and preview the site. Repeat the query and open the result directly in a new tab.</li>
+<li>If production results are stale, inspect the response for <code>assets/search.json</code> under the configured base. Check that the server returns JSON from the same build as the article.</li>
+</ol>
+<p>A host that sends the homepage HTML for every unknown path can return a successful status for a missing index. Check the response body as well as the status. See <a href="/fae-suite-showcase/docs/troubleshooting/">Troubleshooting</a> for missing files and broken section links.</p>
+<h2 id="verify-the-result-opens-the-relevant-section">Verify the result opens the relevant section</h2>
+<p>Use an exact feature name, a term that only appears in one section, and a query with no results. Confirm that keyboard selection opens the right route and scrolls to the matched section.</p>
+<p>If newly published text does not appear, rebuild the index from the same articles that produced the HTML. Check caching of the search asset separately from caching of the page.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docs/navigation/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Navigation and routes</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docs/examples/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Live examples</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#try-search-in-this-manual" data-level="2">Try search in this manual</a><a href="#choose-the-trigger-location" data-level="2">Choose the trigger location</a><a href="#understand-what-gets-indexed" data-level="2">Understand what gets indexed</a><a href="#check-the-deployed-index" data-level="2">Check the deployed index</a><a href="#verify-the-result-opens-the-relevant-section" data-level="2">Verify the result opens the relevant section</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docs/","title":"FAE Docs","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"search","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docs-DBuARY1k.js"></script>
+</body></html>

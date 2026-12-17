@@ -1,0 +1,81 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docs/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Keep a running example and its copyable code in sync when a reader changes a setting or resets the preview."><title>Editable previews · FAE Docs</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docs.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docs/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></span><span class="brand-title">FAE Docs</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docs/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docs/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docs/authoring/" data-page-id="authoring" >Writing articles</a><a href="/fae-suite-showcase/docs/navigation/" data-page-id="navigation" >Navigation and routes</a><a href="/fae-suite-showcase/docs/search/" data-page-id="search" >Search and indexing</a></details><details data-group="1" data-expanded="true" open><summary>Interactive examples</summary><a href="/fae-suite-showcase/docs/examples/" data-page-id="examples" >Live examples</a><a href="/fae-suite-showcase/docs/frameworks/" data-page-id="frameworks" >Framework examples</a><a href="/fae-suite-showcase/docs/previews/" data-page-id="previews" aria-current="page">Editable previews</a></details><details data-group="2" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docs/configuration/" data-page-id="configuration" >Configuration</a><a href="/fae-suite-showcase/docs/theming/" data-page-id="theming" >Typography, layout and themes</a><a href="/fae-suite-showcase/docs/catalog/" data-page-id="catalog" >Client-side catalog</a><a href="/fae-suite-showcase/docs/publishing/" data-page-id="publishing" >Check and publish</a><a href="/fae-suite-showcase/docs/troubleshooting/" data-page-id="troubleshooting" >Troubleshooting</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Editable previews</span></nav>
+<header class="article-head"><h1>Editable previews</h1><p class="lead">Keep a running example and its copyable code in sync when a reader changes a setting or resets the preview.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#try-an-editable-component" data-level="2">Try an editable component</a><a href="#separate-the-component-from-the-guide" data-level="2">Separate the component from the guide</a><a href="#connect-props-to-the-example" data-level="2">Connect Props to the example</a><a href="#choose-a-field" data-level="2">Choose a field</a><a href="#choose-a-source-file" data-level="2">Choose a source file</a><a href="#share-settings-across-frameworks" data-level="3">Share settings across frameworks</a><a href="#release-the-preview" data-level="2">Release the preview</a><a href="#keep-a-source-example-in-sync-with-props" data-level="2">Keep a source example in sync with Props</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#try-an-editable-component" data-level="2">Try an editable component</a><a href="#separate-the-component-from-the-guide" data-level="2">Separate the component from the guide</a><a href="#connect-props-to-the-example" data-level="2">Connect Props to the example</a><a href="#choose-a-field" data-level="2">Choose a field</a><a href="#choose-a-source-file" data-level="2">Choose a source file</a><a href="#share-settings-across-frameworks" data-level="3">Share settings across frameworks</a><a href="#release-the-preview" data-level="2">Release the preview</a><a href="#keep-a-source-example-in-sync-with-props" data-level="2">Keep a source example in sync with Props</a></nav></details></div>
+<article><h2 id="try-an-editable-component">Try an editable component</h2>
+<p>Type <strong>design</strong>. Turn on <strong>Match case</strong> and check the generated <code>view.ts</code>. The lowercase query no longer matches Design. <strong>Reset</strong> restores the settings and keeps your text.</p>
+<div class="live-example" data-example="filter-preview"><noscript>Enable JavaScript to try this example.</noscript></div><h2 id="separate-the-component-from-the-guide">Separate the component from the guide</h2>
+<p>Choose <strong>filter.ts</strong> in the file menu above. It takes a host and settings, then returns <code>update</code> and <code>dispose</code>. Keep the search text inside that instance. Changing a prop can now redraw the result list without replacing the input or losing its selection.</p>
+<p>For a standalone component, copy every file in your framework’s menu into a single folder. For an editable example inside a Docs article, save <code>filter.ts</code>, <code>preview.ts</code> and <code>views.ts</code> from the authoring files below at the project root. <a href="/fae-suite-showcase/docs/examples/#register-the-example">Register</a> <code>filter: './preview.ts'</code> and place <code>::example{#filter}</code> in an article. This is the file that imports the authoring helpers. Users of the filter need only the component, their settings and a host.</p>
+<h2 id="connect-props-to-the-example">Connect Props to the example</h2>
+<p>This is the complete <code>preview.ts</code> used above. The menu includes the helper that generates the framework files and the filter implementation. Keep all three files together. The Docs bundler treats a relative import ending in <code>?raw</code> as file contents, so the source shown to readers comes from the same file as the running component.</p>
+<div class="live-example" data-example="preview-source"><noscript>Enable JavaScript to try this example.</noscript></div><h2 id="choose-a-field">Choose a field</h2>
+<p>Call these methods on <code>preview.props</code>. Give each control a visible label and the same initial value you used to mount the example. The panel appears as soon as you add a field.</p>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Arguments</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>section</code></td>
+<td>Title</td>
+<td>Groups related settings under a heading.</td>
+</tr>
+<tr>
+<td><code>toggle</code></td>
+<td>Label, boolean, callback</td>
+<td>Sends a boolean when the reader changes the switch.</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td>Label, number, bounds, callback</td>
+<td>Uses <code>min</code> and <code>max</code> with an optional <code>step</code>.</td>
+</tr>
+<tr>
+<td><code>select</code></td>
+<td>Label, current value, choices, callback</td>
+<td>Sends the selected string. Each choice has a <code>label</code> and <code>value</code>.</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>Label, callback</td>
+<td>Runs a command, such as adding a sample record.</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>A field callback updates the component. After the callback, the live code block reads the latest settings. For a change outside the panel, call <code>stop.refresh()</code> on the handle returned by <code>createLiveDocsCodeBlock</code>. Use <code>stop.refresh(true)</code> to bring the settings file into view.</p>
+<h2 id="choose-a-source-file">Choose a source file</h2>
+<p>The last argument to <code>createLiveDocsCodeBlock</code> names the file to reveal after an edit. Match the filename exactly. For multiple frameworks, pass a function of the framework key if the settings file differs. Use <code>frameworkGroups</code> with the keys <code>typescript</code>, <code>react</code>, <code>vue</code>, <code>angular</code> and <code>element</code>. Each group receives an array of files with <code>name</code> and <code>code</code>.</p>
+<p>Switching code groups selects source text. If the preview should also switch implementations, handle <code>onGroupChange</code>, release the previous view and mount the next one into the stage. See <a href="/fae-suite-showcase/docs/frameworks/">Framework examples</a> for the mount functions.</p>
+<h3 id="share-settings-across-frameworks">Share settings across frameworks</h3>
+<p>In the countdown below, open <strong>Props</strong> and set <strong>Step</strong> to 5. Use the duration input’s up arrow. It should now add five seconds. Open the source and find <code>step</code> in <code>timer.ts</code>. Switch to React or Vue. Each framework has its own entry file and shares the same <code>timer.ts</code> and <code>timer.css</code>.</p>
+<div class="live-example" data-example="timer"><noscript>Enable JavaScript to try this example.</noscript></div><p>To build this behavior, keep one settings object per preview. In the Props subscription, pass a copy to the running timer. In the source callback, generate the same <code>timer.ts</code> from those settings for each group. Pass <code>'timer.ts'</code> as the last argument so that an edit reveals the changed file even when a framework entry file was selected.</p>
+<h2 id="release-the-preview">Release the preview</h2>
+<p>Return a function that disposes your component, then calls <code>stop()</code>. This releases the code block, its subscription and the preview. For a standalone <code>createDocsPreview</code> without a live block, call <code>preview.dispose()</code> yourself. Navigate away and back, then change one setting. A single action should cause one update.</p>
+<h2 id="keep-a-source-example-in-sync-with-props">Keep a source example in sync with Props</h2>
+<p>Change a numeric setting in the preview, copy the source, and check that the copied configuration contains the new value. Reset the props and repeat the check in another framework.</p>
+<p>If the live view changes but source still shows the original value, inspect where the selected options are read when producing the source files.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docs/frameworks/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Framework examples</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docs/configuration/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Configuration</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#try-an-editable-component" data-level="2">Try an editable component</a><a href="#separate-the-component-from-the-guide" data-level="2">Separate the component from the guide</a><a href="#connect-props-to-the-example" data-level="2">Connect Props to the example</a><a href="#choose-a-field" data-level="2">Choose a field</a><a href="#choose-a-source-file" data-level="2">Choose a source file</a><a href="#share-settings-across-frameworks" data-level="3">Share settings across frameworks</a><a href="#release-the-preview" data-level="2">Release the preview</a><a href="#keep-a-source-example-in-sync-with-props" data-level="2">Keep a source example in sync with Props</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docs/","title":"FAE Docs","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"previews","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docs-DBuARY1k.js"></script>
+</body></html>

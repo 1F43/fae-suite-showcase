@@ -1,0 +1,133 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/grid/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Save the user’s column choices independently from the underlying records and export the intended rows."><title>Layout and export · FAE Grid</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/grid.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/grid.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/grid/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/grid.svg" alt=""></span></span><span class="brand-title">FAE Grid</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/grid/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/grid/package/" data-page-id="package" >Imports and SSR</a></details><details data-group="Components" data-expanded="true" open><summary>Components</summary><a href="/fae-suite-showcase/grid/data-grid/" data-page-id="data-grid" >Data grid</a><a href="/fae-suite-showcase/grid/property-grid/" data-page-id="property-grid" >Property grid</a></details><details data-group="1" data-expanded="true" open><summary>Data grid guides</summary><a href="/fae-suite-showcase/grid/columns/" data-page-id="columns" >Columns and editors</a><a href="/fae-suite-showcase/grid/data/" data-page-id="data" >Filtering and remote data</a><a href="/fae-suite-showcase/grid/layout/" data-page-id="layout" aria-current="page">Layout and export</a></details><details data-group="2" data-expanded="true" open><summary>Property grid guides</summary><a href="/fae-suite-showcase/grid/schema/" data-page-id="schema" >Property schemas and editors</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/grid/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Layout and export</span></nav>
+<header class="article-head"><h1>Layout and export</h1><p class="lead">Save the user’s column choices independently from the underlying records and export the intended rows.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#capture-and-restore" data-level="2">Capture and restore</a><a href="#wire-save-restore-and-export" data-level="2">Wire save, restore and export</a><a href="#select-an-export-scope" data-level="2">Select an export scope</a><a href="#enable-pdf-or-excel-exports" data-level="2">Enable PDF or Excel exports</a><a href="#restore-preferences-against-the-current-columns" data-level="2">Restore preferences against the current columns</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#capture-and-restore" data-level="2">Capture and restore</a><a href="#wire-save-restore-and-export" data-level="2">Wire save, restore and export</a><a href="#select-an-export-scope" data-level="2">Select an export scope</a><a href="#enable-pdf-or-excel-exports" data-level="2">Enable PDF or Excel exports</a><a href="#restore-preferences-against-the-current-columns" data-level="2">Restore preferences against the current columns</a></nav></details></div>
+<article><h2 id="capture-and-restore">Capture and restore</h2>
+<p>Use <code>initialLayout</code> for a one-time restore. For ongoing control, pass <code>layoutState</code> and update it in <code>onLayoutStateChange</code>. Keep a copy of the current layout for a <strong>Save layout</strong> command. The API returned by <code>createDataGrid</code> also exposes <code>setLayout</code> for applying a saved state.</p>
+<pre><code class="language-ts">import { createDataGrid, type DataGridOptions } from '@fae-suite/grid';
+import type { DataGridLayoutState } from '@fae-suite/grid/data';
+import { exportDataGridCsv } from '@fae-suite/grid/export/csv';
+
+export function mountTable&lt;T&gt;(host: HTMLElement, options: DataGridOptions&lt;T&gt;) {
+  let current: DataGridLayoutState = options.initialLayout ?? {};
+  const grid = createDataGrid(host, {
+    ...options,
+    onLayoutStateChange(state) {
+      current = state;
+      options.onLayoutStateChange?.(state);
+    },
+    exportOptions: { fileName: 'records', scope: 'filtered', exporters: { csv: exportDataGridCsv } },
+  });
+  return {
+    save: () =&gt; structuredClone(current),
+    restore: (saved: DataGridLayoutState) =&gt; grid.setLayout(saved),
+    download: () =&gt; grid.exportFile('csv'),
+    dispose: () =&gt; grid.dispose(),
+  };
+}
+</code></pre>
+<p>Layout state can contain column order, widths, fixed and hidden column IDs, sorting, comparisons and value filters. Store it per table and user. If a release renames a column, migrate or discard entries that reference its previous ID.</p>
+<h2 id="wire-save-restore-and-export">Wire save, restore and export</h2>
+<p>Use <code>collections.ts</code> from <a href="/fae-suite-showcase/grid/">Bind rows</a> and save <code>mountTable</code> above as <code>table.ts</code>. Create <code>view.ts</code> next to those files. This keeps a single saved snapshot in memory until the page closes.</p>
+<pre><code class="language-ts">import { settings } from './collections';
+import { mountTable } from './table';
+
+export function mount(host: HTMLElement) {
+  const tools = document.createElement('div');
+  const body = document.createElement('div');
+  body.style.height = '22rem';
+  host.append(tools, body);
+  const table = mountTable(body, settings);
+  let saved = table.save();
+  function action(label: string, run: () =&gt; void) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.onclick = run;
+    tools.append(button);
+  }
+  action('Save layout', () =&gt; { saved = table.save(); });
+  action('Restore', () =&gt; table.restore(saved));
+  action('Export CSV', () =&gt; table.download());
+  return () =&gt; { table.dispose(); tools.remove(); body.remove(); };
+}
+</code></pre>
+
+<p>Choose your framework and copy all files from the file menu into the same folder. Use the supplied <code>index.html</code> and entry module in a project configured for that framework. In Angular, place the files under <code>src</code> and let the Angular builder load <code>main.ts</code>.</p><div class="live-example" data-example="view-source"><noscript>Enable JavaScript to try this example.</noscript></div><p>Resize a column, save, resize again and restore. Check that the first width returns and the CSV contains the filtered records. Call <code>dispose()</code> before removing the TypeScript host. The other examples run cleanup on unmount.</p>
+<h2 id="select-an-export-scope">Select an export scope</h2>
+<p><code>exportRows('selected')</code> returns the original selected records for an application operation. Data Grid enables export formats individually through <code>exportOptions.exporters</code>. Import <code>exportDataGridCsv</code> or <code>copyDataGridCsv</code> from <code>@fae-suite/grid/export/csv</code>, and <code>exportDataGridJson</code> from <code>@fae-suite/grid/export/json</code>. These three exporters need no extra packages. Set <code>exportOptions.scope</code> to <code>filtered</code>, <code>page</code> or <code>selected</code> before exporting. Remote exports only include records supplied to the grid. For a complete remote export, send the active query to an export service.</p>
+<h2 id="enable-pdf-or-excel-exports">Enable PDF or Excel exports</h2>
+<p>Install the library for the format you need.</p>
+<div class="install" data-example="install" data-packages="jspdf"><dl><dt>npm</dt><dd><code>npm install jspdf</code></dd><dt>pnpm</dt><dd><code>pnpm add jspdf</code></dd><dt>Yarn</dt><dd><code>yarn add jspdf</code></dd><dt>Bun</dt><dd><code>bun add jspdf</code></dd></dl></div>
+<div class="install" data-example="install" data-packages="fflate"><dl><dt>npm</dt><dd><code>npm install fflate</code></dd><dt>pnpm</dt><dd><code>pnpm add fflate</code></dd><dt>Yarn</dt><dd><code>yarn add fflate</code></dd><dt>Bun</dt><dd><code>bun add fflate</code></dd></dl></div>
+<p>Add the matching exporter to the options you already pass to Data Grid. The options work with TypeScript, React, Vue, Angular and Web Components.</p>
+<pre><code class="language-ts">import type { DataGridExportOptions } from '@fae-suite/grid';
+import { exportDataGridPdf } from '@fae-suite/grid/export/pdf';
+import { exportDataGridXlsx } from '@fae-suite/grid/export/xlsx';
+
+export const exportOptions: DataGridExportOptions = {
+  fileName: 'collections',
+  exporters: { pdf: exportDataGridPdf, xlsx: exportDataGridXlsx },
+};
+</code></pre>
+<p>For a single format, keep its import and its entry in <code>exporters</code>. The header menu lists the formats the grid can run. If you set <code>formats</code> to limit the menu, include the chosen format there. An explicit call to <code>exportFile</code> rejects when the requested exporter is missing. Use the individual entry points to load only the formats you need.</p>
+<div class="table-scroll"><div class="ui-type-table-frame"><table data-docs-type-table="" class="ui-type-table">
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exportable</code></td>
+<td>boolean</td>
+<td>Exclude a display-only column from the file by setting this column option to false.</td>
+</tr>
+<tr>
+<td><code>exportHeader</code></td>
+<td>string</td>
+<td>Give a column a different caption in the exported result.</td>
+</tr>
+<tr>
+<td><code>exportValue</code></td>
+<td>function</td>
+<td>Convert a record to a cell value without rendering a component.</td>
+</tr>
+<tr>
+<td><code>exportOptions.pdfTheme</code></td>
+<td>object</td>
+<td>Specify print colors, type sizes and spacing independently of the screen theme.</td>
+</tr>
+<tr>
+<td><code>exportOptions.onError</code></td>
+<td>function</td>
+<td>Receive the error and format so the UI can explain the failure.</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>Try saving the layout in <a href="/fae-suite-showcase/grid/data-grid/">Data Grid</a>, moving a column and restoring it. Use <strong>Export CSV</strong> to compare the result with your filtered view.</p>
+<h2 id="restore-preferences-against-the-current-columns">Restore preferences against the current columns</h2>
+<p>Save a layout after resizing and moving two columns, then open the grid with an extra column. Use the stable column IDs to match saved settings and let the newly introduced column use its default.</p>
+<p>Before exporting, decide whether the reader expects selected, filtered, or full rows. Give the export the intended rows and check the downloaded header order against the visible or requested columns.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/grid/data/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Filtering and remote data</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/grid/schema/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Property schemas and editors</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#capture-and-restore" data-level="2">Capture and restore</a><a href="#wire-save-restore-and-export" data-level="2">Wire save, restore and export</a><a href="#select-an-export-scope" data-level="2">Select an export scope</a><a href="#enable-pdf-or-excel-exports" data-level="2">Enable PDF or Excel exports</a><a href="#restore-preferences-against-the-current-columns" data-level="2">Restore preferences against the current columns</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/grid/","title":"FAE Grid","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"layout","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-grid-VlQKsxuP.js"></script>
+</body></html>

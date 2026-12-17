@@ -1,0 +1,1 @@
+import{mountGallery as v0}from"./mount-BaLi7d2G.js";import{createIconToggleButton as v1,createIconButton as v2}from"./iconButton-XiM5UFrq.js";import"./model-C_-Fg914.js";import"./reader-B7bHN_f1.js";function v3(v3,v4){return v0(v3,v2,v1,v4)}export{v3 as mountExample};

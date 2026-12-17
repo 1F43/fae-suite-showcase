@@ -1,0 +1,1 @@
+import{usePortalSlots as v0}from"./useContentSlots-v2zyLH32.js";function v1(){const v1=v0();return{sync(v0,v2){v1.sync(v0,v0=>v2(v0,v1=>({...v1,icon:v0("icon:"+v1.id,v1.icon),badge:v0("badge:"+v1.id,v1.badge)})))},portal:v1.portal,itemPortals:v0=>[v1.portal("icon:"+v0.id,v0.icon),v1.portal("badge:"+v0.id,v0.badge)]}}export{v1 as useNavigationSlots};

@@ -1,0 +1,96 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docking/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Combine Docking, Charts and Grid in one resizable view. Give both panels the same records so a change has one source of truth."><title>Build a workspace · FAE Docking</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docking.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docking/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></span><span class="brand-title">FAE Docking</span></a><div class="top-actions"><a class="topbar-link ui-standard-button" href="/fae-suite-showcase/docking/playground.html">Playground</a><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docking/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docking/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docking/getting-started/" data-page-id="getting-started" >Create a workspace</a><a href="/fae-suite-showcase/docking/frameworks/" data-page-id="frameworks" >Framework integration</a><a href="/fae-suite-showcase/docking/workspace/" data-page-id="workspace" aria-current="page">Build a workspace</a></details><details data-group="1" data-expanded="true" open><summary>Workspaces</summary><a href="/fae-suite-showcase/docking/compact-grid/" data-page-id="compact-grid" >Layout tree</a><a href="/fae-suite-showcase/docking/panels/" data-page-id="panels" >Open and close panels</a><a href="/fae-suite-showcase/docking/tabs/" data-page-id="tabs" >Tabs and tab groups</a><a href="/fae-suite-showcase/docking/acquisition/" data-page-id="acquisition" >Dock and auto-hide</a></details><details data-group="2" data-expanded="true" open><summary>Windows and state</summary><a href="/fae-suite-showcase/docking/floating/" data-page-id="floating" >Floating panels</a><a href="/fae-suite-showcase/docking/windows/" data-page-id="windows" >Pop-out windows</a><a href="/fae-suite-showcase/docking/persistence/" data-page-id="persistence" >Save and restore layouts</a><a href="/fae-suite-showcase/docking/customization/" data-page-id="customization" >Customize a workspace</a></details><details data-group="3" data-expanded="true" open><summary>Layout components</summary><a href="/fae-suite-showcase/docking/splitview/" data-page-id="splitview" >Splitview</a><a href="/fae-suite-showcase/docking/gridview/" data-page-id="gridview" >Gridview</a><a href="/fae-suite-showcase/docking/paneview/" data-page-id="paneview" >Paneview</a><a href="/fae-suite-showcase/docking/splitter/" data-page-id="splitter" >Splitter</a></details><details data-group="4" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docking/workspace-api/" data-page-id="workspace-api" >Workspace API</a><a href="/fae-suite-showcase/docking/panel-api/" data-page-id="panel-api" >Panel lifecycle</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docking/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Build a workspace</span></nav>
+<header class="article-head"><h1>Build a workspace</h1><p class="lead">Combine Docking, Charts and Grid in one resizable view. Give both panels the same records so a change has one source of truth.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#prepare-the-host" data-level="2">Prepare the host</a><a href="#register-panel-content" data-level="2">Register panel content</a><a href="#mount-the-workspace" data-level="2">Mount the workspace</a><a href="#change-the-layout-and-data" data-level="2">Change the layout and data</a><a href="#follow-one-edit-through-both-panels" data-level="2">Follow one edit through both panels</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#prepare-the-host" data-level="2">Prepare the host</a><a href="#register-panel-content" data-level="2">Register panel content</a><a href="#mount-the-workspace" data-level="2">Mount the workspace</a><a href="#change-the-layout-and-data" data-level="2">Change the layout and data</a><a href="#follow-one-edit-through-both-panels" data-level="2">Follow one edit through both panels</a></nav></details></div>
+<article><h2 id="prepare-the-host">Prepare the host</h2>
+<div class="install" data-example="install" data-packages="@fae-suite/docking @fae-suite/grid @fae-suite/ui @fae-suite/charts-cartesian @fae-suite/charts-core"><dl><dt>npm</dt><dd><code>npm install @fae-suite/docking @fae-suite/grid @fae-suite/ui @fae-suite/charts-cartesian @fae-suite/charts-core</code></dd><dt>pnpm</dt><dd><code>pnpm add @fae-suite/docking @fae-suite/grid @fae-suite/ui @fae-suite/charts-cartesian @fae-suite/charts-core</code></dd><dt>Yarn</dt><dd><code>yarn add @fae-suite/docking @fae-suite/grid @fae-suite/ui @fae-suite/charts-cartesian @fae-suite/charts-core</code></dd><dt>Bun</dt><dd><code>bun add @fae-suite/docking @fae-suite/grid @fae-suite/ui @fae-suite/charts-cartesian @fae-suite/charts-core</code></dd></dl></div>
+<p>Give the workspace a definite height. Each panel takes its size from the layout. A chart needs a host of its own so that resizing the divider changes the plot area.</p>
+<pre><code class="language-css">#workspace { height: 65vh; min-width: 0; min-height: 0; }
+.plot { width: 100%; height: 100%; }
+</code></pre>
+<h2 id="register-panel-content">Register panel content</h2>
+<p>Pass a host such as <code>&lt;div id=&quot;workspace&quot;&gt;&lt;/div&gt;</code> to this function. The chart reads day and visit counts as coordinates. The grid uses the day as the stable key for each row.</p>
+<pre><code class="language-ts">import '@fae-suite/docking/browser.css';
+import '@fae-suite/grid/dom.css';
+import '@fae-suite/charts-cartesian/tooltip.css';
+import { createDock } from '@fae-suite/docking';
+import { createDataGrid } from '@fae-suite/grid';
+import { createCartesianChart } from '@fae-suite/charts-cartesian';
+
+export function mountWorkspace(host: HTMLElement) {
+  const rows = [80, 135, 110, 184, 175].map((visits, i) =&gt; ({ day: i + 1, visits }));
+  const dock = createDock(host, {
+    panels: {
+      Traffic: {
+        mount(body) {
+          const plot = body.appendChild(document.createElement('div'));
+          plot.className = 'plot';
+          const chart = createCartesianChart(plot, {
+            accessibleLabel: 'Daily visits',
+            series: [{ id: 'visits', name: 'Visits', color: 'var(--accent-color)',
+              data: rows.map(row =&gt; ({ x: row.day, y: row.visits })) }],
+          });
+          return { dispose: () =&gt; chart.dispose() };
+        },
+      },
+      Records: {
+        mount(body) {
+          const grid = createDataGrid(body, {
+            rows, getRowId: row =&gt; String(row.day), ariaLabel: 'Daily visits',
+            columns: [
+              { id: 'day', header: 'Day', accessor: row =&gt; row.day },
+              { id: 'visits', header: 'Visits', accessor: row =&gt; row.visits, sortable: true },
+            ],
+          });
+          return { dispose: () =&gt; grid.dispose() };
+        },
+      },
+    },
+    initialPanels: [
+      { id: 'Traffic' },
+      { id: 'Records', position: { referencePanel: 'Traffic', direction: 'right' } },
+    ],
+  });
+  return () =&gt; dock.dispose();
+}
+</code></pre>
+<h2 id="mount-the-workspace">Mount the workspace</h2>
+<p>Save <code>mountWorkspace</code> in <code>workspace.ts</code>. Put the styles from <a href="/fae-suite-showcase/docking/workspace/#prepare-the-host">Prepare the host</a> in a global stylesheet so the dynamically created plot receives its height. Save the following as <code>view.ts</code>.</p>
+<pre><code class="language-ts">import { mountWorkspace } from './workspace';
+
+export function mount(host: HTMLElement) {
+  const frame = document.createElement('div');
+  frame.id = 'workspace';
+  host.append(frame);
+  const stop = mountWorkspace(frame);
+  return () =&gt; { stop(); frame.remove(); };
+}
+</code></pre>
+
+<p>Choose your framework and copy all files from the file menu into the same folder. Use the supplied <code>index.html</code> and entry module in a project configured for that framework. In Angular, place the files under <code>src</code> and let the Angular builder load <code>main.ts</code>.</p><div class="live-example" data-example="view-source"><noscript>Enable JavaScript to try this example.</noscript></div><p>Drag the divider and confirm the chart resizes. Sort the Visits column and compare the values with the chart. Call <code>dispose()</code> before removing the TypeScript host. The other examples run cleanup on unmount.</p>
+<h2 id="change-the-layout-and-data">Change the layout and data</h2>
+<p>Use <code>center</code> in place of <code>right</code> to put the table and chart in one tab group. For a live feed, subscribe inside each panel’s mount callback. On a new snapshot, call <code>grid.update</code> with fresh rows and <code>chart.setOptions</code> with the new series. Unsubscribe in each panel’s <code>dispose</code> method, then dispose the component.</p>
+<p>A <a href="/fae-suite-showcase/docking/persistence/">saved workspace</a> records the arrangement. Save filters and column choices as <a href="/fae-suite-showcase/grid/layout/">grid layout state</a> and keep business records in your data layer. Try tabs, data and settings together on the <a href="/fae-suite-showcase/">suite homepage</a>.</p>
+<h2 id="follow-one-edit-through-both-panels">Follow one edit through both panels</h2>
+<p>Edit a data value in the grid and verify that the chart redraws from the same record. Resize the chart panel and check that it measures the new plot size without replacing the data or selection.</p>
+<p>If the panels disagree, compare the record IDs and update order in the shared store. Dispose panel-specific chart or grid bindings before tearing down the workspace.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docking/frameworks/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Framework integration</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docking/compact-grid/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Layout tree</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#prepare-the-host" data-level="2">Prepare the host</a><a href="#register-panel-content" data-level="2">Register panel content</a><a href="#mount-the-workspace" data-level="2">Mount the workspace</a><a href="#change-the-layout-and-data" data-level="2">Change the layout and data</a><a href="#follow-one-edit-through-both-panels" data-level="2">Follow one edit through both panels</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docking/","title":"FAE Docking","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"workspace","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docking-Bo0RZfpU.js"></script>
+</body></html>

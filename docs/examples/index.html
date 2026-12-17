@@ -1,0 +1,126 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docs/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Register a browser module, mount it at a named position in Markdown and release its resources during navigation."><title>Live examples · FAE Docs</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docs.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docs/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></span><span class="brand-title">FAE Docs</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docs/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docs/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docs/authoring/" data-page-id="authoring" >Writing articles</a><a href="/fae-suite-showcase/docs/navigation/" data-page-id="navigation" >Navigation and routes</a><a href="/fae-suite-showcase/docs/search/" data-page-id="search" >Search and indexing</a></details><details data-group="1" data-expanded="true" open><summary>Interactive examples</summary><a href="/fae-suite-showcase/docs/examples/" data-page-id="examples" aria-current="page">Live examples</a><a href="/fae-suite-showcase/docs/frameworks/" data-page-id="frameworks" >Framework examples</a><a href="/fae-suite-showcase/docs/previews/" data-page-id="previews" >Editable previews</a></details><details data-group="2" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docs/configuration/" data-page-id="configuration" >Configuration</a><a href="/fae-suite-showcase/docs/theming/" data-page-id="theming" >Typography, layout and themes</a><a href="/fae-suite-showcase/docs/catalog/" data-page-id="catalog" >Client-side catalog</a><a href="/fae-suite-showcase/docs/publishing/" data-page-id="publishing" >Check and publish</a><a href="/fae-suite-showcase/docs/troubleshooting/" data-page-id="troubleshooting" >Troubleshooting</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Live examples</span></nav>
+<header class="article-head"><h1>Live examples</h1><p class="lead">Register a browser module, mount it at a named position in Markdown and release its resources during navigation.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#register-the-example" data-level="2">Register the example</a><a href="#mount-and-dispose" data-level="2">Mount and dispose</a><a href="#try-a-live-module" data-level="2">Try a live module</a><a href="#decide-when-to-initialize-and-dispose" data-level="3">Decide when to initialize and dispose</a><a href="#display-source-files" data-level="2">Display source files</a><a href="#offer-framework-choices" data-level="2">Offer framework choices</a><a href="#check-the-result" data-level="2">Check the result</a><a href="#exercise-the-mount-and-cleanup-path" data-level="2">Exercise the mount and cleanup path</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#register-the-example" data-level="2">Register the example</a><a href="#mount-and-dispose" data-level="2">Mount and dispose</a><a href="#try-a-live-module" data-level="2">Try a live module</a><a href="#decide-when-to-initialize-and-dispose" data-level="3">Decide when to initialize and dispose</a><a href="#display-source-files" data-level="2">Display source files</a><a href="#offer-framework-choices" data-level="2">Offer framework choices</a><a href="#check-the-result" data-level="2">Check the result</a><a href="#exercise-the-mount-and-cleanup-path" data-level="2">Exercise the mount and cleanup path</a></nav></details></div>
+<article><h2 id="register-the-example">Register the example</h2>
+<p>Install the packages your example imports.</p>
+<div class="install" data-example="install" data-packages="@fae-suite/ui"><dl><dt>npm</dt><dd><code>npm install @fae-suite/ui</code></dd><dt>pnpm</dt><dd><code>pnpm add @fae-suite/ui</code></dd><dt>Yarn</dt><dd><code>yarn add @fae-suite/ui</code></dd><dt>Bun</dt><dd><code>bun add @fae-suite/ui</code></dd></dl></div>
+<p>For React, Vue, Angular or Web Components, use the corresponding <a href="/fae-suite-showcase/docs/frameworks/">framework module</a> in place of <code>filter.ts</code> below. For a running example with a settings panel, try the <a href="/fae-suite-showcase/docs/previews/">editable filter</a>.</p>
+<p>Create <code>docs.config.ts</code> beside the project’s <code>package.json</code>. The example key identifies the module in Markdown. Its path is relative to the site root.</p>
+<pre><code class="language-ts">import { defineConfig } from '@fae-suite/docs';
+
+export default defineConfig({
+  title: 'Library guide',
+  examples: { filter: './filter.ts' },
+});
+</code></pre>
+<h2 id="mount-and-dispose">Mount and dispose</h2>
+<p>Create <code>filter.ts</code> beside the config. Keep mutable state inside <code>mount</code> so two instances can run independently. The return value runs when the reader leaves the page.</p>
+<pre><code class="language-ts">import { createSearchInput } from '@fae-suite/ui';
+
+export function mount(host: HTMLElement) {
+  const field = document.createElement('div');
+  const result = document.createElement('output');
+  host.append(field, result);
+  const search = createSearchInput(field, {
+    ariaLabel: 'Filter collections', clearable: true,
+    onChange(value) { result.value = value.trim() || 'All collections'; },
+  });
+  result.value = 'All collections';
+  return () =&gt; {
+    search.dispose();
+    field.remove();
+    result.remove();
+  };
+}
+</code></pre>
+<p>In <code>docs/filters.md</code>, insert the following directive in its own paragraph. Use the same key as the examples map.</p>
+<pre><code class="language-markdown">::example{#filter}
+</code></pre>
+<p>To try the filter outside Docs, use the entry files below. The shared <code>view.ts</code> is the same module as <code>filter.ts</code> above.</p>
+<p>Choose your framework and copy all files from the file menu into the same folder. Use the supplied <code>index.html</code> and entry module in a project configured for that framework. In Angular, place the files under <code>src</code> and let the Angular builder load <code>main.ts</code>.</p><div class="live-example" data-example="view-source"><noscript>Enable JavaScript to try this example.</noscript></div><h2 id="try-a-live-module">Try a live module</h2>
+<p>This stepper runs inside the article. Press <strong>Next</strong> until you reach the last step. Use <strong>Previous</strong> to go back. Navigate away and return to see the state reset.</p>
+<div class="live-example" data-example="steps"><noscript>Enable JavaScript to try this example.</noscript></div><p>The following is the source used above. Copy <code>steps.ts</code> and <code>steps.css</code> into the project root. Add <code>steps: './steps.ts'</code> to the existing examples map and place <code>::example{#steps}</code> on its own line in an article.</p>
+<div class="live-example" data-example="preview-source"><noscript>Enable JavaScript to try this example.</noscript></div><p>The included <code>steps.css</code> aligns the buttons. To share styles across several examples, remove the CSS import and add this rule to your <a href="/fae-suite-showcase/docs/theming/#load-your-stylesheet">site stylesheet</a> to keep the buttons and result aligned and let them wrap on small screens.</p>
+<pre><code class="language-css">.docs-example-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--panel-padding);
+  margin-block: var(--docs-pad);
+}
+</code></pre>
+<h3 id="decide-when-to-initialize-and-dispose">Decide when to initialize and dispose</h3>
+<p>The reader loads registered modules when the page opens. The same module may run several times in one article. Create per-instance state inside <code>mount</code> and query inside the supplied host. Return a function synchronously to release the components, listeners and any pending work. In a framework, unmount its root in that function.</p>
+<h2 id="display-source-files">Display source files</h2>
+<p>Import a relative file with <code>?raw</code> to read it as text in an example. Use <code>createDocsCodeBlock</code> from <code>@fae-suite/docs/example</code> to show a list of files and enable copying. <code>frameworkGroups</code> builds variants, while <code>createDocsPreview</code> provides a stage and Props panel. Dispose the block and preview when the host unmounts. See <a href="/fae-suite-showcase/docs/previews/">Editable previews</a> for the code that connects these helpers.</p>
+<p>In the example below, open <strong>Props</strong> and change <strong>File selector</strong> from <strong>File menu</strong> to <strong>File tabs</strong>. Switch <strong>Preview placement</strong> to <strong>Tabs</strong> to give the preview and source the full width of a narrow article. Turn off <strong>Framework selector</strong> to see how the block looks when the files are shared across all integrations.</p>
+<div class="live-example" data-example="code-block"><noscript>Enable JavaScript to try this example.</noscript></div><p>For a live example with more than one file, save this module as <code>source.ts</code> next to <code>filter.ts</code>. Register <code>source: './source.ts'</code> in <code>examples</code> and add <code>::example{#source}</code> to the page. The reader bundles the source text at build time.</p>
+<pre><code class="language-ts">import { createDocsCodeBlock } from '@fae-suite/docs/example';
+import filter from './filter.ts?raw';
+
+export function mount(host: HTMLElement) {
+  const block = createDocsCodeBlock(host, {
+    files: [
+      { name: 'filter.ts', code: filter },
+      { name: 'main.ts', code: `import { mount } from './filter';
+
+const host = document.getElementById('app')!;
+export const dispose = mount(host);` },
+    ],
+  });
+  return () =&gt; block.dispose();
+}
+</code></pre>
+<h2 id="offer-framework-choices">Offer framework choices</h2>
+<p>Use adjacent fenced blocks for short alternatives. Put shared setup above the group so it stays visible when the reader switches frameworks. The reader recognizes <code>TypeScript</code>, <code>React</code>, <code>Vue</code>, <code>Angular</code> and <code>Web Components</code>. Match the spelling and capitalization exactly.</p>
+<pre><code class="language-markdown">```ts tab=&quot;TypeScript&quot;
+import { createSearchInput } from '@fae-suite/ui';
+```
+
+```tsx tab=&quot;React&quot;
+import { SearchInput } from '@fae-suite/ui/react';
+```
+
+```vue tab=&quot;Vue&quot;
+&lt;script setup lang=&quot;ts&quot;&gt;
+import { SearchInput } from '@fae-suite/ui/vue';
+&lt;/script&gt;
+```
+
+```ts tab=&quot;Angular&quot;
+import { SearchInput } from '@fae-suite/ui/angular';
+```
+
+```ts tab=&quot;Web Components&quot;
+import { defineSearchInput } from '@fae-suite/ui/element';
+defineSearchInput();
+```
+</code></pre>
+<p>A paragraph between fences ends the group. For a working example with shared data, compare the <a href="/fae-suite-showcase/ui/first-component/">search field guide</a>.</p>
+<h2 id="check-the-result">Check the result</h2>
+<p>Start the <a href="/fae-suite-showcase/docs/#preview-your-work">development server</a> and open <strong>Filter records</strong>. Check that <code>::example{#filter}</code> renders a search field and <code>::example{#source}</code> displays the two source files. Change the field’s label in <code>filter.ts</code> and refresh after the rebuild. The displayed source should contain your edit.</p>
+<p>To update the source while readers change settings, <a href="/fae-suite-showcase/docs/previews/">connect a live preview</a>. For a reader driven entirely by application data, see <a href="/fae-suite-showcase/docs/catalog/">Client-side catalog</a>.</p>
+<h2 id="exercise-the-mount-and-cleanup-path">Exercise the mount and cleanup path</h2>
+<p>Open the sample article, use its control, then navigate away and return. The example should mount once per visit. Its cleanup should stop any intervals and release any listeners tied to the previous view.</p>
+<p>If an example is empty, check that the Markdown example key matches the registered module key and that the module exports the mount entry shown above.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docs/search/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Search and indexing</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docs/frameworks/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Framework examples</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#register-the-example" data-level="2">Register the example</a><a href="#mount-and-dispose" data-level="2">Mount and dispose</a><a href="#try-a-live-module" data-level="2">Try a live module</a><a href="#decide-when-to-initialize-and-dispose" data-level="3">Decide when to initialize and dispose</a><a href="#display-source-files" data-level="2">Display source files</a><a href="#offer-framework-choices" data-level="2">Offer framework choices</a><a href="#check-the-result" data-level="2">Check the result</a><a href="#exercise-the-mount-and-cleanup-path" data-level="2">Exercise the mount and cleanup path</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docs/","title":"FAE Docs","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"examples","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docs-DBuARY1k.js"></script>
+</body></html>

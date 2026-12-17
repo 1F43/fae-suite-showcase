@@ -1,0 +1,162 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docs/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Mount a component inside a Markdown article and clean it up on navigation using TypeScript, React, Vue, Angular or Web Components."><title>Framework examples · FAE Docs</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docs.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docs/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></span><span class="brand-title">FAE Docs</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docs/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docs/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docs/authoring/" data-page-id="authoring" >Writing articles</a><a href="/fae-suite-showcase/docs/navigation/" data-page-id="navigation" >Navigation and routes</a><a href="/fae-suite-showcase/docs/search/" data-page-id="search" >Search and indexing</a></details><details data-group="1" data-expanded="true" open><summary>Interactive examples</summary><a href="/fae-suite-showcase/docs/examples/" data-page-id="examples" >Live examples</a><a href="/fae-suite-showcase/docs/frameworks/" data-page-id="frameworks" aria-current="page">Framework examples</a><a href="/fae-suite-showcase/docs/previews/" data-page-id="previews" >Editable previews</a></details><details data-group="2" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docs/configuration/" data-page-id="configuration" >Configuration</a><a href="/fae-suite-showcase/docs/theming/" data-page-id="theming" >Typography, layout and themes</a><a href="/fae-suite-showcase/docs/catalog/" data-page-id="catalog" >Client-side catalog</a><a href="/fae-suite-showcase/docs/publishing/" data-page-id="publishing" >Check and publish</a><a href="/fae-suite-showcase/docs/troubleshooting/" data-page-id="troubleshooting" >Troubleshooting</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Framework examples</span></nav>
+<header class="article-head"><h1>Framework examples</h1><p class="lead">Mount a component inside a Markdown article and clean it up on navigation using TypeScript, React, Vue, Angular or Web Components.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#register-a-browser-module" data-level="2">Register a browser module</a><a href="#install-the-framework-runtime" data-level="2">Install the framework runtime</a><a href="#react" data-level="3">React</a><a href="#vue" data-level="3">Vue</a><a href="#angular" data-level="3">Angular</a><a href="#write-the-mount-function" data-level="2">Write the mount function</a><a href="#check-the-lifecycle" data-level="2">Check the lifecycle</a><a href="#verify-cleanup-while-navigating" data-level="2">Verify cleanup while navigating</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#register-a-browser-module" data-level="2">Register a browser module</a><a href="#install-the-framework-runtime" data-level="2">Install the framework runtime</a><a href="#react" data-level="3">React</a><a href="#vue" data-level="3">Vue</a><a href="#angular" data-level="3">Angular</a><a href="#write-the-mount-function" data-level="2">Write the mount function</a><a href="#check-the-lifecycle" data-level="2">Check the lifecycle</a><a href="#verify-cleanup-while-navigating" data-level="2">Verify cleanup while navigating</a></nav></details></div>
+<article><h2 id="register-a-browser-module">Register a browser module</h2>
+<p>Install <a href="/fae-suite-showcase/docs/">Docs</a> and the components used by your example. Run these commands inside the project that contains the manual.</p>
+<div class="install" data-example="install" data-packages="@fae-suite/ui"><dl><dt>npm</dt><dd><code>npm install @fae-suite/ui</code></dd><dt>pnpm</dt><dd><code>pnpm add @fae-suite/ui</code></dd><dt>Yarn</dt><dd><code>yarn add @fae-suite/ui</code></dd><dt>Bun</dt><dd><code>bun add @fae-suite/ui</code></dd></dl></div>
+<p>Save one of the versions below as <code>filter.ts</code> beside <code>docs.config.ts</code>. Add <code>filter: './filter.ts'</code> to the config’s <code>examples</code> map. Keep other registrations. If a module already uses this name, use another key and match the Markdown directive to it.</p>
+<h2 id="install-the-framework-runtime">Install the framework runtime</h2>
+<p>Use only the command for the example you chose. Skip this step for TypeScript and Web Components. If the project already has a compatible runtime, keep it.</p>
+<h3 id="react">React</h3>
+<p>The example mounts a separate React root in each preview. Use matching versions of React and React DOM. Include the type packages if you check the module with TypeScript.</p>
+<div class="install" data-example="install" data-packages="react@19 react-dom@19 @types/react@19 @types/react-dom@19"><dl><dt>npm</dt><dd><code>npm install react@19 react-dom@19 @types/react@19 @types/react-dom@19</code></dd><dt>pnpm</dt><dd><code>pnpm add react@19 react-dom@19 @types/react@19 @types/react-dom@19</code></dd><dt>Yarn</dt><dd><code>yarn add react@19 react-dom@19 @types/react@19 @types/react-dom@19</code></dd><dt>Bun</dt><dd><code>bun add react@19 react-dom@19 @types/react@19 @types/react-dom@19</code></dd></dl></div>
+<h3 id="vue">Vue</h3>
+<p>The Vue example uses a render function. No single-file component plugin is required.</p>
+<div class="install" data-example="install" data-packages="vue@3"><dl><dt>npm</dt><dd><code>npm install vue@3</code></dd><dt>pnpm</dt><dd><code>pnpm add vue@3</code></dd><dt>Yarn</dt><dd><code>yarn add vue@3</code></dd><dt>Bun</dt><dd><code>bun add vue@3</code></dd></dl></div>
+<h3 id="angular">Angular</h3>
+<p>The preview compiles the standalone component in the browser. Keep the compiler and all Angular runtime packages on the same version.</p>
+<div class="install" data-example="install" data-packages="@angular/core@20.3 @angular/common@20.3 @angular/compiler@20.3 @angular/platform-browser@20.3 rxjs@7"><dl><dt>npm</dt><dd><code>npm install @angular/core@20.3 @angular/common@20.3 @angular/compiler@20.3 @angular/platform-browser@20.3 rxjs@7</code></dd><dt>pnpm</dt><dd><code>pnpm add @angular/core@20.3 @angular/common@20.3 @angular/compiler@20.3 @angular/platform-browser@20.3 rxjs@7</code></dd><dt>Yarn</dt><dd><code>yarn add @angular/core@20.3 @angular/common@20.3 @angular/compiler@20.3 @angular/platform-browser@20.3 rxjs@7</code></dd><dt>Bun</dt><dd><code>bun add @angular/core@20.3 @angular/common@20.3 @angular/compiler@20.3 @angular/platform-browser@20.3 rxjs@7</code></dd></dl></div>
+<h2 id="write-the-mount-function">Write the mount function</h2>
+<p>Each module exports <code>mount(host)</code>. The reader supplies a separate element for every occurrence of the directive. Keep state inside that function or inside the component instance. The examples use plain TypeScript modules so the Docs bundler can process them directly.</p>
+<p>Copy all files for your framework into one folder. The file menu includes the entry point and page markup.</p><div data-example="guide-files">
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">import { createSearchInput } from '@fae-suite/ui';
+
+export function mount(host: HTMLElement) {
+  const field = document.createElement('div');
+  const result = document.createElement('output');
+  result.value = 'All collections';
+  host.append(field, result);
+  const searchInput = createSearchInput(field, {
+    ariaLabel: 'Filter collections', clearable: true,
+    onChange(text) { result.value = text.trim() || 'All collections'; },
+  });
+  return () =&gt; { searchInput.dispose(); field.remove(); result.remove(); };
+}
+</code></pre>
+</div>
+<div data-code-label="React"><p>React</p><pre><code class="language-ts">import { createElement as h, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { SearchInput } from '@fae-suite/ui/react';
+
+function Filter() {
+  const [query, setQuery] = useState('');
+  return h('div', null,
+    h(SearchInput, {
+      'aria-label': 'Filter collections', clearable: true, value: query,
+      onChange: event =&gt; setQuery(event.currentTarget.value),
+    }),
+    h('output', null, query.trim() || 'All collections'));
+}
+
+export function mount(host: HTMLElement) {
+  const root = createRoot(host);
+  root.render(h(Filter));
+  return () =&gt; root.unmount();
+}
+</code></pre>
+</div>
+<div data-code-label="Vue"><p>Vue</p><pre><code class="language-ts">import { createApp, h, ref } from 'vue';
+import { SearchInput } from '@fae-suite/ui/vue';
+
+export function mount(host: HTMLElement) {
+  const app = createApp({
+    setup() {
+      const query = ref('');
+      const settings = {
+        ariaLabel: 'Filter collections', clearable: true,
+        onChange(text: string) { query.value = text; },
+      };
+      return () =&gt; h('div', [
+        h(SearchInput, { settings }),
+        h('output', query.value.trim() || 'All collections'),
+      ]);
+    },
+  });
+  app.mount(host);
+  return () =&gt; app.unmount();
+}
+</code></pre>
+</div>
+<div data-code-label="Angular"><p>Angular</p><pre><code class="language-ts">import '@angular/compiler';
+import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
+import { createApplication } from '@angular/platform-browser';
+import { SearchInput } from '@fae-suite/ui/angular';
+
+@Component({
+  standalone: true,
+  imports: [SearchInput],
+  template: `&lt;ui-search-input [settings]=&quot;settings&quot; /&gt;
+    &lt;output&gt;{{ query().trim() || 'All collections' }}&lt;/output&gt;`,
+})
+class Filter {
+  readonly query = signal('');
+  readonly settings = {
+    ariaLabel: 'Filter collections', clearable: true,
+    onChange: (text: string) =&gt; this.query.set(text),
+  };
+}
+
+export function mount(host: HTMLElement) {
+  let removed = false;
+  let release: (() =&gt; void) | undefined;
+  createApplication({ providers: [provideZonelessChangeDetection()] })
+    .then(app =&gt; {
+      if (removed) { app.destroy(); return; }
+      release = () =&gt; app.destroy();
+      app.bootstrap(Filter, host);
+    })
+    .catch(error =&gt; {
+      release?.();
+      release = undefined;
+      if (!removed) host.textContent = 'The filter could not load.';
+      console.error(error);
+    });
+  return () =&gt; { removed = true; release?.(); };
+}
+</code></pre>
+</div>
+<div data-code-label="Web Components"><p>Web Components</p><pre><code class="language-ts">import { defineSearchInput, type SearchInputElement } from '@fae-suite/ui/element';
+
+defineSearchInput();
+export function mount(host: HTMLElement) {
+  const field = document.createElement('ui-search-input') as SearchInputElement;
+  const result = document.createElement('output');
+  result.value = 'All collections';
+  field.settings = {
+    ariaLabel: 'Filter collections', clearable: true,
+    onChange(text) { result.value = text.trim() || 'All collections'; },
+  };
+  host.append(field, result);
+  return () =&gt; { field.remove(); result.remove(); };
+}
+</code></pre>
+</div>
+</div>
+<h2 id="check-the-lifecycle">Check the lifecycle</h2>
+<p>Put <code>::example{#filter}</code> on its own line in <code>docs/index.md</code>. Start the <a href="/fae-suite-showcase/docs/publishing/">development server</a>. Type <strong>Research</strong> and check that the output repeats it. Clear the input to restore <strong>All collections</strong>. Navigate to another article and return. The field should be empty and each keystroke should trigger one update.</p>
+<p>Return cleanup synchronously. A promise returned by an async <code>mount</code> cannot serve as the cleanup function. If initialization takes time, follow the Angular example and release the application even if the reader has left the page.</p>
+<p>To show code for several frameworks without installing their runtimes, use <a href="/fae-suite-showcase/docs/examples/#offer-framework-choices">labeled Markdown fences</a>. To let readers change settings, add an <a href="/fae-suite-showcase/docs/previews/">editable preview</a>.</p>
+<h2 id="verify-cleanup-while-navigating">Verify cleanup while navigating</h2>
+<p>Switch framework in the sample and then navigate to the next article. Use a small event counter in your own example to make sure returning to the first article has one set of callbacks.</p>
+<p>When a framework-specific preview fails, inspect the mounted host, installed adapter version, and required stylesheet. For a DOM module wrapped in your framework, cleanup still belongs to the wrapper's unmount hook.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docs/examples/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Live examples</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docs/previews/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Editable previews</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#register-a-browser-module" data-level="2">Register a browser module</a><a href="#install-the-framework-runtime" data-level="2">Install the framework runtime</a><a href="#react" data-level="3">React</a><a href="#vue" data-level="3">Vue</a><a href="#angular" data-level="3">Angular</a><a href="#write-the-mount-function" data-level="2">Write the mount function</a><a href="#check-the-lifecycle" data-level="2">Check the lifecycle</a><a href="#verify-cleanup-while-navigating" data-level="2">Verify cleanup while navigating</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docs/","title":"FAE Docs","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"frameworks","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docs-DBuARY1k.js"></script>
+</body></html>

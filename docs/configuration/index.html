@@ -1,0 +1,138 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docs/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Set the site path, group pages, choose the reader layout and adapt theme resources."><title>Configuration · FAE Docs</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docs.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docs/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></span><span class="brand-title">FAE Docs</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docs/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docs/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docs/authoring/" data-page-id="authoring" >Writing articles</a><a href="/fae-suite-showcase/docs/navigation/" data-page-id="navigation" >Navigation and routes</a><a href="/fae-suite-showcase/docs/search/" data-page-id="search" >Search and indexing</a></details><details data-group="1" data-expanded="true" open><summary>Interactive examples</summary><a href="/fae-suite-showcase/docs/examples/" data-page-id="examples" >Live examples</a><a href="/fae-suite-showcase/docs/frameworks/" data-page-id="frameworks" >Framework examples</a><a href="/fae-suite-showcase/docs/previews/" data-page-id="previews" >Editable previews</a></details><details data-group="2" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docs/configuration/" data-page-id="configuration" aria-current="page">Configuration</a><a href="/fae-suite-showcase/docs/theming/" data-page-id="theming" >Typography, layout and themes</a><a href="/fae-suite-showcase/docs/catalog/" data-page-id="catalog" >Client-side catalog</a><a href="/fae-suite-showcase/docs/publishing/" data-page-id="publishing" >Check and publish</a><a href="/fae-suite-showcase/docs/troubleshooting/" data-page-id="troubleshooting" >Troubleshooting</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Configuration</span></nav>
+<header class="article-head"><h1>Configuration</h1><p class="lead">Set the site path, group pages, choose the reader layout and adapt theme resources.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#organize-the-sidebar" data-level="2">Organize the sidebar</a><a href="#site-settings" data-level="2">Site settings</a><a href="#understand-the-defaults" data-level="2">Understand the defaults</a><a href="#override-one-page" data-level="2">Override one page</a><a href="#apply-a-theme" data-level="2">Apply a theme</a><a href="#check-configuration-at-the-intended-base-path" data-level="2">Check configuration at the intended base path</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#organize-the-sidebar" data-level="2">Organize the sidebar</a><a href="#site-settings" data-level="2">Site settings</a><a href="#understand-the-defaults" data-level="2">Understand the defaults</a><a href="#override-one-page" data-level="2">Override one page</a><a href="#apply-a-theme" data-level="2">Apply a theme</a><a href="#check-configuration-at-the-intended-base-path" data-level="2">Check configuration at the intended base path</a></nav></details></div>
+<article><h2 id="organize-the-sidebar">Organize the sidebar</h2>
+<p>Save <code>docs.config.ts</code> next to <code>package.json</code>. The file must default-export one config object. Merge these settings with any existing <code>examples</code> entries. This example uses the index and filters pages from <a href="/fae-suite-showcase/docs/authoring/">Writing articles</a>. Put each ID in one group, in reading order. The same order determines previous and next links. Set <code>collapsed: true</code> to fold longer sections by default. The active page opens its own group.</p>
+<pre><code class="language-ts">import { defineConfig } from '@fae-suite/docs';
+
+export default defineConfig({
+  title: 'Library guide',
+  base: '/manual/',
+  navigation: [
+    { label: 'Start here', pages: ['index'] },
+    { label: 'Tasks', pages: ['filters'], collapsed: true },
+  ],
+  layout: { search: 'header', outline: true },
+  workbench: true,
+});
+</code></pre>
+<h2 id="site-settings">Site settings</h2>
+<div class="table-scroll"><div class="ui-type-table-frame"><table data-docs-type-table="" class="ui-type-table">
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>title</td>
+<td>string</td>
+<td>Site name displayed in the header and browser title.</td>
+</tr>
+<tr>
+<td>base</td>
+<td>string</td>
+<td>URL path with leading and trailing slashes. Defaults to the site root.</td>
+</tr>
+<tr>
+<td>logo</td>
+<td>string</td>
+<td>Local SVG, PNG, WebP or JPEG path for the menu mark.</td>
+</tr>
+<tr>
+<td>navigation</td>
+<td>array</td>
+<td>Ordered IDs or groups of pages with a label.</td>
+</tr>
+<tr>
+<td>navigationIcons</td>
+<td>boolean</td>
+<td>Show page icons in the sidebar.</td>
+</tr>
+<tr>
+<td>headerLinks</td>
+<td>array</td>
+<td>Objects with a label and site path or HTTP(S) destination.</td>
+</tr>
+<tr>
+<td>recipe</td>
+<td>string</td>
+<td>Select manual or compact spacing and outline placement.</td>
+</tr>
+<tr>
+<td>search</td>
+<td>boolean</td>
+<td>Set to false to omit search and its index.</td>
+</tr>
+<tr>
+<td>layout</td>
+<td>object</td>
+<td>Control header, sidebar, outline, breadcrumbs, pagination, themeSwitch and search placement.</td>
+</tr>
+<tr>
+<td>theme</td>
+<td>object</td>
+<td>Set accent, fontSize or the path to a stylesheet.</td>
+</tr>
+<tr>
+<td>examples</td>
+<td>object</td>
+<td>Map example keys to browser modules.</td>
+</tr>
+<tr>
+<td>workbench</td>
+<td>boolean</td>
+<td>Show Appearance in development.</td>
+</tr>
+</tbody>
+</table></div></div>
+<h2 id="understand-the-defaults">Understand the defaults</h2>
+<p>Without a config file the site uses the project package name or <strong>Documentation</strong>, serves at <code>/</code> and lists <code>index</code> first. The default <code>manual</code> recipe shows the header, sidebar, outline, breadcrumbs, pagination and theme switch. Search appears in the header. Set <code>search: false</code> at the top level to omit the search index. Use <code>layout.search: false</code> to hide the trigger for one layout.</p>
+<p>For a site under <code>/manual/</code>, a file named <code>docs/tasks/import.md</code> has ID <code>tasks/import</code> and URL <code>/manual/tasks/import/</code>. Use the ID in navigation. Link to the file with a relative Markdown path. If you assign an explicit frontmatter <code>id</code>, use the new ID in navigation, and keep links pointed at the source file.</p>
+<p>Use <code>navigationIcons: true</code> to display page icons. Supported names are <code>ClockIcon</code>, <code>DocumentIcon</code>, <code>TableViewIcon</code>, <code>InfoIcon</code>, <code>FolderIcon</code>, <code>ChartIcon</code> and <code>DockIcon</code>. A <code>logo</code> path points to a file under your project. A header link’s <code>href</code> is a site path beginning with <code>/</code> or an HTTP or HTTPS URL.</p>
+<h2 id="override-one-page">Override one page</h2>
+<p>Use the <code>layout</code> field in frontmatter to hide the outline on a page without sections. Page settings override site layout. Set <code>layout.search</code> to <code>sidebar</code>, <code>header</code> or <code>false</code> to choose the trigger location.</p>
+<pre><code class="language-yaml">---
+title: Collection overview
+icon: TableViewIcon
+layout:
+  outline: false
+  pagination: false
+---
+</code></pre>
+<h2 id="apply-a-theme">Apply a theme</h2>
+<p>Set <code>theme.stylesheet</code> to a CSS file relative to the config. Use <code>--docs-article-width</code> to control line length and <code>--docs-gutter</code> for side margins. Use shared keys such as <code>--accent-color</code> and <code>--surface-primary</code> when examples should change with the reader. Add the following field to the config and create <code>theme.css</code> beside it.</p>
+<pre><code class="language-ts">theme: { accent: '#3776ce', fontSize: '16px', stylesheet: './theme.css' },
+</code></pre>
+<pre><code class="language-css">:root {
+  --docs-article-width: 52rem;
+  --docs-gutter: clamp(1rem, 4vw, 3rem);
+}
+</code></pre>
+<p>Set <code>workbench: true</code>, restart the development server and open <strong>Appearance</strong>. Try the compact recipe and change the sidebar or outline. Copy the choices you want into the config, then check a production preview. The Appearance workbench only ships in development.</p>
+<h2 id="check-configuration-at-the-intended-base-path">Check configuration at the intended base path</h2>
+<p>Set the base to the folder where the manual will be served. Preview two nested pages and inspect internal links and asset requests at that base. Use page-level overrides for exceptions such as an article that needs a wider reading area.</p>
+<p>If links work at the domain root but fail in a subdirectory, compare the configured base, static output folder, and server routing.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docs/previews/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Editable previews</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docs/theming/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Typography, layout and themes</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#organize-the-sidebar" data-level="2">Organize the sidebar</a><a href="#site-settings" data-level="2">Site settings</a><a href="#understand-the-defaults" data-level="2">Understand the defaults</a><a href="#override-one-page" data-level="2">Override one page</a><a href="#apply-a-theme" data-level="2">Apply a theme</a><a href="#check-configuration-at-the-intended-base-path" data-level="2">Check configuration at the intended base path</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docs/","title":"FAE Docs","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"configuration","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docs-DBuARY1k.js"></script>
+</body></html>

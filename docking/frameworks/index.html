@@ -1,0 +1,119 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docking/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Get the workspace API, access panel context, and project content into layout components."><title>Framework integration · FAE Docking</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docking.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docking/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></span><span class="brand-title">FAE Docking</span></a><div class="top-actions"><a class="topbar-link ui-standard-button" href="/fae-suite-showcase/docking/playground.html">Playground</a><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docking/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docking/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docking/getting-started/" data-page-id="getting-started" >Create a workspace</a><a href="/fae-suite-showcase/docking/frameworks/" data-page-id="frameworks" aria-current="page">Framework integration</a><a href="/fae-suite-showcase/docking/workspace/" data-page-id="workspace" >Build a workspace</a></details><details data-group="1" data-expanded="true" open><summary>Workspaces</summary><a href="/fae-suite-showcase/docking/compact-grid/" data-page-id="compact-grid" >Layout tree</a><a href="/fae-suite-showcase/docking/panels/" data-page-id="panels" >Open and close panels</a><a href="/fae-suite-showcase/docking/tabs/" data-page-id="tabs" >Tabs and tab groups</a><a href="/fae-suite-showcase/docking/acquisition/" data-page-id="acquisition" >Dock and auto-hide</a></details><details data-group="2" data-expanded="true" open><summary>Windows and state</summary><a href="/fae-suite-showcase/docking/floating/" data-page-id="floating" >Floating panels</a><a href="/fae-suite-showcase/docking/windows/" data-page-id="windows" >Pop-out windows</a><a href="/fae-suite-showcase/docking/persistence/" data-page-id="persistence" >Save and restore layouts</a><a href="/fae-suite-showcase/docking/customization/" data-page-id="customization" >Customize a workspace</a></details><details data-group="3" data-expanded="true" open><summary>Layout components</summary><a href="/fae-suite-showcase/docking/splitview/" data-page-id="splitview" >Splitview</a><a href="/fae-suite-showcase/docking/gridview/" data-page-id="gridview" >Gridview</a><a href="/fae-suite-showcase/docking/paneview/" data-page-id="paneview" >Paneview</a><a href="/fae-suite-showcase/docking/splitter/" data-page-id="splitter" >Splitter</a></details><details data-group="4" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docking/workspace-api/" data-page-id="workspace-api" >Workspace API</a><a href="/fae-suite-showcase/docking/panel-api/" data-page-id="panel-api" >Panel lifecycle</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docking/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Framework integration</span></nav>
+<header class="article-head"><h1>Framework integration</h1><p class="lead">Get the workspace API, access panel context, and project content into layout components.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#get-the-workspace-api" data-level="2">Get the workspace API</a><a href="#access-the-workspace-from-a-panel" data-level="2">Access the workspace from a panel</a><a href="#use-layout-components-in-a-framework" data-level="2">Use layout components in a framework</a><a href="#keep-panel-context-close-to-the-panel" data-level="2">Keep panel context close to the panel</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#get-the-workspace-api" data-level="2">Get the workspace API</a><a href="#access-the-workspace-from-a-panel" data-level="2">Access the workspace from a panel</a><a href="#use-layout-components-in-a-framework" data-level="2">Use layout components in a framework</a><a href="#keep-panel-context-close-to-the-panel" data-level="2">Keep panel context close to the panel</a></nav></details></div>
+<article><div class="live-example" data-example="quick-start"><noscript>Enable JavaScript to try this example.</noscript></div><p>Use the <a href="/fae-suite-showcase/docking/getting-started/#register-and-place-panels">workspace setup examples</a> to mount Docking in TypeScript, React, Vue, Angular, or a custom element. The adapters handle mounting and cleanup. They use the same <code>BrowserDock</code> commands and layout format.</p>
+<h2 id="get-the-workspace-api">Get the workspace API</h2>
+<p>Use the instance returned by <code>createDock()</code> in TypeScript. In React, Vue, and Angular, use the ready callback or event. The custom element exposes an <code>api</code> property after mounting and sends a <code>ready</code> event with the API in <code>event.detail</code>.</p>
+<p>Each example below activates the editor when the workspace is ready. <code>components</code> and <code>panels</code> are the definitions from the setup guide.</p>
+<div data-docs-code-group>
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">const dock = createDock(host, { panels, initialPanels });
+dock.activate('editor');
+</code></pre>
+</div>
+<div data-code-label="React"><p>React</p><pre><code class="language-tsx">&lt;DockWorkspace
+  components={components}
+  initialPanels={panels}
+  onReady={(dock) =&gt; dock.activate('editor')}
+/&gt;
+</code></pre>
+</div>
+<div data-code-label="Vue"><p>Vue</p><pre><code class="language-vue">&lt;DockWorkspace
+  :components=&quot;components&quot;
+  :initial-panels=&quot;panels&quot;
+  @ready=&quot;dock =&gt; dock.activate('editor')&quot;
+/&gt;
+</code></pre>
+</div>
+<div data-code-label="Angular"><p>Angular</p><pre><code class="language-html">&lt;dock-workspace
+  [components]=&quot;components&quot;
+  [initialPanels]=&quot;panels&quot;
+  (ready)=&quot;$event.activate('editor')&quot;
+/&gt;
+</code></pre>
+</div>
+<div data-code-label="Web Components"><p>Web Components</p><pre><code class="language-ts">import type { DockWorkspaceElement } from '@fae-suite/docking/element';
+
+const workspace = document.querySelector&lt;DockWorkspaceElement&gt;('ui-workspace')!;
+
+if (workspace.api) workspace.api.activate('editor');
+else workspace.addEventListener('ready', () =&gt; workspace.api?.activate('editor'), { once: true });
+</code></pre>
+</div>
+</div>
+<p>Pass <code>initialPanels</code> to seed the workspace or <code>layout</code> to supply a layout tree. To listen for changes, pass <code>onLayoutChange</code> in React, <code>@layout-change</code> in Vue, or <code>(layoutChange)</code> in Angular. After obtaining the API, any integration can subscribe with <code>dock.on('layoutChanged', handler)</code>.</p>
+<p>For <code>ui-workspace</code>, set <code>initialPanels</code> or <code>options.layout</code> before the element connects. With neither property set, the element opens one instance per direct child template and uses its <code>data-panel</code> value as the ID. Set <code>data-title</code> on the template to provide a display title.</p>
+<h2 id="access-the-workspace-from-a-panel">Access the workspace from a panel</h2>
+<p>A <a href="/fae-suite-showcase/docking/panel-api/">panel handle</a> gives a component access to its own ID, title, data, focus, and view state. Call <code>useDockPanel()</code> inside a React or Vue panel. In Angular, call it in an injection context, such as a field initializer on the panel component. TypeScript and custom element integrations can get a handle from the workspace by panel ID.</p>
+<div data-docs-code-group>
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">const panel = dock.getPanelHandle('editor');
+panel.rename('Quarterly report');
+</code></pre>
+</div>
+<div data-code-label="React"><p>React</p><pre><code class="language-tsx">import { useDockPanel } from '@fae-suite/docking/react';
+
+export function Editor() {
+  const panel = useDockPanel();
+  return &lt;button onClick={() =&gt; panel.rename('Quarterly report')}&gt;Rename&lt;/button&gt;;
+}
+</code></pre>
+</div>
+<div data-code-label="Vue"><p>Vue</p><pre><code class="language-vue">&lt;script setup lang=&quot;ts&quot;&gt;
+import { useDockPanel } from '@fae-suite/docking/vue';
+
+const panel = useDockPanel();
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click=&quot;panel.rename('Quarterly report')&quot;&gt;Rename&lt;/button&gt;
+&lt;/template&gt;
+</code></pre>
+</div>
+<div data-code-label="Angular"><p>Angular</p><pre><code class="language-ts">import { Component } from '@angular/core';
+import { useDockPanel } from '@fae-suite/docking/angular';
+
+@Component({
+  selector: 'app-editor',
+  template: '&lt;button (click)=&quot;panel.rename(\'Quarterly report\')&quot;&gt;Rename&lt;/button&gt;',
+})
+export class Editor {
+  readonly panel = useDockPanel();
+}
+</code></pre>
+</div>
+<div data-code-label="Web Components"><p>Web Components</p><pre><code class="language-ts">const panel = workspace.api?.getPanelHandle('editor');
+panel?.rename('Quarterly report');
+</code></pre>
+</div>
+</div>
+<h2 id="use-layout-components-in-a-framework">Use layout components in a framework</h2>
+<p>The layout component guides show how to mount each component in TypeScript, React, Vue, and Angular. Pass pane IDs and slotted children in the framework adapters. In TypeScript, provide a mount function for each pane.</p>
+<ul>
+<li><a href="/fae-suite-showcase/docking/splitview/">Splitview</a> takes a direction for a single row or column.</li>
+<li><a href="/fae-suite-showcase/docking/gridview/">Gridview</a> takes a region tree of nested rows and columns.</li>
+<li><a href="/fae-suite-showcase/docking/paneview/">Paneview</a> takes an initial expanded state for each section.</li>
+<li><a href="/fae-suite-showcase/docking/splitter/">Splitter</a> adds a handle to regions your app sizes and also supports a custom element.</li>
+</ul>
+<h2 id="keep-panel-context-close-to-the-panel">Keep panel context close to the panel</h2>
+<p>Read panel state from the context or API provided to the panel that owns it. Reuse a definition across several instances to check that different IDs resolve to separate state.</p>
+<p>If projected content appears in the wrong pane, compare the expected slot or component keys with the actual IDs. The framework adapter owns its view cleanup, and any subscriptions started by panel content still need their own cleanup.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docking/getting-started/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Create a workspace</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docking/workspace/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Build a workspace</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#get-the-workspace-api" data-level="2">Get the workspace API</a><a href="#access-the-workspace-from-a-panel" data-level="2">Access the workspace from a panel</a><a href="#use-layout-components-in-a-framework" data-level="2">Use layout components in a framework</a><a href="#keep-panel-context-close-to-the-panel" data-level="2">Keep panel context close to the panel</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docking/","title":"FAE Docking","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"frameworks","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docking-Bo0RZfpU.js"></script>
+</body></html>

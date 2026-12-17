@@ -1,0 +1,1 @@
+.example-surface .hint-examples{grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--preview-hint-width)),1fr));inline-size:min(100%,var(--preview-hints-width));justify-self:center}

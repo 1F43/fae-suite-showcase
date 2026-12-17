@@ -1,0 +1,91 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docking/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Configure headers, add panel actions, and reserve space for fixed bars."><title>Customize a workspace · FAE Docking</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docking.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docking/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></span><span class="brand-title">FAE Docking</span></a><div class="top-actions"><a class="topbar-link ui-standard-button" href="/fae-suite-showcase/docking/playground.html">Playground</a><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docking/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docking/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docking/getting-started/" data-page-id="getting-started" >Create a workspace</a><a href="/fae-suite-showcase/docking/frameworks/" data-page-id="frameworks" >Framework integration</a><a href="/fae-suite-showcase/docking/workspace/" data-page-id="workspace" >Build a workspace</a></details><details data-group="1" data-expanded="true" open><summary>Workspaces</summary><a href="/fae-suite-showcase/docking/compact-grid/" data-page-id="compact-grid" >Layout tree</a><a href="/fae-suite-showcase/docking/panels/" data-page-id="panels" >Open and close panels</a><a href="/fae-suite-showcase/docking/tabs/" data-page-id="tabs" >Tabs and tab groups</a><a href="/fae-suite-showcase/docking/acquisition/" data-page-id="acquisition" >Dock and auto-hide</a></details><details data-group="2" data-expanded="true" open><summary>Windows and state</summary><a href="/fae-suite-showcase/docking/floating/" data-page-id="floating" >Floating panels</a><a href="/fae-suite-showcase/docking/windows/" data-page-id="windows" >Pop-out windows</a><a href="/fae-suite-showcase/docking/persistence/" data-page-id="persistence" >Save and restore layouts</a><a href="/fae-suite-showcase/docking/customization/" data-page-id="customization" aria-current="page">Customize a workspace</a></details><details data-group="3" data-expanded="true" open><summary>Layout components</summary><a href="/fae-suite-showcase/docking/splitview/" data-page-id="splitview" >Splitview</a><a href="/fae-suite-showcase/docking/gridview/" data-page-id="gridview" >Gridview</a><a href="/fae-suite-showcase/docking/paneview/" data-page-id="paneview" >Paneview</a><a href="/fae-suite-showcase/docking/splitter/" data-page-id="splitter" >Splitter</a></details><details data-group="4" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docking/workspace-api/" data-page-id="workspace-api" >Workspace API</a><a href="/fae-suite-showcase/docking/panel-api/" data-page-id="panel-api" >Panel lifecycle</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docking/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Customize a workspace</span></nav>
+<header class="article-head"><h1>Customize a workspace</h1><p class="lead">Configure headers, add panel actions, and reserve space for fixed bars.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#configure-the-workspace-chrome" data-level="2">Configure the workspace chrome</a><a href="#add-a-panel-from-the-header" data-level="2">Add a panel from the header</a><a href="#customize-menus-and-headers" data-level="2">Customize menus and headers</a><a href="#add-a-fixed-bar" data-level="2">Add a fixed bar</a><a href="#keep-custom-actions-tied-to-the-active-panel" data-level="2">Keep custom actions tied to the active panel</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#configure-the-workspace-chrome" data-level="2">Configure the workspace chrome</a><a href="#add-a-panel-from-the-header" data-level="2">Add a panel from the header</a><a href="#customize-menus-and-headers" data-level="2">Customize menus and headers</a><a href="#add-a-fixed-bar" data-level="2">Add a fixed bar</a><a href="#keep-custom-actions-tied-to-the-active-panel" data-level="2">Keep custom actions tied to the active panel</a></nav></details></div>
+<article><h2 id="configure-the-workspace-chrome">Configure the workspace chrome</h2>
+<p>Pass <code>appearance</code> when creating a workspace. These examples assume the panel components and the initial panel list from <a href="/fae-suite-showcase/docking/getting-started/#register-and-place-panels">workspace setup</a>. To change individual settings after mounting, call <code>dock.setOptions()</code> with the settings to update.</p>
+<div data-docs-code-group>
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">const dock = createDock(host, {
+  panels,
+  initialPanels,
+  appearance: { tabPosition: 'top', tabOverflow: 'menu', showMaximize: true, gap: 6 },
+});
+</code></pre>
+</div>
+<div data-code-label="React"><p>React</p><pre><code class="language-tsx">&lt;DockWorkspace
+  components={components}
+  initialPanels={initialPanels}
+  appearance={{ tabPosition: 'top', tabOverflow: 'menu', showMaximize: true, gap: 6 }}
+/&gt;
+</code></pre>
+</div>
+<div data-code-label="Vue"><p>Vue</p><pre><code class="language-vue">&lt;DockWorkspace
+  :components=&quot;components&quot;
+  :initial-panels=&quot;initialPanels&quot;
+  :appearance=&quot;{ tabPosition: 'top', tabOverflow: 'menu', showMaximize: true, gap: 6 }&quot;
+/&gt;
+</code></pre>
+</div>
+<div data-code-label="Angular"><p>Angular</p><pre><code class="language-html">&lt;dock-workspace
+  [components]=&quot;components&quot;
+  [initialPanels]=&quot;initialPanels&quot;
+  [appearance]=&quot;{ tabPosition: 'top', tabOverflow: 'menu', showMaximize: true, gap: 6 }&quot;
+/&gt;
+</code></pre>
+</div>
+<div data-code-label="Web Components"><p>Web Components</p><pre><code class="language-ts">import type { DockWorkspaceElement } from '@fae-suite/docking/element';
+
+const workspace = document.createElement('ui-workspace') as DockWorkspaceElement;
+workspace.append(editorTemplate.cloneNode(true), outlineTemplate.cloneNode(true));
+workspace.initialPanels = initialPanels;
+workspace.options = {
+  appearance: { tabPosition: 'top', tabOverflow: 'menu', showMaximize: true, gap: 6 },
+};
+host.append(workspace);
+</code></pre>
+</div>
+</div>
+<p>Use <code>allowDrag</code> and <code>allowResize</code> to control pointer interaction across the workspace. Use <code>setGroupConstraints(panelId, constraints)</code> to set width and height limits on one group. <code>setGroupLocked(panelId, 'no-drop-target')</code> keeps a group available to move while excluding it as a drop target.</p>
+<h2 id="add-a-panel-from-the-header">Add a panel from the header</h2>
+<p>Set <code>appearance.showAddButton</code> to display an Add button and provide <code>onAddTab</code> to open your picker. The callback receives a reference panel, the workspace API, and the location of the trigger. Open your application's menu at <code>anchor.element</code> or use its <code>x</code> and <code>y</code> coordinates. Once the user chooses a type, call <code>addPanel()</code> with a unique ID and a position relative to the reference panel.</p>
+<p><code>showCollapseButton</code> controls the collapse button independently. <code>showAddMenuItem</code> controls the Add entry in the context menu. If you leave out <code>onAddTab</code>, the built-in Add action duplicates the reference panel.</p>
+<h2 id="customize-menus-and-headers">Customize menus and headers</h2>
+<ul>
+<li>Use workspace <code>contextMenu(context, items)</code> to add or filter menu commands. Return <code>false</code> to suppress the menu. The context includes the panel ID, anchor, and whether the menu came from a tab, header, floating group, dialog, flyout, or bar.</li>
+<li>Use <code>groupActions(group, dock)</code> to add controls shared by a group.</li>
+<li>Use <code>mountHeader</code> on a TypeScript panel definition, or <code>headers</code> in a framework workspace, for controls that belong to a particular component instance.</li>
+<li>Use <code>locale</code> and <code>messages</code> for built-in labels. Call <code>dock.setLocale(locale, messages)</code> to update an existing workspace.</li>
+</ul>
+<h2 id="add-a-fixed-bar">Add a fixed bar</h2>
+<p>Use <code>fixedBars</code> for a toolbar or status area that belongs above or below the docking surface. The bar's component must be registered, and its instance ID must be distinct from panel IDs.</p>
+<pre><code class="language-ts">import type { DockFixedBar } from '@fae-suite/docking';
+
+const fixedBars: DockFixedBar[] = [
+  { id: 'tools', component: 'Toolbar', edge: 'top', height: 40, closable: false },
+  { id: 'status', component: 'Status', edge: 'bottom', height: 24, persist: true },
+];
+</code></pre>
+<p>Pass <code>fixedBars</code> when mounting the workspace. Use <code>setFixedBarVisible(id, visible)</code> to show or hide a closable bar. Set <code>collapsible: true</code> to use <code>setFixedBarFolded(id, folded)</code>. With <code>persist: true</code>, the bar's hidden and folded state is recorded in saved layouts.</p>
+<h2 id="keep-custom-actions-tied-to-the-active-panel">Keep custom actions tied to the active panel</h2>
+<p>Use a header action for a command that applies to the selected document and a fixed bar for workspace-wide navigation. Open two tabs and verify a custom header command receives the active panel after switching.</p>
+<p>If actions or tab text clip, check reserved bar space and available tab width before choosing a smaller hit area.</p>
+<p>Choose your framework and copy all files from the file menu into the same folder. Use the supplied <code>index.html</code> and entry module in a project configured for that framework. In Angular, place the files under <code>src</code> and let the Angular builder load <code>main.ts</code>.</p><div class="live-example" data-example="view-source"></div></article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docking/persistence/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Save and restore layouts</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docking/splitview/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Splitview</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#configure-the-workspace-chrome" data-level="2">Configure the workspace chrome</a><a href="#add-a-panel-from-the-header" data-level="2">Add a panel from the header</a><a href="#customize-menus-and-headers" data-level="2">Customize menus and headers</a><a href="#add-a-fixed-bar" data-level="2">Add a fixed bar</a><a href="#keep-custom-actions-tied-to-the-active-panel" data-level="2">Keep custom actions tied to the active panel</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docking/","title":"FAE Docking","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"customization","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docking-Bo0RZfpU.js"></script>
+</body></html>

@@ -1,0 +1,100 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/core/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Share state, formatting and browser behavior across your application&#39;s views."><title>Core · Documentation</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/core.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/core.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/core/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/core.svg" alt=""></span></span><span class="brand-title">Core</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Guide</summary><a href="/fae-suite-showcase/core/" data-page-id="index" aria-current="page">Overview</a><a href="/fae-suite-showcase/core/package/" data-page-id="package" >Imports and SSR</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/core/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Core</span></nav>
+<header class="article-head"><h1>Core</h1><p class="lead">Share state, formatting and browser behavior across your application&#39;s views.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#install" data-level="2">Install</a><a href="#change-the-page-size" data-level="2">Change the page size</a><a href="#troubleshooting" data-level="2">Troubleshooting</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#install" data-level="2">Install</a><a href="#change-the-page-size" data-level="2">Change the page size</a><a href="#troubleshooting" data-level="2">Troubleshooting</a></nav></details></div>
+<article><h2 id="install">Install</h2>
+<div class="install" data-example="install" data-packages="@fae-suite/core"><dl><dt>npm</dt><dd><code>npm install @fae-suite/core</code></dd><dt>pnpm</dt><dd><code>pnpm add @fae-suite/core</code></dd><dt>Yarn</dt><dd><code>yarn add @fae-suite/core</code></dd><dt>Bun</dt><dd><code>bun add @fae-suite/core</code></dd></dl></div>
+<p>Use <code>/state</code> for controlled values, selection and request coordination. Use <code>/locale</code> for text and number formatting. Browser entries like <code>/navigation</code> and <code>/scroll</code> work with an existing DOM host.</p>
+<h2 id="change-the-page-size">Change the page size</h2>
+<p>Click the button twice. The size changes from 25 to 50 and then 75.</p>
+<div class="live-example" data-example="state"><noscript>Enable JavaScript to try this example.</noscript></div><p>Copy <code>page-size.ts</code> and the files for your framework into a project that already runs that framework. Each view uses the same Core function and removes its control on teardown. For a controlled value, call <code>sync(nextValue)</code> with the owner’s current value and reflect the returned value in the view.</p>
+<p>Copy all files for your framework into one folder. The file menu includes the entry point and page markup.</p><div data-example="guide-files">
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">import { mount } from './page-size';
+
+const host = document.querySelector&lt;HTMLElement&gt;('#app')!;
+const dispose = mount(host);
+window.addEventListener('pagehide', dispose, { once: true });
+</code></pre>
+</div>
+<div data-code-label="React"><p>React</p><pre><code class="language-tsx">import { useEffect, useRef } from 'react';
+import { mount } from './page-size';
+
+export function Example() {
+  const host = useRef&lt;HTMLDivElement&gt;(null);
+  useEffect(() =&gt; mount(host.current!), []);
+  return &lt;div ref={host} /&gt;;
+}
+</code></pre>
+</div>
+<div data-code-label="Vue"><p>Vue</p><pre><code class="language-vue">&lt;script setup lang=&quot;ts&quot;&gt;
+import { onMounted, onBeforeUnmount, ref } from 'vue';
+import { mount } from './page-size';
+
+const host = ref&lt;HTMLDivElement&gt;();
+let dispose: (() =&gt; void) | undefined;
+onMounted(() =&gt; { dispose = mount(host.value!); });
+onBeforeUnmount(() =&gt; dispose?.());
+&lt;/script&gt;
+
+&lt;template&gt;&lt;div ref=&quot;host&quot; /&gt;&lt;/template&gt;
+</code></pre>
+</div>
+<div data-code-label="Angular"><p>Angular</p><pre><code class="language-ts">import { Component, ElementRef, afterNextRender, inject } from '@angular/core';
+import { mount } from './page-size';
+
+@Component({ selector: 'page-size-example', standalone: true, template: '' })
+export class Example {
+  private dispose?: () =&gt; void;
+
+  constructor() {
+    const host = inject&lt;ElementRef&lt;HTMLElement&gt;&gt;(ElementRef);
+    afterNextRender(() =&gt; { this.dispose = mount(host.nativeElement); });
+  }
+
+  ngOnDestroy() {
+    this.dispose?.();
+  }
+}
+</code></pre>
+</div>
+<div data-code-label="Web Components"><p>Web Components</p><pre><code class="language-ts">import { mount } from './page-size';
+
+class PageSizeExample extends HTMLElement {
+  private dispose?: () =&gt; void;
+
+  connectedCallback() {
+    this.dispose = mount(this);
+  }
+
+  disconnectedCallback() {
+    this.dispose?.();
+    this.dispose = undefined;
+  }
+}
+
+customElements.define('page-size-example', PageSizeExample);
+</code></pre>
+</div>
+</div>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p>If the value resets after each action, keep the <code>ControllableValue</code> instance for the lifetime of the view. In controlled mode, <code>set()</code> returns false. Ask the owner to update the value and pass it to <code>sync()</code>. If a DOM primitive fails during server rendering, mount it after the browser host exists.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="next" href="/fae-suite-showcase/core/package/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Imports and SSR</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#install" data-level="2">Install</a><a href="#change-the-page-size" data-level="2">Change the page size</a><a href="#troubleshooting" data-level="2">Troubleshooting</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/core/","title":"Core","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"index","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-core-Z3Mjjtti.js"></script>
+</body></html>

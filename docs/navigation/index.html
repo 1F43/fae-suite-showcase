@@ -1,0 +1,94 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docs/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Decide which articles appear together, control the order readers follow and keep published URLs stable when files move."><title>Navigation and routes · FAE Docs</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docs.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docs/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></span><span class="brand-title">FAE Docs</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docs/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docs/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docs/authoring/" data-page-id="authoring" >Writing articles</a><a href="/fae-suite-showcase/docs/navigation/" data-page-id="navigation" aria-current="page">Navigation and routes</a><a href="/fae-suite-showcase/docs/search/" data-page-id="search" >Search and indexing</a></details><details data-group="1" data-expanded="true" open><summary>Interactive examples</summary><a href="/fae-suite-showcase/docs/examples/" data-page-id="examples" >Live examples</a><a href="/fae-suite-showcase/docs/frameworks/" data-page-id="frameworks" >Framework examples</a><a href="/fae-suite-showcase/docs/previews/" data-page-id="previews" >Editable previews</a></details><details data-group="2" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docs/configuration/" data-page-id="configuration" >Configuration</a><a href="/fae-suite-showcase/docs/theming/" data-page-id="theming" >Typography, layout and themes</a><a href="/fae-suite-showcase/docs/catalog/" data-page-id="catalog" >Client-side catalog</a><a href="/fae-suite-showcase/docs/publishing/" data-page-id="publishing" >Check and publish</a><a href="/fae-suite-showcase/docs/troubleshooting/" data-page-id="troubleshooting" >Troubleshooting</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Navigation and routes</span></nav>
+<header class="article-head"><h1>Navigation and routes</h1><p class="lead">Decide which articles appear together, control the order readers follow and keep published URLs stable when files move.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#start-with-the-file-tree" data-level="2">Start with the file tree</a><a href="#group-the-articles" data-level="2">Group the articles</a><a href="#map-filenames-to-public-urls" data-level="2">Map filenames to public URLs</a><a href="#link-to-a-section" data-level="3">Link to a section</a><a href="#move-an-article-without-changing-its-url" data-level="3">Move an article without changing its URL</a><a href="#adjust-page-navigation" data-level="2">Adjust page navigation</a><a href="#move-a-page-with-links-already-in-use" data-level="2">Move a page with links already in use</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#start-with-the-file-tree" data-level="2">Start with the file tree</a><a href="#group-the-articles" data-level="2">Group the articles</a><a href="#map-filenames-to-public-urls" data-level="2">Map filenames to public URLs</a><a href="#link-to-a-section" data-level="3">Link to a section</a><a href="#move-an-article-without-changing-its-url" data-level="3">Move an article without changing its URL</a><a href="#adjust-page-navigation" data-level="2">Adjust page navigation</a><a href="#move-a-page-with-links-already-in-use" data-level="2">Move a page with links already in use</a></nav></details></div>
+<article><h2 id="start-with-the-file-tree">Start with the file tree</h2>
+<p>The CLI discovers Markdown files below <code>docs/</code>, including nested folders. It requires exactly one page with the ID <code>index</code>. Without an explicit navigation list, that page comes first and the remaining source paths are sorted. A nested folder changes a page’s URL. Use groups to control what the sidebar displays.</p>
+<p>Starting from the <a href="/fae-suite-showcase/docs/#add-a-second-article">two articles in the introduction</a>, create <code>docs/tasks/export.md</code>. Add a heading called <strong>Save a copy</strong> and a link back to the filters article.</p>
+<pre><code class="language-markdown"># Export a collection
+
+## Save a copy
+
+Use **Export** to save the visible records.
+
+[Filter records first](../filters.md#apply-a-filter)
+</code></pre>
+<h2 id="group-the-articles">Group the articles</h2>
+<p>Create <code>docs.config.ts</code> next to <code>package.json</code>. Each ID appears once. Order within and between groups determines the <strong>Previous</strong> and <strong>Next</strong> destinations.</p>
+<pre><code class="language-ts">import { defineConfig } from '@fae-suite/docs';
+
+export default defineConfig({
+  title: 'Library guide',
+  base: '/help/',
+  navigation: [
+    { label: 'Get started', pages: ['index'] },
+    { label: 'Collections', pages: ['filters', 'tasks/export'], collapsed: true },
+  ],
+  headerLinks: [{ label: 'Export', href: '/help/tasks/export/' }],
+});
+</code></pre>
+<p>Restart the dev server after changing the base. Follow <strong>Next</strong> from the homepage twice. The reader should open <strong>Filter records</strong>, then <strong>Export a collection</strong>. The active page’s group opens even if it starts collapsed.</p>
+<p>For a short manual, a flat list such as <code>navigation: ['index', 'filters', 'tasks/export']</code> places everything under <strong>Guide</strong>. Choose a flat list or an array of groups. Mixing page IDs and groups at the top level fails validation.</p>
+<h2 id="map-filenames-to-public-urls">Map filenames to public URLs</h2>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Default page ID</th>
+<th>URL with this base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/index.md</code></td>
+<td><code>index</code></td>
+<td><code>/help/</code></td>
+</tr>
+<tr>
+<td><code>docs/filters.md</code></td>
+<td><code>filters</code></td>
+<td><code>/help/filters/</code></td>
+</tr>
+<tr>
+<td><code>docs/tasks/export.md</code></td>
+<td><code>tasks/export</code></td>
+<td><code>/help/tasks/export/</code></td>
+</tr>
+</tbody>
+</table></div></div>
+<p>Use paths relative to the current source file for article links. Use IDs without <code>.md</code> in navigation. Header links accept a site path beginning with <code>/</code> or a full HTTP or HTTPS address. Include the base in site paths yourself.</p>
+<h3 id="link-to-a-section">Link to a section</h3>
+<p>From <code>docs/index.md</code> use <code>[Save a copy](./tasks/export.md#save-a-copy)</code>. From inside the export article, use <code>[Save a copy](#save-a-copy)</code>. The compiler checks the file and the heading. It lowercases headings, drops punctuation and joins spaces with hyphens. A repeated heading receives a suffix such as <code>-2</code>. Give headings distinct names to keep those links predictable.</p>
+<h3 id="move-an-article-without-changing-its-url">Move an article without changing its URL</h3>
+<p>Move <code>docs/tasks/export.md</code> to <code>docs/reports/download.md</code>. Put the following at the top of the moved file.</p>
+<pre><code class="language-yaml">---
+id: tasks/export
+title: Download a report
+---
+</code></pre>
+<p>Keep <code>tasks/export</code> in the navigation list. Change links from the homepage to <code>./reports/download.md</code>. Run the checker and open the original <code>/help/tasks/export/</code> URL. It should show the new title. An ID can preserve a route, but does not create a redirect from an older, different ID.</p>
+<h2 id="adjust-page-navigation">Adjust page navigation</h2>
+<p>Use <code>layout.breadcrumbs: false</code> to hide the path above an article. Use <code>layout.pagination: false</code> on an endpoint such as a release archive. Keep at least one obvious route back if you hide both the sidebar and pagination. See <a href="/fae-suite-showcase/docs/configuration/">Configuration</a> for the complete layout settings.</p>
+<h2 id="move-a-page-with-links-already-in-use">Move a page with links already in use</h2>
+<p>Change navigation order separately from changing a page's route. Test keyboard navigation and previous and next links after reordering. When a published URL must change, serve a redirect and update internal links.</p>
+<p>If a page can be reached by URL but is missing in the menu, check its ID against the configured navigation groups.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docs/authoring/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Writing articles</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docs/search/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Search and indexing</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#start-with-the-file-tree" data-level="2">Start with the file tree</a><a href="#group-the-articles" data-level="2">Group the articles</a><a href="#map-filenames-to-public-urls" data-level="2">Map filenames to public URLs</a><a href="#link-to-a-section" data-level="3">Link to a section</a><a href="#move-an-article-without-changing-its-url" data-level="3">Move an article without changing its URL</a><a href="#adjust-page-navigation" data-level="2">Adjust page navigation</a><a href="#move-a-page-with-links-already-in-use" data-level="2">Move a page with links already in use</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docs/","title":"FAE Docs","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"navigation","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docs-DBuARY1k.js"></script>
+</body></html>

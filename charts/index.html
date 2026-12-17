@@ -1,0 +1,358 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/charts/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Draw a line chart, connect it to your framework and explore the public chart libraries."><title>FAE Charts · Documentation</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/charts.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/charts.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/charts/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/charts.svg" alt=""></span></span><span class="brand-title">FAE Charts</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Guide</summary><a href="/fae-suite-showcase/charts/" data-page-id="index" aria-current="page">Overview</a><a href="/fae-suite-showcase/charts/package/" data-page-id="package" >Imports and SSR</a></details><details data-group="1" data-expanded="true" open><summary>Canvas charts</summary><a href="/fae-suite-showcase/charts/line-area/" data-page-id="line-area" >Line</a><a href="/fae-suite-showcase/charts/area/" data-page-id="area" >Area</a><a href="/fae-suite-showcase/charts/candlesticks/" data-page-id="candlesticks" >Candlesticks</a><a href="/fae-suite-showcase/charts/panes/" data-page-id="panes" >Linked panes</a><a href="/fae-suite-showcase/charts/heatmap/" data-page-id="heatmap" >Heatmap</a></details><details data-group="2" data-expanded="true" open><summary>3D charts</summary><a href="/fae-suite-showcase/charts/spatial/" data-page-id="spatial" >Spatial scatter</a><a href="/fae-suite-showcase/charts/line-3d/" data-page-id="line-3d" >3D line</a><a href="/fae-suite-showcase/charts/bubble-3d/" data-page-id="bubble-3d" >3D bubble</a><a href="/fae-suite-showcase/charts/columns-3d/" data-page-id="columns-3d" >3D columns</a></details><details data-group="3" data-expanded="true" open><summary>Surfaces and volumes</summary><a href="/fae-suite-showcase/charts/surface/" data-page-id="surface" >3D surface</a><a href="/fae-suite-showcase/charts/volume/" data-page-id="volume" >Volume rendering</a><a href="/fae-suite-showcase/charts/isosurface/" data-page-id="isosurface" >Isosurface</a><a href="/fae-suite-showcase/charts/vector-field/" data-page-id="vector-field" >Vector field</a></details><details data-group="4" data-expanded="true" open><summary>Customization</summary><a href="/fae-suite-showcase/charts/custom-chart/" data-page-id="custom-chart" >Custom charts</a><a href="/fae-suite-showcase/charts/custom-painting/" data-page-id="custom-painting" >Custom painting</a><a href="/fae-suite-showcase/charts/live-painting/" data-page-id="live-painting" >Live painting</a></details><details data-group="5" data-expanded="true" open><summary>Categories</summary><a href="/fae-suite-showcase/charts/grouped-bars/" data-page-id="grouped-bars" >Grouped bars</a><a href="/fae-suite-showcase/charts/stacked-area/" data-page-id="stacked-area" >Percent stacked area</a><a href="/fae-suite-showcase/charts/doughnut/" data-page-id="doughnut" >Doughnut</a></details><details data-group="6" data-expanded="true" open><summary>Distributions</summary><a href="/fae-suite-showcase/charts/scatter/" data-page-id="scatter" >Scatter</a><a href="/fae-suite-showcase/charts/histogram/" data-page-id="histogram" >Histogram</a><a href="/fae-suite-showcase/charts/box-plot/" data-page-id="box-plot" >Box plot</a><a href="/fae-suite-showcase/charts/violin/" data-page-id="violin" >Violin</a><a href="/fae-suite-showcase/charts/floating-bars/" data-page-id="floating-bars" >Floating bars</a><a href="/fae-suite-showcase/charts/range-band/" data-page-id="range-band" >Range band</a></details><details data-group="7" data-expanded="true" open><summary>Comparisons</summary><a href="/fae-suite-showcase/charts/waterfall/" data-page-id="waterfall" >Waterfall</a><a href="/fae-suite-showcase/charts/baseline/" data-page-id="baseline" >Baseline</a><a href="/fae-suite-showcase/charts/radar/" data-page-id="radar" >Radar</a><a href="/fae-suite-showcase/charts/polar-area/" data-page-id="polar-area" >Polar area</a><a href="/fae-suite-showcase/charts/bubble/" data-page-id="bubble" >Bubble</a><a href="/fae-suite-showcase/charts/gauge/" data-page-id="gauge" >Gauge</a></details><details data-group="8" data-expanded="true" open><summary>Hierarchy and flow</summary><a href="/fae-suite-showcase/charts/treemap/" data-page-id="treemap" >Treemap</a><a href="/fae-suite-showcase/charts/sunburst/" data-page-id="sunburst" >Sunburst</a><a href="/fae-suite-showcase/charts/funnel/" data-page-id="funnel" >Funnel</a><a href="/fae-suite-showcase/charts/sankey/" data-page-id="sankey" >Sankey</a></details><details data-group="9" data-expanded="true" open><summary>Geography</summary><a href="/fae-suite-showcase/charts/map/" data-page-id="map" >Map</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/charts/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">FAE Charts</span></nav>
+<header class="article-head"><h1>FAE Charts</h1><p class="lead">Draw a line chart, connect it to your framework and explore the public chart libraries.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#get-started" data-level="2">Get started</a><a href="#plot-a-series" data-level="2">Plot a series</a><a href="#mount-the-chart" data-level="2">Mount the chart</a><a href="#explore-the-examples" data-level="2">Explore the examples</a><a href="#crosshair" data-level="2">Crosshair</a><a href="#pan-and-zoom" data-level="2">Pan and zoom</a><a href="#box-zoom-brush-and-lasso" data-level="2">Box zoom, brush and lasso</a><a href="#match-your-app-theme" data-level="2">Match your app theme</a><a href="#build-a-dashboard" data-level="2">Build a dashboard</a><a href="#build-a-useful-first-chart" data-level="2">Build a useful first chart</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#get-started" data-level="2">Get started</a><a href="#plot-a-series" data-level="2">Plot a series</a><a href="#mount-the-chart" data-level="2">Mount the chart</a><a href="#explore-the-examples" data-level="2">Explore the examples</a><a href="#crosshair" data-level="2">Crosshair</a><a href="#pan-and-zoom" data-level="2">Pan and zoom</a><a href="#box-zoom-brush-and-lasso" data-level="2">Box zoom, brush and lasso</a><a href="#match-your-app-theme" data-level="2">Match your app theme</a><a href="#build-a-dashboard" data-level="2">Build a dashboard</a><a href="#build-a-useful-first-chart" data-level="2">Build a useful first chart</a></nav></details></div>
+<article><h2 id="get-started">Get started</h2>
+<p>The line chart uses Cartesian. Install Charts Core directly as well for the range navigator example on this page. The chart needs a visible container with a height when it first measures the canvas.</p>
+<div class="install" data-example="install" data-packages="@fae-suite/charts-cartesian @fae-suite/charts-core"><dl><dt>npm</dt><dd><code>npm install @fae-suite/charts-cartesian @fae-suite/charts-core</code></dd><dt>pnpm</dt><dd><code>pnpm add @fae-suite/charts-cartesian @fae-suite/charts-core</code></dd><dt>Yarn</dt><dd><code>yarn add @fae-suite/charts-cartesian @fae-suite/charts-core</code></dd><dt>Bun</dt><dd><code>bun add @fae-suite/charts-cartesian @fae-suite/charts-core</code></dd></dl></div>
+<p>For 3D examples, install the spatial package and use its own stylesheet. You can use it independently of the Cartesian package.</p>
+<div class="install" data-example="install" data-packages="@fae-suite/charts-spatial"><dl><dt>npm</dt><dd><code>npm install @fae-suite/charts-spatial</code></dd><dt>pnpm</dt><dd><code>pnpm add @fae-suite/charts-spatial</code></dd><dt>Yarn</dt><dd><code>yarn add @fae-suite/charts-spatial</code></dd><dt>Bun</dt><dd><code>bun add @fae-suite/charts-spatial</code></dd></dl></div>
+<p>Import <code>createSpatialChart</code> from <code>@fae-suite/charts-spatial</code> and load <code>@fae-suite/charts-spatial/styles.css</code>. Give the host a height before mounting. Use <code>setOptions</code> to replace the data and <code>dispose()</code> on unmount. The <a href="/fae-suite-showcase/charts/spatial/">spatial scatter example</a> includes complete files and camera controls.</p>
+<h2 id="plot-a-series">Plot a series</h2>
+<p>Save this module as <code>chart.ts</code>. Each observation pairs a minute on the horizontal axis with a request count on the vertical axis. Keep the x values in order.</p>
+<pre><code class="language-ts">import { createCartesianChart } from '@fae-suite/charts-cartesian';
+import '@fae-suite/charts-cartesian/tooltip.css';
+
+export function mountChart(host: HTMLElement) {
+  const chart = createCartesianChart(host, {
+    accessibleLabel: 'Requests per minute',
+    xAxis: { title: 'Minute' },
+    yAxis: { title: 'Requests' },
+    series: [{
+      id: 'requests', name: 'Requests', color: '#3273dc',
+      data: [{ x: 1, y: 42 }, { x: 2, y: 60 }, { x: 3, y: 51 }],
+    }],
+  });
+  return () =&gt; chart.dispose();
+}
+</code></pre>
+<h2 id="mount-the-chart">Mount the chart</h2>
+<p>For TypeScript, add <code>&lt;div id=&quot;plot&quot; style=&quot;position: relative; height: 24rem&quot;&gt;&lt;/div&gt;</code> before the script. For React or Vue, render <code>RequestsChart</code> in your page. In Angular, import <code>RequestsChart</code> into the parent and use <code>&lt;requests-chart /&gt;</code>. For Web Components, put <code>&lt;requests-chart&gt;&lt;/requests-chart&gt;</code> in the page and load the module once.</p>
+<p>Copy all files for your framework into one folder. The file menu includes the entry point and page markup.</p><div data-example="guide-files">
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">import { mountChart } from './chart';
+
+const host = document.querySelector&lt;HTMLElement&gt;('#plot')!;
+const dispose = mountChart(host);
+</code></pre>
+</div>
+<div data-code-label="React"><p>React</p><pre><code class="language-tsx">import { useEffect, useRef } from 'react';
+import { mountChart } from './chart';
+
+export function RequestsChart() {
+  const host = useRef&lt;HTMLDivElement&gt;(null);
+  useEffect(() =&gt; mountChart(host.current!), []);
+  return &lt;div ref={host} style={{ position: 'relative', height: '24rem' }} /&gt;;
+}
+</code></pre>
+</div>
+<div data-code-label="Vue"><p>Vue</p><pre><code class="language-vue">&lt;script setup lang=&quot;ts&quot;&gt;
+import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { mountChart } from './chart';
+
+const host = ref&lt;HTMLDivElement&gt;();
+let dispose: (() =&gt; void) | undefined;
+onMounted(() =&gt; { dispose = mountChart(host.value!); });
+onBeforeUnmount(() =&gt; dispose?.());
+&lt;/script&gt;
+
+&lt;template&gt;&lt;div ref=&quot;host&quot; style=&quot;position: relative; height: 24rem&quot;&gt;&lt;/div&gt;&lt;/template&gt;
+</code></pre>
+</div>
+<div data-code-label="Angular"><p>Angular</p><pre><code class="language-ts">import { Component, ElementRef, ViewChild } from '@angular/core';
+import { mountChart } from './chart';
+
+@Component({
+  selector: 'requests-chart',
+  standalone: true,
+  template: '&lt;div #host style=&quot;position: relative; height: 24rem&quot;&gt;&lt;/div&gt;',
+})
+export class RequestsChart {
+  @ViewChild('host') host!: ElementRef&lt;HTMLDivElement&gt;;
+  private dispose?: () =&gt; void;
+  ngAfterViewInit() { this.dispose = mountChart(this.host.nativeElement); }
+  ngOnDestroy() { this.dispose?.(); }
+}
+</code></pre>
+</div>
+<div data-code-label="Web Components"><p>Web Components</p><pre><code class="language-ts">import { mountChart } from './chart';
+
+class RequestsChart extends HTMLElement {
+  private dispose?: () =&gt; void;
+  connectedCallback() {
+    this.style.cssText = 'display: block; position: relative; height: 24rem';
+    this.dispose = mountChart(this);
+  }
+  disconnectedCallback() {
+    this.dispose?.();
+    this.dispose = undefined;
+  }
+}
+
+customElements.define('requests-chart', RequestsChart);
+</code></pre>
+</div>
+</div>
+<p>The line should peak at 60 in minute two. To replace the data, call <code>chart.setOptions(next)</code> with the updated configuration inside the module. Keep the series ID stable. Call <code>dispose()</code> before removing the TypeScript host. The other examples connect cleanup to the view lifecycle.</p>
+<h2 id="explore-the-examples">Explore the examples</h2>
+<p>In a live preview, select your framework and open the file menu. Keep <code>chart.ts</code>, <code>chart.css</code> and the supporting modules together. Replace the sample exports in <code>data.ts</code> with records of the same shape. Each framework includes an entry module and <code>index.html</code>. Use your framework’s build tool. Angular CLI injects the entry script during the build.</p>
+<p>Canvas charts include <a href="/fae-suite-showcase/charts/line-area/">line</a>, <a href="/fae-suite-showcase/charts/area/">area</a>, <a href="/fae-suite-showcase/charts/candlesticks/">candlesticks</a>, <a href="/fae-suite-showcase/charts/panes/">linked panes</a>, <a href="/fae-suite-showcase/charts/heatmap/">heatmaps</a>, and <a href="/fae-suite-showcase/charts/spatial/">spatial scatter</a>. The canvas API supports snapshot updates, PNG export, and a <code>dispose()</code> method for teardown.</p>
+<p>Line and area charts use smooth interpolation by default. Select <strong>Linear</strong> for straight segments or a step mode to show discrete changes. The original observations remain the targets for tooltips and selection.</p>
+<p>Explore <a href="/fae-suite-showcase/charts/line-3d/">3D lines</a>, <a href="/fae-suite-showcase/charts/bubble-3d/">bubbles</a>, <a href="/fae-suite-showcase/charts/columns-3d/">columns</a>, <a href="/fae-suite-showcase/charts/surface/">surfaces</a>, <a href="/fae-suite-showcase/charts/volume/">volumes</a>, <a href="/fae-suite-showcase/charts/isosurface/">isosurfaces</a> and <a href="/fae-suite-showcase/charts/vector-field/">vector fields</a>. To build your own visualization, start with <a href="/fae-suite-showcase/charts/custom-chart/">custom charts</a>, <a href="/fae-suite-showcase/charts/custom-painting/">custom painting</a> and <a href="/fae-suite-showcase/charts/live-painting/">live painting</a>.</p>
+<p>Use <strong>Props</strong> beside or below a preview to try its options live.</p>
+<h2 id="crosshair">Crosshair</h2>
+<p>Use <strong>Crosshair</strong> and <strong>Crosshair labels</strong> on axis-based previews. The lines and badges are separate from hover tooltips. Canvas charts and heatmaps use <code>showCrosshair</code> and <code>showCrosshairLabels</code>. For dashboard charts, pass <code>crosshair: { visible: true, labels: true }</code> when mounting or call <code>chart.setCrosshair(...)</code> to update it.</p>
+<p>Set <code>maxDecimalPlaces</code> once on a Cartesian, heatmap, or spatial chart, or pass it in the settings for <code>mountDashboardChart</code>. It defaults to <code>2</code> and accepts whole numbers from <code>0</code> to <code>20</code>. It limits the default numeric text in axis labels, crosshair badges, and tooltips. Dates, categories, and custom formatters keep their own formatting. Display rounding leaves the underlying data and chart scales at full precision.</p>
+<h2 id="pan-and-zoom">Pan and zoom</h2>
+<p>Drag the plot to pan. Scroll or pinch over the plot to zoom horizontally. Drag or scroll on either scale to zoom that axis. Double-click the plot to restore the original range. The Cartesian and heatmap previews share these gestures and expose independent axis positions and directions under <strong>Props</strong>. Spatial Scatter uses its 3D camera controls.</p>
+<p>Set <code>interaction: { pan: true, zoom: true }</code> on a canvas Cartesian chart, heatmap, or dashboard mount. Pass <code>pan</code> and <code>zoom</code> independently. Dashboard interaction manages the first Cartesian axis pair. Call <code>chart.resetView()</code> to restore the range from application code.</p>
+<h2 id="box-zoom-brush-and-lasso">Box zoom, brush and lasso</h2>
+<p>Choose <strong>Box zoom</strong> and drag a rectangle to zoom both Cartesian axes to it. <strong>Brush</strong> selects marks in a rectangle. <strong>Lasso</strong> selects marks inside a freehand outline. Selection uses plotted mark centers or projected samples. Escape cancels an active gesture. Spatial views offer brush and lasso with camera navigation.</p>
+<p>Use <code>chart.tools.setMode('box-zoom')</code>, <code>chart.tools.setMode('brush')</code>, or <code>chart.tools.setMode('lasso')</code> to switch from application code. Check <code>chart.tools.modes</code> to see which tools a chart exposes. <code>subscribeSelection</code> and <code>getSelection()</code> expose selected items with their series ID, data index, and datum. Restore a saved selection with <code>chart.tools.setSelection(items)</code>. Selections follow the series ID and data index when visibility changes. Recalculate the indices if you reorder the data. <code>clearSelection()</code> clears the selection.</p>
+<p>The <strong>Range navigator</strong> shows a sampled overview of the horizontal data. Use the handles to resize the visible interval, or drag the highlighted interval across the overview. Use the arrow keys for fine adjustments, Shift + arrow for larger steps, and Home or End to move to a limit. Mount it with <code>createRangeNavigator(container, chart.tools)</code> and import <code>@fae-suite/charts-cartesian/tooltip.css</code> for its styles. Use <code>getRange()</code>, <code>setRange(start, end)</code>, and <code>subscribeRange()</code> for a custom control. The window uses percentages from 0 to 100.</p>
+<p>This example connects an existing chart to a separate navigator container. Call the returned function when unmounting the chart.</p>
+<pre><code class="language-ts">import { createRangeNavigator, type ChartInteractionTools } from '@fae-suite/charts-core/interaction';
+import '@fae-suite/charts-core/chart.css';
+
+export function mountTools(host: HTMLElement, tools: ChartInteractionTools) {
+  const navigator = createRangeNavigator(host, tools);
+  const stop = tools.subscribeSelection(items =&gt; {
+    console.log(items.map(item =&gt; item.datum));
+  });
+  tools.setMode('brush');
+  return () =&gt; {
+    stop();
+    navigator.dispose();
+  };
+}
+</code></pre>
+<p>The files below connect the requests chart and the navigator. Drag a range in the overview, then brush the main chart. Selected records appear in the browser console.</p>
+<p>Choose your framework and copy all files from the file menu into the same folder. Use the supplied <code>index.html</code> and entry module in a project configured for that framework. In Angular, place the files under <code>src</code> and let the Angular builder load <code>main.ts</code>.</p><div class="live-example" data-example="view-source"><noscript>Enable JavaScript to try this example.</noscript></div><h2 id="match-your-app-theme">Match your app theme</h2>
+<p>Set chart CSS properties on the app theme or a parent of the chart. The bundled demos map these keys to their Docs theme. When a host leaves a color unset, Charts uses the corresponding app resource or browser system color.</p>
+<div class="table-scroll"><div class="ui-type-table-frame"><table data-docs-type-table="" class="ui-type-table">
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--chart-accent</code>, <code>--chart-positive</code>, <code>--chart-negative</code>, <code>--chart-auxiliary</code>, <code>--chart-warning</code></td>
+<td><code>color</code></td>
+<td>Series palette. Candles and waterfall bars use the positive and negative roles.</td>
+</tr>
+<tr>
+<td><code>--chart-background</code>, <code>--chart-surface</code>, <code>--chart-grid</code>, <code>--chart-border</code>, <code>--chart-text</code></td>
+<td><code>color</code></td>
+<td>Plot surface, grid, axes, and text.</td>
+</tr>
+<tr>
+<td><code>--chart-font-size</code>, <code>--chart-font-family</code></td>
+<td>length, font family</td>
+<td>Axis and legend typography.</td>
+</tr>
+<tr>
+<td><code>--chart-surface-radius</code>, <code>--chart-mark-radius</code>, <code>--chart-axis-label-radius</code>, <code>--chart-tooltip-radius</code></td>
+<td>length</td>
+<td>Corner radii for the plot, marks, axis badges, and tooltip.</td>
+</tr>
+<tr>
+<td><code>--chart-grid-stroke-width</code>, <code>--chart-axis-stroke-width</code>, <code>--chart-crosshair-stroke-width</code></td>
+<td>length</td>
+<td>Widths of grid, axis, and guide lines.</td>
+</tr>
+<tr>
+<td><code>--chart-grid-dash</code>, <code>--chart-crosshair-dash</code></td>
+<td>lengths or <code>none</code></td>
+<td>Dash lengths in drawing order. Use <code>none</code> for a solid line.</td>
+</tr>
+<tr>
+<td><code>--chart-axis-label-gap</code>, <code>--chart-tooltip-padding</code>, <code>--chart-tooltip-offset</code>, <code>--chart-legend-gap</code></td>
+<td>length</td>
+<td>Spacing for labels, tooltips, and legends.</td>
+</tr>
+<tr>
+<td><code>--chart-tooltip-axis-clearance-ratio</code></td>
+<td>number</td>
+<td>Space reserved for axis labels beside dashboard tooltips, in multiples of the font size.</td>
+</tr>
+<tr>
+<td><code>--chart-mark-stroke-width</code>, <code>--chart-mark-hover-stroke-width</code>, <code>--chart-mark-fill</code>, <code>--chart-mark-hover-fill</code></td>
+<td>length, percentage</td>
+<td>Resting and hovered mark outlines and fill blend.</td>
+</tr>
+<tr>
+<td><code>--chart-heatmap-cell-gap</code>, <code>--chart-heatmap-cell-border-width</code></td>
+<td>length</td>
+<td>Heatmap cell spacing and border width.</td>
+</tr>
+<tr>
+<td><code>--chart-spatial-axis</code>, <code>--chart-spatial-grid</code>, <code>--chart-spatial-tick-text</code>, <code>--chart-spatial-axis-title</code></td>
+<td><code>color</code></td>
+<td>Colors for spatial axis lines, grid, tick numbers, and axis titles.</td>
+</tr>
+<tr>
+<td><code>--chart-spatial-surface-low</code>, <code>--chart-spatial-surface-high</code>, <code>--chart-spatial-surface-edge</code></td>
+<td><code>color</code></td>
+<td>Low and high elevations and wireframe edges.</td>
+</tr>
+<tr>
+<td><code>--chart-spatial-column</code>, <code>--chart-spatial-column-shade</code>, <code>--chart-spatial-column-highlight</code></td>
+<td>color, number</td>
+<td>Column fill and the weights used to shade sides and caps.</td>
+</tr>
+<tr>
+<td><code>--chart-spatial-volume-low</code>, <code>--chart-spatial-volume-high</code></td>
+<td>color</td>
+<td>Low and high intensity colors for volume rendering.</td>
+</tr>
+<tr>
+<td><code>--chart-spatial-volume-opacity</code>, <code>--chart-spatial-voxel-radius</code></td>
+<td>number</td>
+<td>Peak opacity and voxel radius in cell units.</td>
+</tr>
+<tr>
+<td><code>--chart-spatial-vector</code>, <code>--chart-spatial-arrow-size</code>, <code>--chart-spatial-vector-head-ratio</code></td>
+<td>color, length, number</td>
+<td>Arrow color, head length and head aspect ratio.</td>
+</tr>
+<tr>
+<td><code>--chart-gesture-fill</code>, <code>--chart-gesture-stroke</code>, <code>--chart-selection-ring</code></td>
+<td><code>color</code></td>
+<td>Drag fill, outline and selected mark rings.</td>
+</tr>
+<tr>
+<td><code>--chart-gesture-radius</code>, <code>--chart-gesture-stroke-width</code></td>
+<td>length</td>
+<td>Brush and box zoom corners and outline width. The navigator window shares the corner radius. Defaults come from the app corner radius and axis stroke width.</td>
+</tr>
+<tr>
+<td><code>--chart-navigator-line</code>, <code>--chart-navigator-window</code>, <code>--chart-navigator-height</code></td>
+<td>color, color, length</td>
+<td>Overview line, visible range tint, and overview height.</td>
+</tr>
+<tr>
+<td><code>--chart-navigator-handle</code>, <code>--chart-navigator-grip</code></td>
+<td>color</td>
+<td>Handle fill and grip color.</td>
+</tr>
+<tr>
+<td><code>--chart-navigator-handle-width</code>, <code>--chart-navigator-handle-height</code>, <code>--chart-navigator-handle-radius</code></td>
+<td>length</td>
+<td>Edge handle dimensions and corner radius.</td>
+</tr>
+<tr>
+<td><code>--chart-navigator-hit-width</code></td>
+<td>length</td>
+<td>Interactive width of each edge.</td>
+</tr>
+<tr>
+<td><code>--chart-navigator-grip-width</code>, <code>--chart-navigator-grip-height</code></td>
+<td>length</td>
+<td>Grip dimensions.</td>
+</tr>
+<tr>
+<td><code>--chart-navigator-hover-brightness</code></td>
+<td>number</td>
+<td>Brightness on hover and focus.</td>
+</tr>
+<tr>
+<td><code>--chart-legend-hover-text</code>, <code>--chart-legend-muted</code></td>
+<td><code>color</code></td>
+<td>Hovered and hidden legend labels.</td>
+</tr>
+<tr>
+<td><code>--chart-legend-swatch-radius</code>, <code>--chart-legend-swatch-size</code></td>
+<td>length</td>
+<td>Legend swatch corners and size.</td>
+</tr>
+<tr>
+<td><code>--chart-plot-padding</code>, <code>--chart-plot-end-padding</code>, <code>--chart-legend-band</code></td>
+<td>length</td>
+<td>Plot insets and the space reserved for the legend.</td>
+</tr>
+<tr>
+<td><code>--chart-bar-width-ratio</code>, <code>--chart-candle-width-ratio</code>, <code>--chart-volume-height</code></td>
+<td>fraction or percentage</td>
+<td>Bar and candle width within a slot and volume height within the price plot.</td>
+</tr>
+<tr>
+<td><code>--chart-area-opacity</code>, <code>--chart-stacked-area-opacity</code>, <code>--chart-band-opacity</code>, <code>--chart-radar-opacity</code></td>
+<td>fraction or percentage</td>
+<td>Area fills.</td>
+</tr>
+<tr>
+<td><code>--chart-point-radius</code>, <code>--chart-bubble-max-radius</code>, <code>--chart-box-max-width</code></td>
+<td>length</td>
+<td>Marker size and upper limits for bubbles and boxes.</td>
+</tr>
+<tr>
+<td><code>--chart-pie-radius</code>, <code>--chart-doughnut-opening</code>, <code>--chart-polar-radius</code>, <code>--chart-gauge-radius</code></td>
+<td>fraction or percentage</td>
+<td>Radial chart geometry.</td>
+</tr>
+<tr>
+<td><code>--chart-animation-duration</code>, <code>--chart-animation-update-duration</code></td>
+<td>duration</td>
+<td>Dashboard entrance timing and shared hover transition duration. Reduced motion turns off animated transitions.</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>Browse <code>chartStyleKeys</code> in <code>@fae-suite/charts-core/theme</code> for the shared keys. Set properties on a chart host to override an app default, then call <code>chart.refreshTheme()</code> after changing them. Explicit series options take precedence. For example, omitting an area’s <code>fill</code> uses the series color with <code>--chart-area-opacity</code>.</p>
+<p>Pass the chart host to <code>new NumericHeatmapRenderer(host)</code> for a scoped palette, <code>--chart-mark-radius</code> and <code>--chart-numeric-heatmap-opacity</code>. Call <code>refreshTheme()</code> after changes. Named numeric heatmap ramps use the chart palette. To set a specific stop, use a scoped key such as <code>--chart-heatmap-dark-to-orange-3</code> or <code>--chart-heatmap-red-to-dark-to-green-negative-2</code>.</p>
+<h2 id="build-a-dashboard">Build a dashboard</h2>
+<p>The dashboard entry renders on a native canvas. Supply a builder result to createDashboardChart and use setOptions to update it.</p>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>Charts</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Categories</td>
+<td><a href="/fae-suite-showcase/charts/grouped-bars/">Grouped bars</a>, <a href="/fae-suite-showcase/charts/stacked-area/">Percent stacked area</a>, <a href="/fae-suite-showcase/charts/doughnut/">Doughnut</a></td>
+</tr>
+<tr>
+<td>Distributions</td>
+<td><a href="/fae-suite-showcase/charts/scatter/">Scatter</a>, <a href="/fae-suite-showcase/charts/histogram/">Histogram</a>, <a href="/fae-suite-showcase/charts/box-plot/">Box plot</a>, <a href="/fae-suite-showcase/charts/violin/">Violin</a>, <a href="/fae-suite-showcase/charts/floating-bars/">Floating bars</a>, <a href="/fae-suite-showcase/charts/range-band/">Range band</a></td>
+</tr>
+<tr>
+<td>Comparisons</td>
+<td><a href="/fae-suite-showcase/charts/waterfall/">Waterfall</a>, <a href="/fae-suite-showcase/charts/baseline/">Baseline</a>, <a href="/fae-suite-showcase/charts/radar/">Radar</a>, <a href="/fae-suite-showcase/charts/polar-area/">Polar area</a>, <a href="/fae-suite-showcase/charts/bubble/">Bubble</a>, <a href="/fae-suite-showcase/charts/gauge/">Gauge</a></td>
+</tr>
+<tr>
+<td>Hierarchy and flow</td>
+<td><a href="/fae-suite-showcase/charts/treemap/">Treemap</a>, <a href="/fae-suite-showcase/charts/sunburst/">Sunburst</a>, <a href="/fae-suite-showcase/charts/funnel/">Funnel</a>, <a href="/fae-suite-showcase/charts/sankey/">Sankey</a></td>
+</tr>
+<tr>
+<td>Geography and 3D</td>
+<td><a href="/fae-suite-showcase/charts/map/">Map</a>, <a href="/fae-suite-showcase/charts/spatial/">Spatial scatter</a>, <a href="/fae-suite-showcase/charts/surface/">3D surface</a></td>
+</tr>
+</tbody>
+</table></div></div>
+<h2 id="build-a-useful-first-chart">Build a useful first chart</h2>
+<p>Start with one numeric series, a titled axis, and an explicit height on the plot host. Run the included dashboard before adding a second series. Drag across the plot to inspect values and change the visible range to confirm that the viewport controls share the chart's state.</p>
+<p>Keep sample preparation outside the framework component. Pass new series data to the mounted chart and dispose both the chart and its range controls when leaving the view. If the plot is blank, check the host dimensions first and compare the first two X values with the chosen scale.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="next" href="/fae-suite-showcase/charts/package/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Imports and SSR</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#get-started" data-level="2">Get started</a><a href="#plot-a-series" data-level="2">Plot a series</a><a href="#mount-the-chart" data-level="2">Mount the chart</a><a href="#explore-the-examples" data-level="2">Explore the examples</a><a href="#crosshair" data-level="2">Crosshair</a><a href="#pan-and-zoom" data-level="2">Pan and zoom</a><a href="#box-zoom-brush-and-lasso" data-level="2">Box zoom, brush and lasso</a><a href="#match-your-app-theme" data-level="2">Match your app theme</a><a href="#build-a-dashboard" data-level="2">Build a dashboard</a><a href="#build-a-useful-first-chart" data-level="2">Build a useful first chart</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/charts/","title":"FAE Charts","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"index","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-charts-XErhxsS1.js"></script>
+</body></html>

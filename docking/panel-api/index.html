@@ -1,0 +1,219 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docking/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Mount panel content, manage its lifetime, and access per-instance state."><title>Panel lifecycle · FAE Docking</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docking.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docking/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></span><span class="brand-title">FAE Docking</span></a><div class="top-actions"><a class="topbar-link ui-standard-button" href="/fae-suite-showcase/docking/playground.html">Playground</a><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docking/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docking/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docking/getting-started/" data-page-id="getting-started" >Create a workspace</a><a href="/fae-suite-showcase/docking/frameworks/" data-page-id="frameworks" >Framework integration</a><a href="/fae-suite-showcase/docking/workspace/" data-page-id="workspace" >Build a workspace</a></details><details data-group="1" data-expanded="true" open><summary>Workspaces</summary><a href="/fae-suite-showcase/docking/compact-grid/" data-page-id="compact-grid" >Layout tree</a><a href="/fae-suite-showcase/docking/panels/" data-page-id="panels" >Open and close panels</a><a href="/fae-suite-showcase/docking/tabs/" data-page-id="tabs" >Tabs and tab groups</a><a href="/fae-suite-showcase/docking/acquisition/" data-page-id="acquisition" >Dock and auto-hide</a></details><details data-group="2" data-expanded="true" open><summary>Windows and state</summary><a href="/fae-suite-showcase/docking/floating/" data-page-id="floating" >Floating panels</a><a href="/fae-suite-showcase/docking/windows/" data-page-id="windows" >Pop-out windows</a><a href="/fae-suite-showcase/docking/persistence/" data-page-id="persistence" >Save and restore layouts</a><a href="/fae-suite-showcase/docking/customization/" data-page-id="customization" >Customize a workspace</a></details><details data-group="3" data-expanded="true" open><summary>Layout components</summary><a href="/fae-suite-showcase/docking/splitview/" data-page-id="splitview" >Splitview</a><a href="/fae-suite-showcase/docking/gridview/" data-page-id="gridview" >Gridview</a><a href="/fae-suite-showcase/docking/paneview/" data-page-id="paneview" >Paneview</a><a href="/fae-suite-showcase/docking/splitter/" data-page-id="splitter" >Splitter</a></details><details data-group="4" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docking/workspace-api/" data-page-id="workspace-api" >Workspace API</a><a href="/fae-suite-showcase/docking/panel-api/" data-page-id="panel-api" aria-current="page">Panel lifecycle</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docking/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Panel lifecycle</span></nav>
+<header class="article-head"><h1>Panel lifecycle</h1><p class="lead">Mount panel content, manage its lifetime, and access per-instance state.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#mount-and-clean-up-content" data-level="2">Mount and clean up content</a><a href="#control-inactive-and-closed-panels" data-level="2">Control inactive and closed panels</a><a href="#work-with-a-panel-handle" data-level="2">Work with a panel handle</a><a href="#separate-mount-resources-from-saved-panel-data" data-level="2">Separate mount resources from saved panel data</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#mount-and-clean-up-content" data-level="2">Mount and clean up content</a><a href="#control-inactive-and-closed-panels" data-level="2">Control inactive and closed panels</a><a href="#work-with-a-panel-handle" data-level="2">Work with a panel handle</a><a href="#separate-mount-resources-from-saved-panel-data" data-level="2">Separate mount resources from saved panel data</a></nav></details></div>
+<article><h2 id="mount-and-clean-up-content">Mount and clean up content</h2>
+<p><code>DockPanelDefinition.mount(host, id, dock)</code> receives the body element, the instance ID, and the workspace API. Create the panel inside <code>host</code>. Return a <code>DockPanelContent</code> object to clean up resources or respond to changes after mounting.</p>
+<pre><code class="language-ts">import type { DockPanelDefinition } from '@fae-suite/docking';
+
+const Summary: DockPanelDefinition = {
+  title: 'Summary',
+  minimumWidth: 200,
+  mount(host, id, dock) {
+    const summary = host.ownerDocument.createElement('p');
+    host.append(summary);
+
+    function render(data: unknown) {
+      summary.textContent = typeof data === 'string' ? data : 'No summary yet';
+    }
+
+    render(dock.getPanelData(id));
+
+    return {
+      dataChanged: render,
+      dispose() { summary.remove(); },
+    };
+  },
+};
+</code></pre>
+<div class="table-scroll"><div class="ui-type-table-frame"><table data-docs-type-table="" class="ui-type-table">
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td><code>string</code></td>
+<td>Default display title. An instance supplied with <code>DockPanelOptions.title</code> can override it.</td>
+</tr>
+<tr>
+<td><code>minimumWidth</code></td>
+<td><code>number</code></td>
+<td>Minimum panel body width.</td>
+</tr>
+<tr>
+<td><code>minimumHeight</code></td>
+<td><code>number</code></td>
+<td>Minimum panel body height.</td>
+</tr>
+<tr>
+<td><code>mountHeader</code></td>
+<td><code>(host: HTMLElement, panelId: string, dock: BrowserDock) =&gt; void | (() =&gt; void)</code></td>
+<td>Mount custom header controls. Return a cleanup function when needed.</td>
+</tr>
+<tr>
+<td><code>tabLabel</code></td>
+<td><code>(document: Document) =&gt; HTMLElement</code></td>
+<td>Create a custom tab label in the supplied document.</td>
+</tr>
+<tr>
+<td><code>canClose</code></td>
+<td><code>(panelId: string) =&gt; boolean</code></td>
+<td>Return <code>false</code> to block closing.</td>
+</tr>
+<tr>
+<td><code>capabilities</code></td>
+<td><code>Partial&lt;Record&lt;DockOperation, boolean&gt;&gt;</code></td>
+<td>Allow or disallow <code>dock</code>, <code>float</code>, <code>autoHide</code>, and <code>maximize</code> for a panel.</td>
+</tr>
+<tr>
+<td><code>allowNativePopout</code></td>
+<td><code>boolean</code></td>
+<td>Indicate that mounted content can move to another document. See <a href="/fae-suite-showcase/docking/windows/">Pop-out windows</a>.</td>
+</tr>
+</tbody>
+</table></div></div>
+<h2 id="control-inactive-and-closed-panels">Control inactive and closed panels</h2>
+<div class="table-scroll"><div class="ui-type-table-frame"><table data-docs-type-table="" class="ui-type-table">
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lazyMount</code></td>
+<td><code>boolean</code></td>
+<td>Set to <code>true</code> to delay the first mount until the panel becomes visible.</td>
+</tr>
+<tr>
+<td><code>renderer</code></td>
+<td><code>'always' | 'onlyWhenVisible'</code></td>
+<td>The default <code>always</code> keeps hidden panels attached. Use <code>onlyWhenVisible</code> to park hidden content outside the visible pane.</td>
+</tr>
+<tr>
+<td><code>closeBehavior</code></td>
+<td><code>'dispose' | 'retain'</code></td>
+<td>The default <code>dispose</code> releases the panel on close. Use <code>retain</code> to allow <code>reopen()</code> during this session.</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>Use <code>visibilityChanged(visible)</code> in the object returned by <code>mount()</code> to pause work like a chart redraw or animation while the panel is hidden. Use <code>dispose()</code> for final cleanup of listeners, observers, or timers.</p>
+<h2 id="work-with-a-panel-handle">Work with a panel handle</h2>
+<p>Get a <code>DockPanelHandle</code> through <code>dock.getPanelHandle(id)</code> or from the <a href="/fae-suite-showcase/docking/frameworks/#access-the-workspace-from-a-panel">framework panel context</a>.</p>
+<p>This example displays a string stored in panel data. The framework variants release their subscriptions when the panel component unmounts.</p>
+<div data-docs-code-group>
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">const panel = dock.getPanelHandle('summary');
+const render = (data: unknown) =&gt; {
+  label.textContent = typeof data === 'string' ? data : 'No summary yet';
+};
+
+render(panel.data);
+const stop = panel.onDataChange(render);
+</code></pre>
+</div>
+<div data-code-label="React"><p>React</p><pre><code class="language-tsx">import { useEffect, useState } from 'react';
+import { useDockPanel } from '@fae-suite/docking/react';
+
+export function Summary() {
+  const panel = useDockPanel();
+  const [summary, setSummary] = useState('');
+
+  useEffect(() =&gt; {
+    const render = (data: unknown) =&gt; setSummary(typeof data === 'string' ? data : 'No summary yet');
+    render(panel.data);
+    return panel.onDataChange(render);
+  }, [panel]);
+
+  return &lt;p&gt;{summary}&lt;/p&gt;;
+}
+</code></pre>
+</div>
+<div data-code-label="Vue"><p>Vue</p><pre><code class="language-vue">&lt;script setup lang=&quot;ts&quot;&gt;
+import { onUnmounted, ref } from 'vue';
+import { useDockPanel } from '@fae-suite/docking/vue';
+
+const panel = useDockPanel();
+const summary = ref('');
+function render(data: unknown) {
+  summary.value = typeof data === 'string' ? data : 'No summary yet';
+}
+
+render(panel.data);
+onUnmounted(panel.onDataChange(render));
+&lt;/script&gt;
+
+&lt;template&gt;&lt;p&gt;{{ summary }}&lt;/p&gt;&lt;/template&gt;
+</code></pre>
+</div>
+<div data-code-label="Angular"><p>Angular</p><pre><code class="language-ts">import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { useDockPanel } from '@fae-suite/docking/angular';
+
+@Component({ selector: 'app-summary', template: '&lt;p&gt;{{ summary() }}&lt;/p&gt;' })
+export class Summary {
+  readonly summary = signal('');
+
+  constructor() {
+    const panel = useDockPanel();
+    const render = (data: unknown) =&gt;
+      this.summary.set(typeof data === 'string' ? data : 'No summary yet');
+    render(panel.data);
+    inject(DestroyRef).onDestroy(panel.onDataChange(render));
+  }
+}
+</code></pre>
+</div>
+<div data-code-label="Web Components"><p>Web Components</p><pre><code class="language-ts">import type { DockWorkspaceElement } from '@fae-suite/docking/element';
+
+const workspace = document.querySelector&lt;DockWorkspaceElement&gt;('ui-workspace')!;
+const label = document.querySelector&lt;HTMLElement&gt;('#summary')!;
+
+function bindSummary() {
+  const panel = workspace.api!.getPanelHandle('summary');
+  const render = (data: unknown) =&gt; {
+    label.textContent = typeof data === 'string' ? data : 'No summary yet';
+  };
+  render(panel.data);
+  return panel.onDataChange(render);
+}
+</code></pre>
+</div>
+</div>
+<p>In TypeScript and Web Components, call the returned unsubscribe function when your application removes the observer.</p>
+<ul>
+<li><code>id</code>, <code>title</code>, <code>data</code>, and <code>location</code> describe the current instance.</li>
+<li><code>rename(title)</code>, <code>setData(data)</code>, and <code>focus()</code> act on the instance.</li>
+<li><code>onTitleChange(handler)</code> and <code>onDataChange(handler)</code> return unsubscribe functions.</li>
+<li><code>view</code> exposes width, height, visibility, and the window that owns the panel. Use <code>observe(handler)</code> to receive changes and call the returned function when observation should stop.</li>
+<li><code>contribute(options)</code> adds menu commands, a header control, or a close-blocking reason for this instance. Call the returned function to remove that contribution.</li>
+</ul>
+<p>Use <code>setData()</code> with a new value when changing panel data. Keep data JSON-serializable if it should survive a <a href="/fae-suite-showcase/docking/persistence/">layout save</a>, and use a stable document or record ID to look up application data.</p>
+<h2 id="separate-mount-resources-from-saved-panel-data">Separate mount resources from saved panel data</h2>
+<p>Use the per-instance API to read panel state and put new values back when users change it. Treat listeners, observers, editors, and chart instances as resources owned by the mounted view.</p>
+<p>Close and reopen the panel during development. It should restore only the state you saved, and the previous panel's listeners should stop firing.</p>
+<p>Choose your framework and copy all files from the file menu into the same folder. Use the supplied <code>index.html</code> and entry module in a project configured for that framework. In Angular, place the files under <code>src</code> and let the Angular builder load <code>main.ts</code>.</p><div class="live-example" data-example="view-source"></div></article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docking/workspace-api/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Workspace API</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#mount-and-clean-up-content" data-level="2">Mount and clean up content</a><a href="#control-inactive-and-closed-panels" data-level="2">Control inactive and closed panels</a><a href="#work-with-a-panel-handle" data-level="2">Work with a panel handle</a><a href="#separate-mount-resources-from-saved-panel-data" data-level="2">Separate mount resources from saved panel data</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docking/","title":"FAE Docking","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"panel-api","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docking-Bo0RZfpU.js"></script>
+</body></html>

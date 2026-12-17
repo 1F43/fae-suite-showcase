@@ -1,0 +1,1 @@
+.accordion-stack{display:grid;inline-size:min(100%,var(--preview-width));gap:calc(var(--card-gap) / 3)}

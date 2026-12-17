@@ -1,0 +1,1 @@
+import{defaultLineInterpolation as v0}from"./preview-DTqiawrj.js";function v1({interpolation:v1,step:v2},v3=!1){return{smooth:"smooth"===(v1??(void 0===v2?v0:"linear")),smoothMonotone:v3?"y":"x",step:void 0===v1?v2:"step-middle"===v1?"middle":"step-before"===v1?"start":"step-after"===v1&&"end"}}export{v1 as curveOptions};

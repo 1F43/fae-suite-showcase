@@ -1,0 +1,1 @@
+import{ControllableValue as v0}from"./reader-B7bHN_f1.js";import{reactExports as v1}from"./index-C01bxEy5.js";function v2(v2,v3){const[v4]=v1.useState(()=>new v0(v3)),[,v5]=v1.useReducer(v0=>v0+1,0);return v1.useLayoutEffect(()=>{v4.sync(v2)},[v4,v2]),[void 0===v2?v4.value:v2,v0=>{v4.set(v0)&&v5()}]}export{v2 as useControllableValue};

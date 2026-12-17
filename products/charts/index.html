@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Provides the landing-page host and loads the suite showcase entry point. -->
+
+<html lang="en" data-mode="system">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Plot time series, compare distributions and inspect 3D surfaces. Link views through shared selection and navigation tools.">
+  <title>FAE Charts</title>
+  <link rel="icon" href="/fae-suite-showcase/assets/charts.svg">
+  <script>
+    try {
+      const mode = localStorage.getItem('docs:/:mode');
+      if (mode) document.documentElement.dataset.mode = mode;
+    } catch {}
+    const selected = document.documentElement.dataset.mode;
+    if (selected === 'light' || (selected === 'system' && matchMedia('(prefers-color-scheme: light)').matches))
+      document.documentElement.classList.add('light-theme');
+  </script>
+  <script type="module" crossorigin src="/fae-suite-showcase/assets/index-DwujMazU.js"></script>
+  <link rel="modulepreload" crossorigin href="/fae-suite-showcase/assets/site-Bc8iRa0x.js">
+<link rel="stylesheet" href="/fae-suite-showcase/assets/landing-D78FqLH1.css"></head>
+<body data-product="charts">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="docs-header">
+    <div class="mast-inner docs-header-inner">
+      <strong class="brand"><img src="data:image/svg+xml,%3c!--%20Supplies%20the%20shared%20mark%20for%20the%20showcase%20header%20and%20product%20branding.%20--%3e%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cstyle%3e%20.base%20{%20fill:%20%235540C3;%20}%20.lift%20{%20fill:%20%23947DF5;%20}%20@media%20(prefers-color-scheme:%20dark)%20{%20.base%20{%20fill:%20%237961EF;%20}%20.lift%20{%20fill:%20%23B5A4FF;%20}%20}%20%3c/style%3e%3crect%20class='base'%20x='9'%20y='9'%20width='12'%20height='46'%20rx='5'/%3e%3crect%20class='base'%20x='26'%20y='9'%20width='29'%20height='12'%20rx='5'/%3e%3crect%20class='lift'%20x='26'%20y='26'%20width='24'%20height='12'%20rx='5'/%3e%3crect%20class='lift'%20x='26'%20y='43'%20width='17'%20height='12'%20rx='5'/%3e%3c/svg%3e" alt=""><a href="/fae-suite-showcase/">FAE Suite</a></strong>
+      <div class="libraries"><a href="/fae-suite-showcase/products/ui/">UI</a><a href="/fae-suite-showcase/products/grid/">Grid</a><a href="/fae-suite-showcase/products/docking/">Docking</a><a href="/fae-suite-showcase/products/charts/" aria-current="page">Charts</a><a href="/fae-suite-showcase/products/docs/">Docs</a></div>
+      <div class="mast-actions">
+        <div class="theme-switch"></div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="suite-home">
+      <section class="overview" aria-labelledby="hero-title">
+    <div class="overview-bar">
+      <strong class="library-name"><img class="product-mark" alt="" src="/fae-suite-showcase/assets/charts.svg"> FAE Charts</strong>
+      <div data-action="Get started"><a href="/fae-suite-showcase/charts/#get-started">Get started</a></div>
+    </div>
+    <div class="intro">
+      <h1 id="hero-title">Explore data from every angle</h1>
+      <p>Plot time series, compare distributions and inspect 3D surfaces. Link views through shared selection and navigation tools.</p>
+    </div>
+  </section>
+  <section class="product-detail" aria-label="Charts demonstration and guides">
+    <figure class="example">
+      <div class="demo-frame">
+        <div class="sample-workspace demo-charts" data-demo="charts" role="group" aria-label="Interactive chart" aria-describedby="hint"></div>
+      </div>
+      <figcaption id="hint">Connect series to your data and configure axes, tooltips and selection behavior.</figcaption>
+    </figure>
+    <section class="product-example" aria-labelledby="additional-example">
+      <div class="product-section-heading"><h2 id="additional-example">Explore linked live series</h2><p>Pan or zoom either pane while samples continue to arrive.</p></div>
+      <div class="demo-frame"><div class="additional-demo additional-charts" data-demo="charts" data-additional-demo></div></div>
+    </section>
+    <section class="product-guides" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">Guides and examples</h2>
+      <nav class="guide-rail" aria-label="Charts guides">
+        <div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/charts/line-area/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="LineIcon"></span>
+            <div><strong>Line and area</strong><p>Compare measurements with a baseline and inspect individual samples.</p></div>
+          </a>
+        </div><div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/charts/heatmap/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="TableViewIcon"></span>
+            <div><strong>Heatmap</strong><p>Reveal patterns across two categories with a color scale.</p></div>
+          </a>
+        </div><div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/charts/candlesticks/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="ChartIcon"></span>
+            <div><strong>Market charts</strong><p>Display open, high, low and close values over time.</p></div>
+          </a>
+        </div><div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/charts/surface/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="MoveIcon"></span>
+            <div><strong>3D surface</strong><p>Inspect a grid of measurements from different viewpoints.</p></div>
+          </a>
+        </div><div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/charts/panes/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="LinkIcon"></span>
+            <div><strong>Linked panes</strong><p>Align several signals to the same time scale.</p></div>
+          </a>
+        </div><div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/charts/custom-painting/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="EditIcon"></span>
+            <div><strong>Custom painting</strong><p>Draw annotations using the plot’s own coordinate system.</p></div>
+          </a>
+        </div>
+      </nav>
+    </section>
+  </section>
+      </main><footer class="site-footer"><nav aria-label="All libraries"><a href="/fae-suite-showcase/products/ui/">UI</a><a href="/fae-suite-showcase/products/grid/">Grid</a><a href="/fae-suite-showcase/products/docking/">Docking</a><a href="/fae-suite-showcase/products/charts/" aria-current="page">Charts</a><a href="/fae-suite-showcase/products/docs/">Docs</a></nav></footer>
+</body>
+</html>

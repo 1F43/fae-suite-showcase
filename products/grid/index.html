@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- Provides the landing-page host and loads the suite showcase entry point. -->
+
+<html lang="en" data-mode="system">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Sort and edit large collections with Data Grid. Use Property Grid to inspect an object and change its settings.">
+  <title>FAE Grid</title>
+  <link rel="icon" href="/fae-suite-showcase/assets/grid.svg">
+  <script>
+    try {
+      const mode = localStorage.getItem('docs:/:mode');
+      if (mode) document.documentElement.dataset.mode = mode;
+    } catch {}
+    const selected = document.documentElement.dataset.mode;
+    if (selected === 'light' || (selected === 'system' && matchMedia('(prefers-color-scheme: light)').matches))
+      document.documentElement.classList.add('light-theme');
+  </script>
+  <script type="module" crossorigin src="/fae-suite-showcase/assets/index-DwujMazU.js"></script>
+  <link rel="modulepreload" crossorigin href="/fae-suite-showcase/assets/site-Bc8iRa0x.js">
+<link rel="stylesheet" href="/fae-suite-showcase/assets/landing-D78FqLH1.css"></head>
+<body data-product="grid">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="docs-header">
+    <div class="mast-inner docs-header-inner">
+      <strong class="brand"><img src="data:image/svg+xml,%3c!--%20Supplies%20the%20shared%20mark%20for%20the%20showcase%20header%20and%20product%20branding.%20--%3e%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3e%3cstyle%3e%20.base%20{%20fill:%20%235540C3;%20}%20.lift%20{%20fill:%20%23947DF5;%20}%20@media%20(prefers-color-scheme:%20dark)%20{%20.base%20{%20fill:%20%237961EF;%20}%20.lift%20{%20fill:%20%23B5A4FF;%20}%20}%20%3c/style%3e%3crect%20class='base'%20x='9'%20y='9'%20width='12'%20height='46'%20rx='5'/%3e%3crect%20class='base'%20x='26'%20y='9'%20width='29'%20height='12'%20rx='5'/%3e%3crect%20class='lift'%20x='26'%20y='26'%20width='24'%20height='12'%20rx='5'/%3e%3crect%20class='lift'%20x='26'%20y='43'%20width='17'%20height='12'%20rx='5'/%3e%3c/svg%3e" alt=""><a href="/fae-suite-showcase/">FAE Suite</a></strong>
+      <div class="libraries"><a href="/fae-suite-showcase/products/ui/">UI</a><a href="/fae-suite-showcase/products/grid/" aria-current="page">Grid</a><a href="/fae-suite-showcase/products/docking/">Docking</a><a href="/fae-suite-showcase/products/charts/">Charts</a><a href="/fae-suite-showcase/products/docs/">Docs</a></div>
+      <div class="mast-actions">
+        <div class="theme-switch"></div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="suite-home">
+      <section class="overview" aria-labelledby="hero-title">
+    <div class="overview-bar">
+      <strong class="library-name"><img class="product-mark" alt="" src="/fae-suite-showcase/assets/grid.svg"> FAE Grid</strong>
+      <div data-action="Get started"><a href="/fae-suite-showcase/grid/#install-and-size-the-host">Get started</a></div>
+    </div>
+    <div class="intro">
+      <h1 id="hero-title">From a table of records to a single setting</h1>
+      <p>Sort and edit large collections with Data Grid. Use Property Grid to inspect an object and change its settings.</p>
+    </div>
+  </section>
+  <section class="product-detail" aria-label="Grid demonstration and guides">
+    <figure class="example">
+      <div class="demo-frame">
+        <div class="sample-workspace demo-grid" data-demo="grid" role="group" aria-label="Data Grid and Property Grid" aria-describedby="hint"></div>
+      </div>
+      <figcaption id="hint">Both grids support resizable columns, keyboard navigation and custom editors.</figcaption>
+    </figure>
+    <section class="product-example" aria-labelledby="additional-example">
+      <div class="product-section-heading"><h2 id="additional-example">Explore the component test matrix</h2><p>Scroll through more than 10,000 sample checks across frameworks, browsers and themes. The mock server filters and sorts the full dataset before returning each page.</p></div>
+      <div class="demo-frame"><div class="additional-demo additional-grid" data-demo="grid" data-additional-demo></div></div>
+    </section>
+    <section class="product-guides" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">Guides and examples</h2>
+      <nav class="guide-rail" aria-label="Grid guides">
+        <div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/grid/data-grid/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="TableViewIcon"></span>
+            <div><strong>Data Grid</strong><p>Group records, open details and try the 10,000-row dataset.</p></div>
+          </a>
+        </div><div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/grid/property-grid/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="SettingsIcon"></span>
+            <div><strong>Property Grid</strong><p>Edit a workspace through a searchable property sheet.</p></div>
+          </a>
+        </div><div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/grid/columns/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="ColumnsIcon"></span>
+            <div><strong>Columns and editors</strong><p>Format a value, add a cell editor and commit changes.</p></div>
+          </a>
+        </div><div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/grid/data/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="ConnectionsIcon"></span>
+            <div><strong>Server-side filtering and remote data</strong><p>Send filter and sort criteria to your API and load more rows with a cursor as you scroll.</p></div>
+          </a>
+        </div><div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/grid/layout/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="ExportIcon"></span>
+            <div><strong>Layout and export</strong><p>Restore column choices and export selected or filtered records.</p></div>
+          </a>
+        </div><div data-guide-card>
+          <a class="guide" href="/fae-suite-showcase/grid/schema/">
+            <span class="guide-mark" aria-hidden="true" data-glyph="EditIcon"></span>
+            <div><strong>Property schemas</strong><p>Create dependent fields and use a custom editor.</p></div>
+          </a>
+        </div>
+      </nav>
+    </section>
+  </section>
+      </main><footer class="site-footer"><nav aria-label="All libraries"><a href="/fae-suite-showcase/products/ui/">UI</a><a href="/fae-suite-showcase/products/grid/" aria-current="page">Grid</a><a href="/fae-suite-showcase/products/docking/">Docking</a><a href="/fae-suite-showcase/products/charts/">Charts</a><a href="/fae-suite-showcase/products/docs/">Docs</a></nav></footer>
+</body>
+</html>

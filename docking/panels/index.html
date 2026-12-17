@@ -1,0 +1,118 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docking/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Add panel instances, place them by ID, and decide what happens when they close."><title>Open and close panels · FAE Docking</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docking.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docking/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></span><span class="brand-title">FAE Docking</span></a><div class="top-actions"><a class="topbar-link ui-standard-button" href="/fae-suite-showcase/docking/playground.html">Playground</a><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docking/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docking/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docking/getting-started/" data-page-id="getting-started" >Create a workspace</a><a href="/fae-suite-showcase/docking/frameworks/" data-page-id="frameworks" >Framework integration</a><a href="/fae-suite-showcase/docking/workspace/" data-page-id="workspace" >Build a workspace</a></details><details data-group="1" data-expanded="true" open><summary>Workspaces</summary><a href="/fae-suite-showcase/docking/compact-grid/" data-page-id="compact-grid" >Layout tree</a><a href="/fae-suite-showcase/docking/panels/" data-page-id="panels" aria-current="page">Open and close panels</a><a href="/fae-suite-showcase/docking/tabs/" data-page-id="tabs" >Tabs and tab groups</a><a href="/fae-suite-showcase/docking/acquisition/" data-page-id="acquisition" >Dock and auto-hide</a></details><details data-group="2" data-expanded="true" open><summary>Windows and state</summary><a href="/fae-suite-showcase/docking/floating/" data-page-id="floating" >Floating panels</a><a href="/fae-suite-showcase/docking/windows/" data-page-id="windows" >Pop-out windows</a><a href="/fae-suite-showcase/docking/persistence/" data-page-id="persistence" >Save and restore layouts</a><a href="/fae-suite-showcase/docking/customization/" data-page-id="customization" >Customize a workspace</a></details><details data-group="3" data-expanded="true" open><summary>Layout components</summary><a href="/fae-suite-showcase/docking/splitview/" data-page-id="splitview" >Splitview</a><a href="/fae-suite-showcase/docking/gridview/" data-page-id="gridview" >Gridview</a><a href="/fae-suite-showcase/docking/paneview/" data-page-id="paneview" >Paneview</a><a href="/fae-suite-showcase/docking/splitter/" data-page-id="splitter" >Splitter</a></details><details data-group="4" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docking/workspace-api/" data-page-id="workspace-api" >Workspace API</a><a href="/fae-suite-showcase/docking/panel-api/" data-page-id="panel-api" >Panel lifecycle</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docking/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Open and close panels</span></nav>
+<header class="article-head"><h1>Open and close panels</h1><p class="lead">Add panel instances, place them by ID, and decide what happens when they close.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#open-an-instance" data-level="2">Open an instance</a><a href="#close-or-reopen-an-instance" data-level="2">Close or reopen an instance</a><a href="#reopen-a-document-without-accidentally-duplicating-it" data-level="2">Reopen a document without accidentally duplicating it</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#open-an-instance" data-level="2">Open an instance</a><a href="#close-or-reopen-an-instance" data-level="2">Close or reopen an instance</a><a href="#reopen-a-document-without-accidentally-duplicating-it" data-level="2">Reopen a document without accidentally duplicating it</a></nav></details></div>
+<article><h2 id="open-an-instance">Open an instance</h2>
+<p>Use <code>addPanel()</code> when opening a document, tool, or other instance from an application command. The <code>component</code> selects a registered panel definition. The <code>id</code> identifies this particular instance in later commands and saved layouts. You can use the same component for many instances.</p>
+<p>The TypeScript tab defines a shared <code>openDocument</code> command. The adapter tabs show how to call it with the workspace API from the <a href="/fae-suite-showcase/docking/frameworks/#get-the-workspace-api">ready event</a>.</p>
+<div data-docs-code-group>
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">import type { BrowserDock } from '@fae-suite/docking';
+
+export function openDocument(dock: BrowserDock) {
+  const id = 'document:42';
+  if (dock.getPanelLocation(id)) {
+    dock.activate(id);
+  } else if (!dock.reopen(id)) {
+    dock.addPanel({
+      id,
+      component: 'Editor',
+      title: 'Quarterly report',
+      data: { documentId: 42 },
+      position: { referencePanel: 'editor', direction: 'center' },
+    });
+  }
+  dock.focusPanel(id);
+}
+</code></pre>
+</div>
+<div data-code-label="React"><p>React</p><pre><code class="language-tsx">import { openDocument } from './open-document';
+
+&lt;button type=&quot;button&quot; onClick={() =&gt; openDocument(dock)}&gt;Open report&lt;/button&gt;
+</code></pre>
+</div>
+<div data-code-label="Vue"><p>Vue</p><pre><code class="language-vue">&lt;script setup lang=&quot;ts&quot;&gt;
+import type { BrowserDock } from '@fae-suite/docking';
+import { openDocument } from './open-document';
+
+defineProps&lt;{ dock: BrowserDock }&gt;();
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button type=&quot;button&quot; @click=&quot;openDocument(dock)&quot;&gt;Open report&lt;/button&gt;
+&lt;/template&gt;
+</code></pre>
+</div>
+<div data-code-label="Angular"><p>Angular</p><pre><code class="language-ts">import { Component, input } from '@angular/core';
+import type { BrowserDock } from '@fae-suite/docking';
+import { openDocument } from './open-document';
+
+@Component({
+  selector: 'app-open-report',
+  template: '&lt;button type=&quot;button&quot; (click)=&quot;openDocument(dock())&quot;&gt;Open report&lt;/button&gt;',
+})
+export class OpenReport {
+  readonly dock = input.required&lt;BrowserDock&gt;();
+  readonly openDocument = openDocument;
+}
+</code></pre>
+</div>
+<div data-code-label="Web Components"><p>Web Components</p><pre><code class="language-ts">import type { DockWorkspaceElement } from '@fae-suite/docking/element';
+import { openDocument } from './open-document';
+
+const workspace = document.querySelector&lt;DockWorkspaceElement&gt;('ui-workspace')!;
+document.querySelector('#open-report')?.addEventListener('click', () =&gt; {
+  if (workspace.api) openDocument(workspace.api);
+});
+</code></pre>
+</div>
+</div>
+<p>This example assumes <code>Editor</code> is registered and <code>editor</code> is open. An explicit position must reference an existing panel. Use <code>center</code> for a tab or an edge direction for a new split. A duplicate open ID is an error. <code>activate()</code> selects a panel, while <code>focusPanel()</code> gives it keyboard focus and returns whether focus succeeded.</p>
+<h2 id="close-or-reopen-an-instance">Close or reopen an instance</h2>
+<p><code>dock.close(id)</code> closes a panel. <code>dock.closePane(id)</code> targets the tabs in the visible pane that contains it, and <code>dock.closeGroup(id)</code> targets its group. A close can be blocked by the panel's <code>canClose</code> guard. Use <code>onCloseBlocked</code> to report the result to users.</p>
+<p>By default, closing disposes the mounted content. Use <code>closeBehavior: 'retain'</code> on a panel definition to keep its live content for reopening, or set the option on the workspace to change the default for its panels.</p>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>getClosedPanels()</code></td>
+<td>List instance IDs retained after closing.</td>
+</tr>
+<tr>
+<td><code>reopen(id)</code></td>
+<td>Reopen a retained instance. Returns <code>true</code> when it succeeds.</td>
+</tr>
+<tr>
+<td><code>forgetClosedPanel(id)</code></td>
+<td>Release a retained instance that the application no longer needs.</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>Retained content lives in the current workspace session. To reopen a document after a reload, store its ID in layout data and load its contents from your application storage. See <a href="/fae-suite-showcase/docking/panel-api/">Panel lifecycle</a> and <a href="/fae-suite-showcase/docking/persistence/">Save and restore layouts</a>.</p>
+<h2 id="reopen-a-document-without-accidentally-duplicating-it">Reopen a document without accidentally duplicating it</h2>
+<p>Use a stable instance ID for a known document. Before opening another copy, decide whether to activate the existing instance or create a new ID for an independent view.</p>
+<p>If two tabs share the wrong state, compare their instance IDs and the definition that creates their view. Reusing a panel type is expected; reusing an instance ID conflates the documents.</p>
+<p>Choose your framework and copy all files from the file menu into the same folder. Use the supplied <code>index.html</code> and entry module in a project configured for that framework. In Angular, place the files under <code>src</code> and let the Angular builder load <code>main.ts</code>.</p><div class="live-example" data-example="view-source"></div></article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docking/compact-grid/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Layout tree</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docking/tabs/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Tabs and tab groups</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#open-an-instance" data-level="2">Open an instance</a><a href="#close-or-reopen-an-instance" data-level="2">Close or reopen an instance</a><a href="#reopen-a-document-without-accidentally-duplicating-it" data-level="2">Reopen a document without accidentally duplicating it</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docking/","title":"FAE Docking","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"panels","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docking-Bo0RZfpU.js"></script>
+</body></html>

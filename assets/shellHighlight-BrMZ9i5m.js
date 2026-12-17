@@ -1,0 +1,1 @@
+import{tokenizeCode as v0,HighlightJS as v1,bash as v2}from"./codeTokens-CU3sLRIa.js";import"./_commonjsHelpers-BWC4vaZF.js";const v3=v1.newInstance();function v4(v1,v2,v4){return v0(v3,v1,v2,v4)}v3.registerLanguage("bash",v2);export{v4 as highlightCode};

@@ -1,0 +1,127 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docs/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Write articles in Markdown, embed running examples and publish a searchable website. This manual uses the same reader, code blocks and navigation you can use in your project."><title>FAE Docs · Documentation</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docs.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docs/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></span><span class="brand-title">FAE Docs</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docs/" data-page-id="index" aria-current="page">Overview</a><a href="/fae-suite-showcase/docs/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docs/authoring/" data-page-id="authoring" >Writing articles</a><a href="/fae-suite-showcase/docs/navigation/" data-page-id="navigation" >Navigation and routes</a><a href="/fae-suite-showcase/docs/search/" data-page-id="search" >Search and indexing</a></details><details data-group="1" data-expanded="true" open><summary>Interactive examples</summary><a href="/fae-suite-showcase/docs/examples/" data-page-id="examples" >Live examples</a><a href="/fae-suite-showcase/docs/frameworks/" data-page-id="frameworks" >Framework examples</a><a href="/fae-suite-showcase/docs/previews/" data-page-id="previews" >Editable previews</a></details><details data-group="2" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docs/configuration/" data-page-id="configuration" >Configuration</a><a href="/fae-suite-showcase/docs/theming/" data-page-id="theming" >Typography, layout and themes</a><a href="/fae-suite-showcase/docs/catalog/" data-page-id="catalog" >Client-side catalog</a><a href="/fae-suite-showcase/docs/publishing/" data-page-id="publishing" >Check and publish</a><a href="/fae-suite-showcase/docs/troubleshooting/" data-page-id="troubleshooting" >Troubleshooting</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">FAE Docs</span></nav>
+<header class="article-head"><h1>FAE Docs</h1><p class="lead">Write articles in Markdown, embed running examples and publish a searchable website. This manual uses the same reader, code blocks and navigation you can use in your project.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#choose-a-workflow" data-level="2">Choose a workflow</a><a href="#create-a-manual" data-level="2">Create a manual</a><a href="#write-the-first-page" data-level="3">Write the first page</a><a href="#add-the-project-commands" data-level="3">Add the project commands</a><a href="#preview-your-work" data-level="2">Preview your work</a><a href="#add-a-second-article" data-level="2">Add a second article</a><a href="#check-and-build" data-level="2">Check and build</a><a href="#see-how-this-page-is-written" data-level="2">See how this page is written</a><a href="#publish-a-small-complete-manual-first" data-level="2">Publish a small complete manual first</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#choose-a-workflow" data-level="2">Choose a workflow</a><a href="#create-a-manual" data-level="2">Create a manual</a><a href="#write-the-first-page" data-level="3">Write the first page</a><a href="#add-the-project-commands" data-level="3">Add the project commands</a><a href="#preview-your-work" data-level="2">Preview your work</a><a href="#add-a-second-article" data-level="2">Add a second article</a><a href="#check-and-build" data-level="2">Check and build</a><a href="#see-how-this-page-is-written" data-level="2">See how this page is written</a><a href="#publish-a-small-complete-manual-first" data-level="2">Publish a small complete manual first</a></nav></details></div>
+<article><h2 id="choose-a-workflow">Choose a workflow</h2>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>What you want to do</th>
+<th>Where to begin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Publish documentation alongside a package</td>
+<td><a href="/fae-suite-showcase/docs/#create-a-manual">Create a manual</a> using a folder of Markdown files.</td>
+</tr>
+<tr>
+<td>Organize a large site</td>
+<td><a href="/fae-suite-showcase/docs/navigation/">Group pages and control routes</a>, then <a href="/fae-suite-showcase/docs/search/">configure search</a>.</td>
+</tr>
+<tr>
+<td>Show users how a component behaves</td>
+<td><a href="/fae-suite-showcase/docs/examples/">Mount a live example</a>, <a href="/fae-suite-showcase/docs/frameworks/">choose a framework</a> and <a href="/fae-suite-showcase/docs/previews/">expose editable settings</a>.</td>
+</tr>
+<tr>
+<td>Match an existing product</td>
+<td><a href="/fae-suite-showcase/docs/theming/">Customize the reader</a> or <a href="/fae-suite-showcase/docs/catalog/">embed a catalog in your application</a>.</td>
+</tr>
+<tr>
+<td>Put a site online</td>
+<td><a href="/fae-suite-showcase/docs/publishing/">Check the production build</a> and <a href="/fae-suite-showcase/docs/troubleshooting/">diagnose deployment errors</a>.</td>
+</tr>
+</tbody>
+</table></div></div>
+<h2 id="create-a-manual">Create a manual</h2>
+<p>Use Node.js 22.18 or later and a registry that provides <code>@fae-suite/docs</code>. Work in the folder containing your project’s <code>package.json</code>. If you already have that file, skip initialization.</p>
+<div class="install" data-example="install"><dl><dt>npm</dt><dd><code>npm init -y</code></dd><dt>pnpm</dt><dd><code>pnpm init</code></dd><dt>Yarn</dt><dd><code>yarn init -y</code></dd><dt>Bun</dt><dd><code>bun init -y</code></dd></dl></div>
+<p>Install Docs. The shared theme uses Segoe UI when available and includes Inter as a fallback. Select your package manager above the command. The selected manager also applies to later commands across the suite.</p>
+<div class="install" data-example="install" data-packages="@fae-suite/docs"><dl><dt>npm</dt><dd><code>npm install @fae-suite/docs</code></dd><dt>pnpm</dt><dd><code>pnpm add @fae-suite/docs</code></dd><dt>Yarn</dt><dd><code>yarn add @fae-suite/docs</code></dd><dt>Bun</dt><dd><code>bun add @fae-suite/docs</code></dd></dl></div>
+<p>Create a <code>docs</code> directory. The smallest project has these two files.</p>
+<pre><code class="language-text">package.json
+docs/
+  index.md
+</code></pre>
+<h3 id="write-the-first-page">Write the first page</h3>
+<p>Save the following as <code>docs/index.md</code>. The first level-one heading supplies the page title. Level-two and level-three headings appear in the article outline. Each section gets a direct link and a search entry.</p>
+<pre><code class="language-markdown"># Library guide
+
+## Open a collection
+
+Choose a collection in the sidebar. Its records appear in the main panel.
+
+### Change the order
+
+Select the Name header to sort the records. Select it again to reverse the order.
+</code></pre>
+<h3 id="add-the-project-commands">Add the project commands</h3>
+<p>Merge these scripts into your existing <code>package.json</code>. Keep existing fields and choose different script names if any of these are already in use. The dot tells the CLI to look for <code>docs/</code> in the current directory.</p>
+<pre><code class="language-json">{
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;docs dev .&quot;,
+    &quot;check&quot;: &quot;docs check .&quot;,
+    &quot;build&quot;: &quot;docs build .&quot;,
+    &quot;preview&quot;: &quot;docs preview .&quot;
+  }
+}
+</code></pre>
+<h2 id="preview-your-work">Preview your work</h2>
+<p>Start the development server and open the printed address, normally <code>http://127.0.0.1:4397/</code>.</p>
+<div class="install" data-example="install"><dl><dt>npm</dt><dd><code>npm run dev</code></dd><dt>pnpm</dt><dd><code>pnpm run dev</code></dd><dt>Yarn</dt><dd><code>yarn run dev</code></dd><dt>Bun</dt><dd><code>bun run dev</code></dd></dl></div>
+<ol>
+<li>Choose <strong>Change the order</strong> in the outline. On a narrow screen, expand <strong>On this page</strong> first. The URL should end in <code>#change-the-order</code>.</li>
+<li>Open search with <strong>Ctrl K</strong> or <strong>⌘ K</strong>. Type <strong>reverse</strong> and open the result. The reader jumps to the section that contains that word.</li>
+<li>Edit the paragraph in <code>docs/index.md</code>. Save, wait for the rebuild message and refresh the browser. The dev server keeps its output in memory.</li>
+</ol>
+<h2 id="add-a-second-article">Add a second article</h2>
+<p>Create <code>docs/filters.md</code>. The description appears below the article title. The link points at the heading in the first article.</p>
+<pre><code class="language-markdown">---
+title: Filter records
+description: Narrow a collection by name.
+---
+
+## Apply a filter
+
+Type part of a name in the search field. Clear it to show every record.
+
+[Return to the collection](./index.md#open-a-collection)
+</code></pre>
+<p>Add <code>[Filter records](./filters.md)</code> to the bottom of <code>docs/index.md</code>. Save both files and refresh. The reader discovers the second article automatically. To choose a different reading order or add groups, <a href="/fae-suite-showcase/docs/navigation/">configure navigation</a>.</p>
+<h2 id="check-and-build">Check and build</h2>
+<p>In another terminal, run the following commands from the same folder. Preview uses a separate port so you can leave the development server running.</p>
+<div class="install" data-example="install"><dl><dt>npm</dt><dd><code>npm run check
+npm run build
+npm run preview -- --port 4398</code></dd><dt>pnpm</dt><dd><code>pnpm run check
+pnpm run build
+pnpm run preview --port 4398</code></dd><dt>Yarn</dt><dd><code>yarn run check
+yarn run build
+yarn run preview --port 4398</code></dd><dt>Bun</dt><dd><code>bun run check
+bun run build
+bun run preview --port 4398</code></dd></dl></div>
+<p>Open <code>http://127.0.0.1:4398/filters/</code> directly. Reload, follow the link back to the first page, and test search. The files to publish are under <code>dist/docs/</code>. If your site will live under a path such as <code>/help/</code>, <a href="/fae-suite-showcase/docs/publishing/#serve-the-files">set the base path</a> before you build.</p>
+<h2 id="see-how-this-page-is-written">See how this page is written</h2>
+<p>This block shows the Markdown for the article you are reading. Look for the headings that make up the outline and the example directive at the end. The suite supplies the package-manager tabs. For a manual of your own, <a href="/fae-suite-showcase/docs/authoring/#package-manager-tabs">group commands using labeled fences</a>.</p>
+<div class="live-example" data-example="article-source"><noscript>Enable JavaScript to try this example.</noscript></div><h2 id="publish-a-small-complete-manual-first">Publish a small complete manual first</h2>
+<p>Create a start page and one task page. Give the task page a heading readers would search for, add a live example if the behavior is easier to understand in the browser, and place the page in navigation before previewing.</p>
+<p>Follow the same route after building the static output. Check titles, internal links, styles and at least one search result before adding more pages.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="next" href="/fae-suite-showcase/docs/package/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Imports and SSR</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#choose-a-workflow" data-level="2">Choose a workflow</a><a href="#create-a-manual" data-level="2">Create a manual</a><a href="#write-the-first-page" data-level="3">Write the first page</a><a href="#add-the-project-commands" data-level="3">Add the project commands</a><a href="#preview-your-work" data-level="2">Preview your work</a><a href="#add-a-second-article" data-level="2">Add a second article</a><a href="#check-and-build" data-level="2">Check and build</a><a href="#see-how-this-page-is-written" data-level="2">See how this page is written</a><a href="#publish-a-small-complete-manual-first" data-level="2">Publish a small complete manual first</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docs/","title":"FAE Docs","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"index","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docs-DBuARY1k.js"></script>
+</body></html>

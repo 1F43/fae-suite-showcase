@@ -1,0 +1,82 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docs/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Isolate failures in the build, the browser and the deployed site. Start with the first error reported for the page you changed."><title>Troubleshooting · FAE Docs</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docs.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docs/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></span><span class="brand-title">FAE Docs</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docs/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docs/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docs/authoring/" data-page-id="authoring" >Writing articles</a><a href="/fae-suite-showcase/docs/navigation/" data-page-id="navigation" >Navigation and routes</a><a href="/fae-suite-showcase/docs/search/" data-page-id="search" >Search and indexing</a></details><details data-group="1" data-expanded="true" open><summary>Interactive examples</summary><a href="/fae-suite-showcase/docs/examples/" data-page-id="examples" >Live examples</a><a href="/fae-suite-showcase/docs/frameworks/" data-page-id="frameworks" >Framework examples</a><a href="/fae-suite-showcase/docs/previews/" data-page-id="previews" >Editable previews</a></details><details data-group="2" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docs/configuration/" data-page-id="configuration" >Configuration</a><a href="/fae-suite-showcase/docs/theming/" data-page-id="theming" >Typography, layout and themes</a><a href="/fae-suite-showcase/docs/catalog/" data-page-id="catalog" >Client-side catalog</a><a href="/fae-suite-showcase/docs/publishing/" data-page-id="publishing" >Check and publish</a><a href="/fae-suite-showcase/docs/troubleshooting/" data-page-id="troubleshooting" aria-current="page">Troubleshooting</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Troubleshooting</span></nav>
+<header class="article-head"><h1>Troubleshooting</h1><p class="lead">Isolate failures in the build, the browser and the deployed site. Start with the first error reported for the page you changed.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#the-cli-cannot-find-my-manual" data-level="2">The CLI cannot find my manual</a><a href="#the-checker-rejects-a-page" data-level="2">The checker rejects a page</a><a href="#a-preview-is-empty-or-loads-twice" data-level="2">A preview is empty or loads twice</a><a href="#an-edit-appears-locally-but-disappears-after-publishing" data-level="2">An edit appears locally but disappears after publishing</a><a href="#an-appearance-change-seems-to-have-no-effect" data-level="2">An appearance change seems to have no effect</a><a href="#find-the-earliest-failing-boundary" data-level="2">Find the earliest failing boundary</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#the-cli-cannot-find-my-manual" data-level="2">The CLI cannot find my manual</a><a href="#the-checker-rejects-a-page" data-level="2">The checker rejects a page</a><a href="#a-preview-is-empty-or-loads-twice" data-level="2">A preview is empty or loads twice</a><a href="#an-edit-appears-locally-but-disappears-after-publishing" data-level="2">An edit appears locally but disappears after publishing</a><a href="#an-appearance-change-seems-to-have-no-effect" data-level="2">An appearance change seems to have no effect</a><a href="#find-the-earliest-failing-boundary" data-level="2">Find the earliest failing boundary</a></nav></details></div>
+<article><h2 id="the-cli-cannot-find-my-manual">The CLI cannot find my manual</h2>
+<p>Run commands from the folder that contains the scripts in <code>package.json</code>. The project argument to <code>docs</code> identifies the directory containing <code>docs/</code> and the optional <code>docs.config.ts</code>. Passing <code>./docs</code> when the current directory is the project root makes the CLI look inside <code>docs/docs/</code>.</p>
+<div class="install" data-example="install"><dl><dt>npm</dt><dd><code>npm run check</code></dd><dt>pnpm</dt><dd><code>pnpm run check</code></dd><dt>Yarn</dt><dd><code>yarn run check</code></dd><dt>Bun</dt><dd><code>bun run check</code></dd></dl></div>
+<p>A missing executable usually means the dependency is absent from this project or dependencies have not been installed. Use the same package manager as the project lockfile. See <a href="/fae-suite-showcase/docs/#create-a-manual">Create a manual</a>.</p>
+<h2 id="the-checker-rejects-a-page">The checker rejects a page</h2>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to inspect</th>
+<th>How to fix it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unique page IDs and an index page are required</code></td>
+<td>Paths below <code>docs/</code> and explicit frontmatter IDs.</td>
+<td>Give every page a distinct ID and keep one <code>index</code> page.</td>
+</tr>
+<tr>
+<td><code>navigation: list each page ID exactly once</code></td>
+<td>The navigation array and the IDs in the error.</td>
+<td>Add missing entries, remove duplicates and omit the <code>.md</code> extension.</td>
+</tr>
+<tr>
+<td><code>unresolved link</code></td>
+<td>Relative file paths and section fragments.</td>
+<td>Link to the Markdown source and confirm the heading still matches the fragment.</td>
+</tr>
+<tr>
+<td><code>unknown example</code></td>
+<td>The key between <code>{#</code> and <code>}</code> in the directive.</td>
+<td>Add the same key to <code>examples</code>, including any hyphens.</td>
+</tr>
+<tr>
+<td><code>unknown setting</code></td>
+<td>Top-level keys in the config or frontmatter.</td>
+<td>Check <a href="/fae-suite-showcase/docs/configuration/">supported fields</a> and move layout options into <code>layout</code>.</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>For a navigation error, temporarily omit the explicit list during development. Check the discovered pages and then restore the order you want.</p>
+<h2 id="a-preview-is-empty-or-loads-twice">A preview is empty or loads twice</h2>
+<p>Open the browser console and inspect the first failing import or exception. Check the module’s named <code>mount</code> export. If you render into a chart, grid or workspace, inspect the host’s computed height. Mount after it becomes visible.</p>
+<p>Navigate to another article and back. If one press now triggers two actions, check that <code>mount</code> returns a cleanup function immediately. Unsubscribe listeners attached to the window, stop timers and dispose components. For async setup, handle a view that closes before initialization finishes. See the <a href="/fae-suite-showcase/docs/frameworks/">framework examples</a>.</p>
+<h2 id="an-edit-appears-locally-but-disappears-after-publishing">An edit appears locally but disappears after publishing</h2>
+<p>The development server rebuilds in memory. Production preview reads the files from the last successful build. Run both commands, open a nested URL directly and refresh.</p>
+<div class="install" data-example="install"><dl><dt>npm</dt><dd><code>npm run build
+npm run preview -- --port 4398</code></dd><dt>pnpm</dt><dd><code>pnpm run build
+pnpm run preview --port 4398</code></dd><dt>Yarn</dt><dd><code>yarn run build
+yarn run preview --port 4398</code></dd><dt>Bun</dt><dd><code>bun run build
+bun run preview --port 4398</code></dd></dl></div>
+<p>If only the published site fails, compare the requested URL with the configured base. Check <code>assets/reader.css</code>, <code>assets/reader.js</code> and, when enabled, <code>assets/search.json</code>. A server that returns HTML for missing assets can report a successful status and still leave the page unstyled or unsearchable.</p>
+<h2 id="an-appearance-change-seems-to-have-no-effect">An appearance change seems to have no effect</h2>
+<p>Reset the development workbench, inspect the computed CSS variable on the affected element and check whether page frontmatter overrides the site setting. A root-level theme setting can also affect mounted UI components. Use <a href="/fae-suite-showcase/docs/theming/#choose-a-type-scale">reader-specific keys</a> for article text.</p>
+<h2 id="find-the-earliest-failing-boundary">Find the earliest failing boundary</h2>
+<p>Start with one route that fails. Determine whether it has generated HTML, whether its assets load, and whether the example finishes mounting. Compare it with a neighboring route that uses the same layout.</p>
+<p>For a blank preview, inspect the first browser error and the response for its module. For missing search results, check the search index request and whether the queried text was included in a searchable section.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docs/publishing/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Check and publish</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#the-cli-cannot-find-my-manual" data-level="2">The CLI cannot find my manual</a><a href="#the-checker-rejects-a-page" data-level="2">The checker rejects a page</a><a href="#a-preview-is-empty-or-loads-twice" data-level="2">A preview is empty or loads twice</a><a href="#an-edit-appears-locally-but-disappears-after-publishing" data-level="2">An edit appears locally but disappears after publishing</a><a href="#an-appearance-change-seems-to-have-no-effect" data-level="2">An appearance change seems to have no effect</a><a href="#find-the-earliest-failing-boundary" data-level="2">Find the earliest failing boundary</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docs/","title":"FAE Docs","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"troubleshooting","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docs-DBuARY1k.js"></script>
+</body></html>

@@ -1,0 +1,1 @@
+import{ControllableValue as v0}from"./reader-B7bHN_f1.js";function v1(v1){const v2=new v0(25),v3=document.createElement("button");function v4(){v3.textContent="Page size "+v2.value}return v3.type="button",v3.onclick=()=>{v2.set(v2.value+25),v4()},v4(),v1.append(v3),()=>v3.remove()}export{v1 as mount};

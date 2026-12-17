@@ -1,0 +1,103 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docking/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Float, position, and dock panels and groups within a workspace."><title>Floating panels · FAE Docking</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docking.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docking/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docking.svg" alt=""></span></span><span class="brand-title">FAE Docking</span></a><div class="top-actions"><a class="topbar-link ui-standard-button" href="/fae-suite-showcase/docking/playground.html">Playground</a><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docking/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docking/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docking/getting-started/" data-page-id="getting-started" >Create a workspace</a><a href="/fae-suite-showcase/docking/frameworks/" data-page-id="frameworks" >Framework integration</a><a href="/fae-suite-showcase/docking/workspace/" data-page-id="workspace" >Build a workspace</a></details><details data-group="1" data-expanded="true" open><summary>Workspaces</summary><a href="/fae-suite-showcase/docking/compact-grid/" data-page-id="compact-grid" >Layout tree</a><a href="/fae-suite-showcase/docking/panels/" data-page-id="panels" >Open and close panels</a><a href="/fae-suite-showcase/docking/tabs/" data-page-id="tabs" >Tabs and tab groups</a><a href="/fae-suite-showcase/docking/acquisition/" data-page-id="acquisition" >Dock and auto-hide</a></details><details data-group="2" data-expanded="true" open><summary>Windows and state</summary><a href="/fae-suite-showcase/docking/floating/" data-page-id="floating" aria-current="page">Floating panels</a><a href="/fae-suite-showcase/docking/windows/" data-page-id="windows" >Pop-out windows</a><a href="/fae-suite-showcase/docking/persistence/" data-page-id="persistence" >Save and restore layouts</a><a href="/fae-suite-showcase/docking/customization/" data-page-id="customization" >Customize a workspace</a></details><details data-group="3" data-expanded="true" open><summary>Layout components</summary><a href="/fae-suite-showcase/docking/splitview/" data-page-id="splitview" >Splitview</a><a href="/fae-suite-showcase/docking/gridview/" data-page-id="gridview" >Gridview</a><a href="/fae-suite-showcase/docking/paneview/" data-page-id="paneview" >Paneview</a><a href="/fae-suite-showcase/docking/splitter/" data-page-id="splitter" >Splitter</a></details><details data-group="4" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docking/workspace-api/" data-page-id="workspace-api" >Workspace API</a><a href="/fae-suite-showcase/docking/panel-api/" data-page-id="panel-api" >Panel lifecycle</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docking/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Floating panels</span></nav>
+<header class="article-head"><h1>Floating panels</h1><p class="lead">Float, position, and dock panels and groups within a workspace.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#float-an-existing-panel-or-group" data-level="2">Float an existing panel or group</a><a href="#control-floating-behavior" data-level="2">Control floating behavior</a><a href="#return-panels-to-the-docked-layout" data-level="2">Return panels to the docked layout</a><a href="#check-the-return-path-to-the-workspace" data-level="2">Check the return path to the workspace</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#float-an-existing-panel-or-group" data-level="2">Float an existing panel or group</a><a href="#control-floating-behavior" data-level="2">Control floating behavior</a><a href="#return-panels-to-the-docked-layout" data-level="2">Return panels to the docked layout</a><a href="#check-the-return-path-to-the-workspace" data-level="2">Check the return path to the workspace</a></nav></details></div>
+<article><div class="live-example" data-example="floating"><noscript>Enable JavaScript to try this example.</noscript></div><p>A floating group is drawn above the docked layout inside the workspace. Users can move or resize the group, and it can contain tabs or multiple split panes. For a window that moves outside the browser tab, use a <a href="/fae-suite-showcase/docking/windows/">pop-out window</a>.</p>
+<h2 id="float-an-existing-panel-or-group">Float an existing panel or group</h2>
+<p>Use a dock instance from the <a href="/fae-suite-showcase/docking/frameworks/#get-the-workspace-api">ready callback</a>.</p>
+<div data-docs-code-group>
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">dock.floatPanel('inspector', { x: 32, y: 48, width: 360, height: 300 });
+dock.floatGroup('editor', { x: 160, y: 80, width: 560, height: 420 });
+</code></pre>
+</div>
+<div data-code-label="React"><p>React</p><pre><code class="language-tsx">&lt;button type=&quot;button&quot; onClick={() =&gt; dock.floatPanel('inspector')}&gt;
+  Float inspector
+&lt;/button&gt;
+</code></pre>
+</div>
+<div data-code-label="Vue"><p>Vue</p><pre><code class="language-vue">&lt;button type=&quot;button&quot; @click=&quot;dock.floatPanel('inspector')&quot;&gt;
+  Float inspector
+&lt;/button&gt;
+</code></pre>
+</div>
+<div data-code-label="Angular"><p>Angular</p><pre><code class="language-html">&lt;button type=&quot;button&quot; (click)=&quot;dock.floatPanel('inspector')&quot;&gt;
+  Float inspector
+&lt;/button&gt;
+</code></pre>
+</div>
+<div data-code-label="Web Components"><p>Web Components</p><pre><code class="language-ts">import type { DockWorkspaceElement } from '@fae-suite/docking/element';
+
+const workspace = document.querySelector&lt;DockWorkspaceElement&gt;('ui-workspace')!;
+document.querySelector('#float-inspector')?.addEventListener('click', () =&gt; {
+  workspace.api?.floatPanel('inspector');
+});
+</code></pre>
+</div>
+</div>
+<p>Bounds are in CSS pixels relative to the workspace. Omit them to use the existing or default floating size. <code>floatGroup()</code> uses a member panel ID to identify the group.</p>
+<p>To add a panel inside a floating group, use the floating panel as the position reference. A <code>center</code> position adds a tab to its pane. An edge position splits the pane.</p>
+<pre><code class="language-ts">dock.addPanel({
+  id: 'floating-notes',
+  component: 'Editor',
+  title: 'Notes',
+  position: { referencePanel: 'editor', direction: 'right' },
+});
+</code></pre>
+<h2 id="control-floating-behavior">Control floating behavior</h2>
+<div class="table-scroll"><div class="ui-type-table-frame"><table data-docs-type-table="" class="ui-type-table">
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>defaultPanelPlacement</code></td>
+<td><code>'docked' | 'floating'</code></td>
+<td>Set to <code>floating</code> to float programmatically added panels when no position is supplied.</td>
+</tr>
+<tr>
+<td><code>autoFloatOnDrag</code></td>
+<td><code>boolean</code></td>
+<td>Lets dragging a panel out of its current area create a floating panel when there is no dock target.</td>
+</tr>
+<tr>
+<td><code>allowFloatingOverflow</code></td>
+<td><code>boolean</code></td>
+<td>Allows floating groups to extend beyond the workspace bounds.</td>
+</tr>
+<tr>
+<td><code>snapFloatingGroups</code></td>
+<td><code>boolean</code></td>
+<td>Snaps floating groups to nearby edges while moving.</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>Set <code>capabilities.float</code> to <code>false</code> on a panel definition to keep instances of that component docked. Check a panel's current placement with <code>dock.getPanelLocation(id)</code>.</p>
+<h2 id="return-panels-to-the-docked-layout">Return panels to the docked layout</h2>
+<p>Use <code>dock.dockPanel(id)</code> for one panel. Use <code>dock.dockGroup(id)</code> to return the floating group, including its split layout when present. To place a group beside a specific docked panel, use <code>dock.moveGroup(id, target, side)</code>.</p>
+<h2 id="check-the-return-path-to-the-workspace">Check the return path to the workspace</h2>
+<p>Float one group and move it away from its source pane. Verify it can still be reached, resized, and docked. Keep its panel ID stable so its content and saved state remain associated through the move.</p>
+<p>If a floating group appears outside the visible workspace, compare its position with the current host bounds and account for sizes saved on a larger display.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docking/acquisition/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Dock and auto-hide</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docking/windows/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Pop-out windows</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#float-an-existing-panel-or-group" data-level="2">Float an existing panel or group</a><a href="#control-floating-behavior" data-level="2">Control floating behavior</a><a href="#return-panels-to-the-docked-layout" data-level="2">Return panels to the docked layout</a><a href="#check-the-return-path-to-the-workspace" data-level="2">Check the return path to the workspace</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docking/","title":"FAE Docking","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"floating","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docking-Bo0RZfpU.js"></script>
+</body></html>

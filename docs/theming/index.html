@@ -1,0 +1,119 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/docs/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Adjust the width of this article, choose a layout, and set readable defaults for titles, section headings, text and code without resizing every component."><title>Typography, layout and themes · FAE Docs</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/docs.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/docs/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/docs.svg" alt=""></span></span><span class="brand-title">FAE Docs</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/docs/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/docs/package/" data-page-id="package" >Imports and SSR</a><a href="/fae-suite-showcase/docs/authoring/" data-page-id="authoring" >Writing articles</a><a href="/fae-suite-showcase/docs/navigation/" data-page-id="navigation" >Navigation and routes</a><a href="/fae-suite-showcase/docs/search/" data-page-id="search" >Search and indexing</a></details><details data-group="1" data-expanded="true" open><summary>Interactive examples</summary><a href="/fae-suite-showcase/docs/examples/" data-page-id="examples" >Live examples</a><a href="/fae-suite-showcase/docs/frameworks/" data-page-id="frameworks" >Framework examples</a><a href="/fae-suite-showcase/docs/previews/" data-page-id="previews" >Editable previews</a></details><details data-group="2" data-expanded="true" open><summary>Reference</summary><a href="/fae-suite-showcase/docs/configuration/" data-page-id="configuration" >Configuration</a><a href="/fae-suite-showcase/docs/theming/" data-page-id="theming" aria-current="page">Typography, layout and themes</a><a href="/fae-suite-showcase/docs/catalog/" data-page-id="catalog" >Client-side catalog</a><a href="/fae-suite-showcase/docs/publishing/" data-page-id="publishing" >Check and publish</a><a href="/fae-suite-showcase/docs/troubleshooting/" data-page-id="troubleshooting" >Troubleshooting</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/docs/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Typography, layout and themes</span></nav>
+<header class="article-head"><h1>Typography, layout and themes</h1><p class="lead">Adjust the width of this article, choose a layout, and set readable defaults for titles, section headings, text and code without resizing every component.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#try-the-reading-width" data-level="2">Try the reading width</a><a href="#load-your-stylesheet" data-level="2">Load your stylesheet</a><a href="#choose-a-type-scale" data-level="3">Choose a type scale</a><a href="#set-spacing-and-colors" data-level="3">Set spacing and colors</a><a href="#pick-a-layout" data-level="2">Pick a layout</a><a href="#preview-a-change-before-publishing" data-level="2">Preview a change before publishing</a><a href="#check-density-in-the-article-and-its-preview" data-level="2">Check density in the article and its preview</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#try-the-reading-width" data-level="2">Try the reading width</a><a href="#load-your-stylesheet" data-level="2">Load your stylesheet</a><a href="#choose-a-type-scale" data-level="3">Choose a type scale</a><a href="#set-spacing-and-colors" data-level="3">Set spacing and colors</a><a href="#pick-a-layout" data-level="2">Pick a layout</a><a href="#preview-a-change-before-publishing" data-level="2">Preview a change before publishing</a><a href="#check-density-in-the-article-and-its-preview" data-level="2">Check density in the article and its preview</a></nav></details></div>
+<article><h2 id="try-the-reading-width">Try the reading width</h2>
+<p>Move the slider or focus it and use the arrow keys. This article uses the selected maximum width immediately. Try <strong>36rem</strong> to see how the paragraphs wrap, then select <strong>Reset</strong>. On a narrow screen, the available space can be smaller than the limit you choose.</p>
+<div class="live-example" data-example="reading-width"><noscript>Enable JavaScript to try this example.</noscript></div><p>Copy the generated rule into your site stylesheet. Leaving this article restores its original width. A smaller maximum helps with long prose. A reference full of tables or wide code blocks may need more space.</p>
+<p>Choose your framework and copy all files from the file menu into the same folder. Use the supplied <code>index.html</code> and entry module in a project configured for that framework. In Angular, place the files under <code>src</code> and let the Angular builder load <code>main.ts</code>.</p><div class="live-example" data-example="view-source"></div><h2 id="load-your-stylesheet">Load your stylesheet</h2>
+<p>Create <code>theme.css</code> next to <code>docs.config.ts</code>. Set <code>theme.stylesheet</code> in the existing config. The reader loads your stylesheet after its defaults.</p>
+<pre><code class="language-ts">import { defineConfig } from '@fae-suite/docs';
+
+export default defineConfig({
+  title: 'Library guide',
+  theme: { stylesheet: './theme.css' },
+  workbench: true,
+});
+</code></pre>
+<h3 id="choose-a-type-scale">Choose a type scale</h3>
+<p>The reader uses separate settings for titles, descriptions, headings and paragraphs. Set the body size to scale the other defaults with it, or change one setting independently. Navigation and embedded components have their own sizes.</p>
+<pre><code class="language-css">:root {
+  --docs-body-size: 1rem;
+  --docs-lead-size: 1.125rem;
+  --docs-subsection-size: 1.25rem;
+  --docs-section-size: 1.5rem;
+  --docs-title-size: 2rem;
+  --docs-body-leading: 1.65;
+}
+</code></pre>
+<div class="table-scroll"><div class="table-viewport ui-scroll-viewport" tabindex="0"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Affects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--docs-title-size</code></td>
+<td>The page title above the article.</td>
+</tr>
+<tr>
+<td><code>--docs-lead-size</code></td>
+<td>The description immediately below the title.</td>
+</tr>
+<tr>
+<td><code>--docs-section-size</code></td>
+<td>Level-two headings including Interaction and API reference.</td>
+</tr>
+<tr>
+<td><code>--docs-subsection-size</code></td>
+<td>Level-three headings in the article outline.</td>
+</tr>
+<tr>
+<td><code>--docs-body-size</code></td>
+<td>Paragraphs, lists and article text.</td>
+</tr>
+<tr>
+<td><code>--docs-nav-size</code></td>
+<td>The size of sidebar navigation labels.</td>
+</tr>
+<tr>
+<td><code>--docs-ui-size</code></td>
+<td>Reader interface text, including breadcrumbs.</td>
+</tr>
+<tr>
+<td><code>--font-size-mono</code></td>
+<td>Monospace code in components using the shared font settings.</td>
+</tr>
+</tbody>
+</table></div></div>
+<p>Use <code>theme.fontSize</code> to change the shared base size for components and text. Use the Docs variables when you only want to change the article. Check a table, a code block and a live example before applying a new base size everywhere.</p>
+<h3 id="set-spacing-and-colors">Set spacing and colors</h3>
+<pre><code class="language-css">:root {
+  --docs-gutter: clamp(1rem, 3vw, 2.25rem);
+  --docs-section-gap: 2rem;
+  --docs-sidebar-width: 16rem;
+  --docs-code-max-height: 30rem;
+  --docs-ink: #b4cdff;
+}
+:root.light-theme {
+  --docs-ink: #204b95;
+}
+</code></pre>
+<p>Choose the opposite color mode with the theme button in this page’s header. Check link contrast, the active navigation entry and the keyboard focus indicator in both modes. The reader stores a user’s mode for the site’s base path. Without an explicit choice it follows the system preference.</p>
+<h2 id="pick-a-layout">Pick a layout</h2>
+<p>The <code>manual</code> recipe puts the article outline alongside the page on wide screens. The <code>compact</code> recipe moves section links into the article and reduces spacing. The outline moves above the text on smaller screens. The sidebar becomes a menu when it no longer fits.</p>
+<p>Use <code>layout</code> for defaults and frontmatter to change individual pages. For a short page with no sections, set <code>layout.outline</code> to <code>false</code>. If you hide the sidebar, move search to the header first.</p>
+<h2 id="preview-a-change-before-publishing">Preview a change before publishing</h2>
+<ol>
+<li>Enable <code>workbench: true</code> and run the development script.</li>
+<li>Open <strong>Appearance</strong>. Compare recipes, text sizes, accent colors, search placement and sidebar icons.</li>
+<li>Copy the settings you want into your config or stylesheet. Appearance preferences are local to the browser. They do not edit your files.</li>
+<li>Select <strong>Reset appearance</strong> and refresh to check the saved defaults. Then build and preview the site. The workbench is only included in development.</li>
+</ol>
+<div class="install" data-example="install"><dl><dt>npm</dt><dd><code>npm run dev</code></dd><dt>pnpm</dt><dd><code>pnpm run dev</code></dd><dt>Yarn</dt><dd><code>yarn run dev</code></dd><dt>Bun</dt><dd><code>bun run dev</code></dd></dl></div>
+<p>For the complete site and page settings, see <a href="/fae-suite-showcase/docs/configuration/">Configuration</a>.</p>
+<h2 id="check-density-in-the-article-and-its-preview">Check density in the article and its preview</h2>
+<p>Change reading width and inspect a long code line, a narrow table, and the preview beside them. Use the page-level typography settings for headings and prose and keep components readable at the existing preview scale.</p>
+<p>If a theme change spills into the demo, check the scope of the CSS rule and prefer the reader's typography keys for article text.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/docs/configuration/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Configuration</strong></span></span></a><a class="turn" rel="next" href="/fae-suite-showcase/docs/catalog/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">›</span><span class="turn-label"><small>Next</small><strong>Client-side catalog</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#try-the-reading-width" data-level="2">Try the reading width</a><a href="#load-your-stylesheet" data-level="2">Load your stylesheet</a><a href="#choose-a-type-scale" data-level="3">Choose a type scale</a><a href="#set-spacing-and-colors" data-level="3">Set spacing and colors</a><a href="#pick-a-layout" data-level="2">Pick a layout</a><a href="#preview-a-change-before-publishing" data-level="2">Preview a change before publishing</a><a href="#check-density-in-the-article-and-its-preview" data-level="2">Check density in the article and its preview</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/docs/","title":"FAE Docs","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"theming","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-docs-DBuARY1k.js"></script>
+</body></html>

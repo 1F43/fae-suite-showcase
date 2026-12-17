@@ -1,0 +1,132 @@
+<!doctype html><html lang="en" data-mode="system" data-recipe="manual"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>{
+  const root = document.documentElement;
+  try {
+    const mode = localStorage.getItem("docs:/fae-suite-showcase/grid/:mode");
+    if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+  } catch {}
+  if (root.dataset.mode === "light" ||
+      (root.dataset.mode === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+    root.classList.add("light-theme");
+  }
+}</script><meta name="description" content="Describe the settings an object exposes, choose editors and update dependent fields as the values change."><title>Property schemas and editors · FAE Grid</title><link rel="stylesheet" href="/fae-suite-showcase/assets/reader-BJxT03wG.css"><link rel="modulepreload" href="/fae-suite-showcase/assets/reader-B7bHN_f1.js"><link rel="icon" href="/fae-suite-showcase/assets/grid.svg"></head>
+<body><noscript><style>@media(max-width:760px){.docs-sidebar:not([hidden]){display:block;width:auto;padding:var(--docs-nav-pad,var(--panel-padding))}.docs-sidebar .side-inner{margin:0}}#docs-menu,.search-trigger,#appearance-trigger{display:none!important}</style></noscript><div id="reader" data-sidebar="true" data-outline="true"><a class="skip" href="#article">Skip to article</a>
+<div class="mast docs-header"><div class="mast-inner docs-header-inner"><button id="docs-menu" class="app-hamburger-button" type="button" aria-label="Documentation menu" aria-expanded="false" aria-controls="docs-nav"><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/grid.svg" alt=""></span></button><header class="topbar" data-region="header"><a class="brand" href="/fae-suite-showcase/grid/"><span class="brand-home-mark" hidden><span class="mark" aria-hidden="true"><img src="/fae-suite-showcase/assets/grid.svg" alt=""></span></span><span class="brand-title">FAE Grid</span></a><div class="top-actions"><span data-search="header"><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button><button class="search-trigger search-trigger--compact" type="button" aria-label="Search docs"></button></span><span class="theme-switch" data-region="themeSwitch"></span><a class="topbar-link ui-standard-button suite-back" href="/fae-suite-showcase/" aria-label="Back to suite">Back</a></div></header></div></div>
+<div class="shell"><aside id="docs-nav" class="docs-sidebar" data-region="sidebar"><div class="side-inner"><span data-search="sidebar" hidden><button class="search-trigger search-trigger--full" type="button" aria-label="Search docs"><span>Search docs</span><kbd aria-hidden="true">Ctrl K</kbd></button></span><nav class="docs-nav-fallback" aria-label="Documentation"><details data-group="0" data-expanded="true" open><summary>Get started</summary><a href="/fae-suite-showcase/grid/" data-page-id="index" >Overview</a><a href="/fae-suite-showcase/grid/package/" data-page-id="package" >Imports and SSR</a></details><details data-group="Components" data-expanded="true" open><summary>Components</summary><a href="/fae-suite-showcase/grid/data-grid/" data-page-id="data-grid" >Data grid</a><a href="/fae-suite-showcase/grid/property-grid/" data-page-id="property-grid" >Property grid</a></details><details data-group="1" data-expanded="true" open><summary>Data grid guides</summary><a href="/fae-suite-showcase/grid/columns/" data-page-id="columns" >Columns and editors</a><a href="/fae-suite-showcase/grid/data/" data-page-id="data" >Filtering and remote data</a><a href="/fae-suite-showcase/grid/layout/" data-page-id="layout" >Layout and export</a></details><details data-group="2" data-expanded="true" open><summary>Property grid guides</summary><a href="/fae-suite-showcase/grid/schema/" data-page-id="schema" aria-current="page">Property schemas and editors</a></details></nav></div></aside>
+<main id="article" tabindex="-1"><nav class="crumb" aria-label="Breadcrumbs" data-region="breadcrumbs"><a href="/fae-suite-showcase/grid/">Docs</a><span aria-hidden="true">/</span><span aria-current="page">Property schemas and editors</span></nav>
+<header class="article-head"><h1>Property schemas and editors</h1><p class="lead">Describe the settings an object exposes, choose editors and update dependent fields as the values change.</p></header>
+<div class="section-links" data-outline><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#define-the-schema" data-level="2">Define the schema</a><a href="#apply-an-edit" data-level="2">Apply an edit</a><a href="#choose-and-validate-an-editor" data-level="2">Choose and validate an editor</a><a href="#mount-a-custom-editor" data-level="2">Mount a custom editor</a><a href="#control-search-and-categories" data-level="2">Control search and categories</a><a href="#update-a-field-and-its-dependents-together" data-level="2">Update a field and its dependents together</a></nav></details></div>
+<div class="inline-outline" data-outline><details data-docs-outline><summary>On this page</summary><nav aria-label="On this page"><a href="#define-the-schema" data-level="2">Define the schema</a><a href="#apply-an-edit" data-level="2">Apply an edit</a><a href="#choose-and-validate-an-editor" data-level="2">Choose and validate an editor</a><a href="#mount-a-custom-editor" data-level="2">Mount a custom editor</a><a href="#control-search-and-categories" data-level="2">Control search and categories</a><a href="#update-a-field-and-its-dependents-together" data-level="2">Update a field and its dependents together</a></nav></details></div>
+<article><h2 id="define-the-schema">Define the schema</h2>
+<p>A schema describes each property’s ID, visible label, category and editor. The values object stores the current value under the same ID. Bind these separately so a translated label or reordered category leaves persisted settings intact.</p>
+<p>Save this as <code>inspector.ts</code> after <a href="/fae-suite-showcase/grid/">installing Grid</a>. The schema stays the same while values change.</p>
+<pre><code class="language-ts">import '@fae-suite/ui/dom.css';
+import '@fae-suite/grid/dom.css';
+import type { PropertyGridOptions } from '@fae-suite/grid';
+
+export type Values = PropertyGridOptions['values'];
+export const initial: Values = { guides: true, spacing: 8 };
+export const schema: PropertyGridOptions['schema'] = [
+  { id: 'guides', label: 'Show guides', category: 'View', editor: 'boolean' },
+  { id: 'spacing', label: 'Spacing', category: 'View', editor: 'number',
+    min: 4, max: 32, step: 4, visibleWhen: { propertyId: 'guides', equals: true } },
+];
+</code></pre>
+<h2 id="apply-an-edit">Apply an edit</h2>
+<p>Render the view inside a container with a height of <code>22rem</code>. For TypeScript or Web Components, give the container <code>id=&quot;inspector&quot;</code>. React takes the schema and values as separate props. Vue, Angular and the custom element receive a settings object.</p>
+<p>Copy all files for your framework into one folder. The file menu includes the entry point and page markup.</p><div data-example="guide-files">
+<div data-code-label="TypeScript"><p>TypeScript</p><pre><code class="language-ts">import { createPropertyGrid } from '@fae-suite/grid';
+import { schema, initial } from './inspector';
+
+const host = document.querySelector&lt;HTMLElement&gt;('#inspector')!;
+const settings = {
+  ariaLabel: 'Guide settings', schema, values: initial,
+  onValueChange(id: string, value: unknown) {
+    settings.values = { ...settings.values, [id]: value };
+    grid.update(settings);
+  },
+};
+const grid = createPropertyGrid(host, settings);
+</code></pre>
+</div>
+<div data-code-label="React"><p>React</p><pre><code class="language-tsx">import { useState } from 'react';
+import { PropertyGrid } from '@fae-suite/grid/react';
+import { schema, initial } from './inspector';
+
+export function Inspector() {
+  const [values, setValues] = useState(initial);
+  return &lt;PropertyGrid ariaLabel=&quot;Guide settings&quot; schema={schema} values={values}
+    onValueChange={(id, value) =&gt; setValues(old =&gt; ({ ...old, [id]: value }))} /&gt;;
+}
+</code></pre>
+</div>
+<div data-code-label="Vue"><p>Vue</p><pre><code class="language-vue">&lt;script setup lang=&quot;ts&quot;&gt;
+import { shallowRef } from 'vue';
+import { PropertyGrid } from '@fae-suite/grid/vue';
+import { schema, initial } from './inspector';
+
+const values = shallowRef(initial);
+function edit(id: string, value: unknown) {
+  values.value = { ...values.value, [id]: value };
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;PropertyGrid :settings=&quot;{ ariaLabel: 'Guide settings', schema, values, onValueChange: edit }&quot; /&gt;
+&lt;/template&gt;
+</code></pre>
+</div>
+<div data-code-label="Angular"><p>Angular</p><pre><code class="language-ts">import { Component, signal } from '@angular/core';
+import { PropertyGrid } from '@fae-suite/grid/angular';
+import { schema, initial } from './inspector';
+
+@Component({
+  selector: 'app-inspector',
+  standalone: true,
+  imports: [PropertyGrid],
+  template: '&lt;ui-property-grid [settings]=&quot;settings()&quot; /&gt;',
+})
+export class Inspector {
+  readonly settings = signal({
+    ariaLabel: 'Guide settings', schema, values: initial,
+    onValueChange: (id: string, value: unknown) =&gt; this.edit(id, value),
+  });
+  edit(id: string, value: unknown): void {
+    this.settings.update(s =&gt; ({ ...s, values: { ...s.values, [id]: value } }));
+  }
+}
+</code></pre>
+</div>
+<div data-code-label="Web Components"><p>Web Components</p><pre><code class="language-ts">import { definePropertyGrid, type PropertyGridElement } from '@fae-suite/grid/element';
+import { schema, initial, type Values } from './inspector';
+
+definePropertyGrid();
+const grid = document.createElement('ui-property-grid') as PropertyGridElement;
+grid.style.cssText = 'display: block; height: 100%';
+function render(values: Values) {
+  grid.settings = {
+    ariaLabel: 'Guide settings', schema, values,
+    onValueChange(id, value) { render({ ...values, [id]: value }); },
+  };
+}
+render(initial);
+document.getElementById('inspector')!.append(grid);
+</code></pre>
+</div>
+</div>
+<p>Call <code>grid.dispose()</code> before removing the TypeScript host. Framework adapters and the custom element dispose the grid on removal.</p>
+<p>Turn off <strong>Show guides</strong>. The spacing editor disappears while its value stays in the object. When guides are enabled again, the editor shows the previous spacing. Decide separately whether hidden properties belong in a submitted payload.</p>
+<h2 id="choose-and-validate-an-editor">Choose and validate an editor</h2>
+<p>Use <code>text</code> for strings, <code>boolean</code> for switches and <code>select</code> for a fixed set of label/value pairs. Numeric values must be finite, within the supplied bounds and aligned to a positive step. Use <code>error</code> for application feedback. Use <code>readonly</code> for information such as an owner. A <code>secret</code> editor masks the display. Only pass values the current user is allowed to access.</p>
+<h2 id="mount-a-custom-editor">Mount a custom editor</h2>
+<p>In <a href="/fae-suite-showcase/grid/property-grid/">Property Grid</a>, the Density row uses a UI choice toggle. <code>mountEditor</code> receives a host and a state object. Render from <code>state.value</code> and send changes to <code>state.commit</code>. The grid delivers accepted changes through <code>onValueChange</code>. Return <code>update(next)</code> and <code>dispose()</code> so a recycled row uses the latest property and releases the component when removed.</p>
+<h2 id="control-search-and-categories">Control search and categories</h2>
+<p>Set <code>searchable</code> to display the built-in field or bind an external input to <code>globalFilter</code> and <code>onGlobalFilterChange</code>. To preserve folded groups across object selections, pass a set of <code>collapsedCategories</code> and replace that set in <code>onCategoryExpandedChange(category, expanded)</code>. Keep a separate set for unrelated schemas.</p>
+<h2 id="update-a-field-and-its-dependents-together">Update a field and its dependents together</h2>
+<p>Use the demo to change the option that controls whether a dependent setting appears. Update the value object first, then let the grid reevaluate that setting against the current values. Preserve the underlying key even when the displayed caption changes.</p>
+<p>If an editor shows an old value, inspect whether the callback committed it under the schema field ID. Confirm that the editor's value type matches what the field accepts.</p>
+</article><nav class="pagination" aria-label="More pages" data-region="pagination"><a class="turn" rel="prev" href="/fae-suite-showcase/grid/layout/"><span class="turn-content"><span class="turn-icon" aria-hidden="true">‹</span><span class="turn-label"><small>Previous</small><strong>Layout and export</strong></span></span></a></nav></main>
+<aside class="outline" data-outline><div class="side-inner"><details data-docs-outline open><summary>On this page</summary><nav aria-label="On this page"><a href="#define-the-schema" data-level="2">Define the schema</a><a href="#apply-an-edit" data-level="2">Apply an edit</a><a href="#choose-and-validate-an-editor" data-level="2">Choose and validate an editor</a><a href="#mount-a-custom-editor" data-level="2">Mount a custom editor</a><a href="#control-search-and-categories" data-level="2">Control search and categories</a><a href="#update-a-field-and-its-dependents-together" data-level="2">Update a field and its dependents together</a></nav></details></div></aside></div>
+
+</div><script id="docs-state" type="application/json">{"base":"/fae-suite-showcase/grid/","title":"FAE Grid","recipe":"manual","site":{},"pageLayout":{},"search":true,"pageId":"schema","hasHeadings":true}</script>
+<script type="module" src="/fae-suite-showcase/assets/reader-grid-VlQKsxuP.js"></script>
+</body></html>

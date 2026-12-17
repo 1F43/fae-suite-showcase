@@ -1,0 +1,1 @@
+import"./jsx-runtime-BcLLoXxo.js";import{reactExports as v0}from"./index-C01bxEy5.js";import{createTranslator as v1,resolveLocale as v2}from"./reader-B7bHN_f1.js";const v3=v0.createContext({...v2(),t:v1()});function v4(){return v0.useContext(v3)}export{v4 as useLocale};
