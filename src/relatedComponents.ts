@@ -1,6 +1,6 @@
-/** Provides related for suite showcase. */
+/** Finds related component guides for each catalog entry. */
 
-import { examples } from './src/catalog';
+import { examples } from './catalog';
 
 const groups = [
   ['data-grid', 'property-grid'],

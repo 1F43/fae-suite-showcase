@@ -42,7 +42,7 @@ const initialPreset = requestedPreset();
 function applyTheme(theme: ColorTheme) {
   setDemoTheme(document.documentElement, theme === 'light' ? 'light' : 'default');
 }
-const theme = embedded ? undefined : createDocsTheme(get('playground-theme'), '/docking/', {
+const theme = embedded ? undefined : createDocsTheme(get('playground-theme'), import.meta.env.BASE_URL + 'docking/', {
   onChange: applyTheme,
   legacyTheme() {
     try {

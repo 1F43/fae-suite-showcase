@@ -28,13 +28,13 @@ const browser = await chromium.launch({
   args: ['--disable-breakpad', '--disable-crash-reporter', '--disable-gpu-shader-disk-cache'],
 });
 async function checkArticles() {
-  const page = await browser.newPage({ baseURL: 'http://127.0.0.1:4400' });
+  const page = await browser.newPage({ baseURL: process.env.PREVIEW_URL || 'http://127.0.0.1:4400/' });
   page.setDefaultTimeout(8500);
   page.on('pageerror', error => errors.push(page.url() + ' ' + error.message));
   while (pending.length) {
     const { route, keys } = pending.shift();
     try {
-      await page.goto(route);
+      await page.goto(route.slice(1));
       const offsets = new Map();
       for (const key of keys) {
         if (key === 'preview-source') continue;

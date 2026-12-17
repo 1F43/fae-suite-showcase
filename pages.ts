@@ -11,7 +11,7 @@ import { libraryGuides } from './src/libraryGuides';
 import { guideRecipes } from './src/guideRecipes';
 import { componentSettings, publicTypeNotes } from './src/componentSettings';
 import { troubleshooting, usage } from './usage';
-import { related } from './related';
+import { related } from './src/relatedComponents';
 import { guideSources } from './guideSources';
 import { managers, terminalCommands } from './src/install';
 import { libraryNames } from './src/products';
@@ -147,10 +147,11 @@ function components(grid: boolean) {
 }
 
 export const titles = libraryNames;
-export const manualTitles = { ...titles, core: 'Core', advanced: 'Charts Advanced' } as const;
+export const manualTitles = { ...titles, core: 'Core' } as const;
 
-export async function generate(path: (file: string) => string, product: keyof typeof manualTitles) {
+export async function generate(path: (file: string) => string, product: keyof typeof manualTitles, siteBase: string) {
   const base = '/' + product + '/';
+  const readerBase = siteBase + product + '/';
   const title = manualTitles[product];
   const previews: Record<string, string> = {};
   const headerLinks: { label: string; href: string }[] = [];
@@ -208,14 +209,13 @@ export async function generate(path: (file: string) => string, product: keyof ty
       }
       case 'charts': return catalog('./charts', charts);
       case 'core': return catalog('core', { base, navigation: ['index'], examples: { state: 'page-size.ts' } });
-      case 'advanced': return catalog('advanced', { base, navigation: ['index'] });
     }
   }
   const space = await manual();
   space[0].title = title;
   const guides = guideSources(product, path);
   previews['view-source'] = previews['guide-files'] = path('src/viewSource.ts');
-  const details = product === 'advanced' ? undefined : packageGuides[product];
+  const details = packageGuides[product];
   if (details) {
     const guide = customPage(base + 'package/', 'Imports and SSR',
       'Choose which parts of ' + title + ' to load, what to render on the server and how to control styles and motion.',
@@ -264,13 +264,15 @@ export async function generate(path: (file: string) => string, product: keyof ty
     }
     page.html = page.html.replace(/<pre><code class="language-(?:sh|bash|shell)">(npm [^<]+)\n<\/code><\/pre>/g,
       (_, source) => terminal(source.replaceAll("&amp;", "&")));
-    const html = render(page, space, { title, base, headerLinks, logo }, false, new Set())
+    const html = render(page, space, { title, base: readerBase, headerLinks, logo }, false, new Set())
       .replace('></span></div></header>', '></span><a class="topbar-link ui-standard-button suite-back" href="/" aria-label="Back to suite">Back</a></div></header>')
       .replace('href="data:,"', 'href="' + logo + '"')
       .replace(title + ' · ' + title, title + ' · Documentation');
     if (pages.has(page.route)) throw Error('Duplicate route ' + page.route);
     pages.set(page.route, html);
-    for (const section of page.sections) index.push({ ...section, path: [page.group.label, ...section.path] });
+    for (const section of page.sections) {
+      index.push({ ...section, url: siteBase + section.url.slice(1), path: [page.group.label, ...section.path] });
+    }
   }
-  return { pages, search: buildSearchIndex(index), previews, guides, base };
+  return { pages, search: buildSearchIndex(index), previews, guides, base: readerBase };
 }

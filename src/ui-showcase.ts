@@ -39,7 +39,7 @@ function comparison(host: HTMLElement) {
   heading.textContent = 'Image comparison';
   const stage = host.appendChild(document.createElement('div'));
   const image = new Image();
-  const source = '/ui/photos/alpine-lake.jpg';
+  const source = import.meta.env.BASE_URL + 'ui/photos/alpine-lake.jpg';
   let disposed = false;
   let url: string | undefined;
   let stop: (() => void) | undefined;
@@ -109,7 +109,7 @@ export function mount(host: HTMLElement) {
       footer.className = 'ui-showcase-card-link';
       const card = createCard(stack, { content: body });
       const stop = example.mount(stage);
-      const link = createLink(footer, { href: '/ui/' + example.href + '/',
+      const link = createLink(footer, { href: import.meta.env.BASE_URL + 'ui/' + example.href + '/',
         label: example.label + ' docs', variant: 'quiet', underline: 'hover' });
       stops.push(() => { stop(); link.dispose(); card.dispose(); });
     }

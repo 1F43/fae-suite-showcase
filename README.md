@@ -11,7 +11,6 @@ Run the component demos and browse their source code in the same window.
 | Grid | Sort records and edit properties. |
 | Docking | Drag tabs, resize panels, and save a layout. |
 | Charts | Inspect time series, heatmaps, and 3D surfaces. |
-| [Charts Advanced](./advanced/docs/index.md) | Find access and build instructions for the private package. |
 | Docs | Read a guide with live examples and searchable navigation. |
 
 ## Run locally

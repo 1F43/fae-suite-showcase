@@ -8,8 +8,8 @@ import {
 import { mount as compare } from './comparison';
 
 const photos = [
-  { value: '/ui/photos/lake-braies.jpg', label: 'Lake Braies' },
-  { value: '/ui/photos/alpine-lake.jpg', label: 'Alpine lake' },
+  { value: import.meta.env.BASE_URL + 'ui/photos/lake-braies.jpg', label: 'Lake Braies' },
+  { value: import.meta.env.BASE_URL + 'ui/photos/alpine-lake.jpg', label: 'Alpine lake' },
 ];
 const initial = () => ({
   photo: photos[0].value, title: 'Dolomites', tint: 54, sun: true,

@@ -20,7 +20,7 @@ function gettingStarted(host: HTMLElement) {
       const icon = host.ownerDocument.createElement('img');
       icon.className = 'menu-mark';
       icon.loading = 'lazy';
-      icon.src = '/assets/' + id + '.svg';
+      icon.src = import.meta.env.BASE_URL + 'assets/' + id + '.svg';
       icon.alt = '';
       return { icon, label: navigation[id].name, action: () => location.assign(manual(id, navigation[id].start)) };
     }),
@@ -36,7 +36,7 @@ export function renderSite() {
       const product = navigation[id];
       const links = [{ label: 'Documentation', href: manual(id) }];
       if ('playground' in product) links.push({ label: 'Playground', href: manual(id, product.playground) });
-      return { label: product.name, href: '/products/' + id + '/', current: document.body.dataset.product === id, links };
+      return { label: product.name, href: import.meta.env.BASE_URL + 'products/' + id + '/', current: document.body.dataset.product === id, links };
     }),
   }).dispose];
   const startButton = document.querySelector<HTMLElement>('#start');

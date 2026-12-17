@@ -22,7 +22,7 @@ import { exampleOptions, liveOptionType, optionDeclarations } from './options.mj
 const examples = { ...toolbar, ...inputs, ...workspace, ...overlays, ...grids, ...additions, ...buttonControls, ...inputControls, ...overlayControls, ...composition, ...collectionControls, ...media };
 export const exampleIds = Object.keys(examples);
 export const usesNativeModel = id => Boolean(examples[id]?.native);
-const webRuntime = readFileSync(new URL('web-runtime.txt', import.meta.url), 'utf8').trim();
+const webRuntime = readFileSync(new URL('web-runtime.txt', import.meta.url), 'utf8').replaceAll('\r\n', '\n').trim();
 const indent = (source, count) => source.split('\n').map(line => line ? ' '.repeat(count) + line : '').join('\n');
 
 function applyOptions(setup, spec, live) {

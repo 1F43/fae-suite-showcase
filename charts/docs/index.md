@@ -8,8 +8,6 @@ icon: ChartIcon
 
 ## Get started
 
-Use the [Charts Advanced guide](/advanced/) for private package access and build instructions.
-
 The line chart uses Cartesian. Install Charts Core directly as well for the range navigator example on this page. The chart needs a visible container with a height when it first measures the canvas.
 
 ```sh

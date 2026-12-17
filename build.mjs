@@ -14,8 +14,15 @@ const here = import.meta.dirname;
 const path = file => resolve(here, file).replaceAll('\\', '/');
 const dist = path('dist');
 const dock = path('docking');
+const siteBase = process.env.SITE_BASE || '/';
+if (!/^\/(?:[\w.-]+\/)*$/.test(siteBase)) throw Error('Expected a site path with leading and trailing slashes');
 const output = (file, data) => {
   const target = resolve(dist, file);
+  if (siteBase !== '/' && file.endsWith('.html')) {
+    // Vite prefixes bundled assets. The manuals and landing pages also supply their own links.
+    data = data.replace(/(\s(?:href|src)="|content="0;url=)(\/(?!\/)[^"]*)/g,
+      (match, attribute, url) => url.startsWith(siteBase) ? match : attribute + siteBase + url.slice(1));
+  }
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, data);
 };
@@ -50,7 +57,7 @@ for (const dependency of Object.keys(dependencies)) {
 }
 readerAliases.push({ find: /^@fae-suite\/ui\/([a-z-]+)$/, replacement: installed('@fae-suite/ui') + '/dist/entries/$1.js' });
 
-const config = { configFile: false, cacheDir: path('.cache/vite'), logLevel: 'warn' };
+const config = { configFile: false, base: siteBase, cacheDir: path('.cache/vite'), logLevel: 'warn' };
 const pdfBuilds = new Map();
 function sharedPdf() {
   const entries = new Map();
@@ -72,7 +79,7 @@ function sharedPdf() {
       const entry = output.find(file => file.isEntry && file.exports.includes('jsPDF'));
       if (!entry) throw Error('Missing PDF export entry');
       entries.set(entry.fileName, output);
-      return { id: '/' + entry.fileName, external: 'absolute' };
+      return { id: siteBase + entry.fileName, external: 'absolute' };
     },
     generateBundle() {
       for (const files of entries.values()) {
@@ -103,7 +110,6 @@ const packageMarks = {
 
 function brand(product) {
   if (product === 'core') return path('marks/docs.svg');
-  if (product === 'advanced') return brand('charts');
   const asset = packageMarks[product];
   if (!asset) return path('marks/' + product + '.svg');
   const entry = alias.find(({ find }) => find.test(asset));
@@ -136,13 +142,14 @@ function previewModules(manuals, examples) {
     },
     transform(source, id) {
       if (!id.startsWith('\0showcase-')) return;
-      const body = source.replaceAll('/photos/', '/ui/photos/');
+      const prefix = id.endsWith('?source') ? '/' : siteBase;
+      const body = source.replaceAll('/photos/', prefix + 'ui/photos/');
       // Keep the original disclosure button sizing after the grid stylesheet loads.
       if (/^\0showcase-example:data-grid:\w+$/.test(id))
         return body + '\nimport "@fae-suite/core/accordion.css";';
       if (!/^\0showcase-example:(link|navigation-menu|preview-trigger):/.test(id)) return body;
       return body.replace(/#([\w-]+)\b/g, (original, slug) =>
-        examples.includes(slug) ? '/ui/' + slug + '/' : original);
+        examples.includes(slug) ? prefix + 'ui/' + slug + '/' : original);
     },
     load(id) {
       if (id === '\0component-loaders') return 'export default ' + loaders(examples, 'showcase-example-group');
@@ -205,7 +212,7 @@ function previewModules(manuals, examples) {
 const playgroundPaths = {
   name: 'docking-base', enforce: 'pre',
   transform(source, file) {
-    if (file === dock + '/catalog/preview.ts') return source.replaceAll(/'\/(playground|layouts|components)\.html/g, "'/docking/$1.html");
+    if (file === dock + '/catalog/preview.ts') return source.replaceAll(/'\/(playground|layouts|components)\.html/g, "'" + siteBase + "docking/$1.html");
     if (file === dock + '/ui.ts' || file === dock + '/main.ts') return source.replaceAll("'./docking/'", "'./'");
   },
 };
@@ -227,7 +234,7 @@ async function buildManuals(products, readerStyles) {
   const manuals = new Map();
   const components = new Set();
   for (const product of products) {
-    const manual = await generate(path, product);
+    const manual = await generate(path, product, siteBase);
     manuals.set(product, manual);
     for (const html of manual.pages.values())
       for (const match of html.matchAll(/data-component-id="([\w-]+)"/g)) components.add(match[1]);
@@ -254,7 +261,7 @@ async function buildManuals(products, readerStyles) {
 async function writeManual(product, { pages, search, base }, readerStyles, reader, files, angular) {
   for (const [route, html] of pages) {
     for (const [, href] of html.matchAll(/href="(\/[\w/-]+\/)(?:#[^"]*)?"/g)) {
-      if (href.startsWith(base) && !pages.has(href)) throw Error(route + ' links to missing page ' + href);
+      if (href.startsWith('/' + product + '/') && !pages.has(href)) throw Error(route + ' links to missing page ' + href);
     }
   }
   const styles = new Set();
