@@ -25,6 +25,13 @@ article > .live-example:has(.docs-example-info) { min-height: var(--docs-props-m
 .docs-example-actions output { font-variant-numeric: tabular-nums; }
 .docs-width-slider { flex: 1; min-width: var(--docs-props-width); }
 .install { margin-block: var(--panel-padding); }
+.install dd {
+  font: var(--font-size)/var(--line-height-body) var(--font-family-mono);
+  tab-size: 2;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.install dd > code { font: inherit; white-space: pre-wrap; }
 .install .install-help { margin-block: var(--space-4) 0; color: var(--text-secondary); }
 .reference-fallback h2 { font-size: var(--docs-section-size); }
 .reference-fallback dt, .install dt { font-weight: var(--font-weight-semibold); }
