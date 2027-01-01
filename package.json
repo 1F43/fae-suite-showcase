@@ -19,21 +19,21 @@
   ],
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node scripts/sync-packages.mjs && node build.mjs",
     "check:packages": "node check-packages.mjs",
     "check": "node check.mjs && node --test test/advanced.test.mjs",
     "check:examples": "node check-examples.mjs",
     "check:browser": "node check-browser.mjs",
     "test:browser": "node --test test/libraries.browser.test.mjs",
     "preview": "node preview.mjs",
-    "dev": "node build.mjs && node preview.mjs",
+    "dev": "node scripts/sync-packages.mjs && node build.mjs && node preview.mjs",
     "check:source": "node scripts/check-source.mjs",
     "prebuild": "node scripts/check-source.mjs",
     "check:bundles": "node check-bundles.mjs",
-    "demo:charts": "docs dev charts --port 4399",
-    "build:charts": "docs build charts",
-    "demo:timer": "docs dev docs/pocket-timer",
-    "build:timer": "docs build docs/pocket-timer",
+    "demo:charts": "node scripts/sync-packages.mjs && docs dev charts --port 4399",
+    "build:charts": "node scripts/sync-packages.mjs && docs build charts",
+    "demo:timer": "node scripts/sync-packages.mjs && docs dev docs/pocket-timer",
+    "build:timer": "node scripts/sync-packages.mjs && docs build docs/pocket-timer",
     "check:timer": "docs check docs/pocket-timer",
     "preview:timer": "docs preview docs/pocket-timer"
   },
@@ -69,5 +69,10 @@
     "typescript": "5.9.3",
     "vite": "6.4.6"
   },
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "overrides": {
+    "@fae-suite/core": "$@fae-suite/core",
+    "@fae-suite/ui": "$@fae-suite/ui",
+    "@fae-suite/charts-core": "$@fae-suite/charts-core"
+  }
 }

@@ -3,6 +3,9 @@ name: Deploy Showcase to GitHub Pages
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
 
 permissions:
   contents: read
@@ -14,7 +17,10 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.packages.outputs.deploy }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -25,20 +31,31 @@ jobs:
           cache: npm
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         id: pages
-      - run: npm ci
+      - name: Check published package versions
+        id: packages
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: node scripts/site-versions.mjs --check
       - name: Build and check the public site
+        if: steps.packages.outputs.deploy == 'true'
         env:
           SITE_BASE: ${{ steps.pages.outputs.base_path }}/
         run: |
+          node scripts/sync-packages.mjs --lock-only
+          npm ci
+          export SUITE_BUILD_LOCKED=true
           npm run build
           npm run check
           npm run check:packages
+          node scripts/site-versions.mjs --record
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.packages.outputs.deploy == 'true'
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write

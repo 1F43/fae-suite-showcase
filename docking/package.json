@@ -19,9 +19,9 @@
   ],
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build && npm run build:catalog",
-    "build:catalog": "docs build catalog && node -e \"require('node:fs').cpSync('catalog/dist/docs', 'dist/docking', { recursive: true })\"",
+    "dev": "node ../scripts/sync-packages.mjs && vite --host 127.0.0.1",
+    "build": "node ../scripts/sync-packages.mjs && tsc --noEmit && vite build && npm run build:catalog",
+    "build:catalog": "node ../scripts/sync-packages.mjs && docs build catalog && node -e \"require('node:fs').cpSync('catalog/dist/docs', 'dist/docking', { recursive: true })\"",
     "check:source": "node ../scripts/check-source.mjs",
     "prebuild": "node ../scripts/check-source.mjs"
   },
@@ -45,5 +45,9 @@
     "vite": "^6.4.6",
     "vue": "^3.5.47"
   },
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "overrides": {
+    "@fae-suite/core": "$@fae-suite/core",
+    "@fae-suite/ui": "$@fae-suite/ui"
+  }
 }
