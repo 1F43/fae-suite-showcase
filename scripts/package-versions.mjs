@@ -1,9 +1,9 @@
-/** Finds the public suite packages used by a site or a standalone example. */
+/** Finds stable suite releases for the public site. */
 
 import { readFileSync } from 'node:fs';
 
-const scope = '@fae-suite/core'.split('/')[0] + '/';
-export const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
+export const scope = '@fae-suite/core'.split('/')[0] + '/';
+const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
 export const names = Object.keys(manifest.dependencies).filter(name => name.startsWith(scope));
 
 async function latestVersion(name) {

@@ -19,9 +19,9 @@
   ],
   "type": "module",
   "scripts": {
-    "dev": "node ../scripts/sync-packages.mjs && vite --host 127.0.0.1",
-    "build": "node ../scripts/sync-packages.mjs && tsc --noEmit && vite build && npm run build:catalog",
-    "build:catalog": "node ../scripts/sync-packages.mjs && docs build catalog && node -e \"require('node:fs').cpSync('catalog/dist/docs', 'dist/docking', { recursive: true })\"",
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && npm run build:catalog",
+    "build:catalog": "docs build catalog && node -e \"require('node:fs').cpSync('catalog/dist/docs', 'dist/docking', { recursive: true })\"",
     "check:source": "node ../scripts/check-source.mjs",
     "prebuild": "node ../scripts/check-source.mjs"
   },

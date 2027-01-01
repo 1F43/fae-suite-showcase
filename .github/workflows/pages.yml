@@ -31,19 +31,17 @@ jobs:
           cache: npm
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         id: pages
-      - name: Check published package versions
+      - name: Prepare published packages for deployment
         id: packages
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
-        run: node scripts/site-versions.mjs --check
+        run: node scripts/site-versions.mjs --prepare
       - name: Build and check the public site
         if: steps.packages.outputs.deploy == 'true'
         env:
           SITE_BASE: ${{ steps.pages.outputs.base_path }}/
         run: |
-          node scripts/sync-packages.mjs --lock-only
           npm ci
-          export SUITE_BUILD_LOCKED=true
           npm run build
           npm run check
           npm run check:packages

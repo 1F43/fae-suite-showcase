@@ -1,33 +1,21 @@
-/** Refreshes published suite packages before a build without upgrading third-party dependencies. */
+/** Prepares the deployment lockfile using the versions selected by the site check. */
 
 import { execSync } from 'node:child_process';
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { manifest, names, publishedVersions } from './package-versions.mjs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { scope } from './package-versions.mjs';
 
-const scope = '@fae-suite/core'.split('/')[0] + '/';
-const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const lockFile = 'package-lock.json';
-const originalLock = readFileSync(lockFile, 'utf8');
-const locked = JSON.parse(originalLock).packages;
 
-// Keep tests and packing on the same versions resolved at the start of a release.
-const lockOnly = process.argv.includes('--lock-only');
-const versions = !lockOnly && process.env.SUITE_BUILD_LOCKED === 'true'
-  ? Object.fromEntries(names.map(name => [name, locked['node_modules/' + name].version]))
-  : await publishedVersions();
-const entries = Object.entries(versions);
-const install = 'npm install --ignore-scripts --no-audit --no-fund --prefer-online';
-
-function upToDate(packages) {
-  if (entries.some(([name, version]) => packages['node_modules/' + name]?.version !== version)) return false;
+function upToDate(packages, versions) {
+  if (Object.entries(versions).some(([name, version]) => packages['node_modules/' + name]?.version !== version)) return false;
   return Object.entries(packages).every(([path, pkg]) => {
     const name = path.split('node_modules/').at(-1);
     return !Object.hasOwn(versions, name) || pkg.version === versions[name];
   });
 }
 
-function checkLock(packages) {
-  if (!upToDate(packages)) throw Error('Could not resolve a single current version of each suite package.');
+function checkLock(locked, packages, versions) {
+  if (!upToDate(packages, versions)) throw Error('Could not resolve a single current version of each suite package.');
   for (const path of new Set([...Object.keys(locked), ...Object.keys(packages)])) {
     if (!path.includes('node_modules/') || path.split('node_modules/').at(-1).startsWith(scope)) continue;
     if (packages[path]?.version !== locked[path]?.version) {
@@ -36,38 +24,24 @@ function checkLock(packages) {
   }
 }
 
-function installed() {
-  return entries.every(([name, version]) => {
-    const file = 'node_modules/' + name + '/package.json';
-    return existsSync(file) && read(file).version === version;
-  });
-}
+export function syncPackages(versions) {
+  const originalLock = readFileSync(lockFile, 'utf8');
+  const locked = JSON.parse(originalLock).packages;
+  if (upToDate(locked, versions)) return;
 
-function installPackages() {
-  // A lock-only install can update npm's hidden cache before it replaces the actual files.
-  rmSync('node_modules/.package-lock.json', { force: true });
-  execSync(install + ' --no-save', { stdio: 'inherit' });
-  if (!installed()) throw Error('The installed suite packages do not match the latest releases.');
-}
-
-function refresh() {
   const source = readFileSync('package.json', 'utf8');
   try {
+    const manifest = JSON.parse(source);
     const deps = manifest.dependencies;
-    for (const [name, version] of entries) {
+    for (const [name, version] of Object.entries(versions)) {
       deps[name] = (deps[name].startsWith('^') ? '^' : '') + version;
     }
     writeFileSync('package.json', JSON.stringify(manifest, null, 2) + '\n');
-    execSync(install + ' --package-lock-only', { stdio: 'inherit' });
-    checkLock(read(lockFile).packages);
-    if (!lockOnly) installPackages();
+    execSync('npm install --package-lock-only --ignore-scripts --no-audit --no-fund --prefer-online', { stdio: 'inherit' });
+    checkLock(locked, JSON.parse(readFileSync(lockFile, 'utf8')).packages, versions);
   } catch (error) {
     writeFileSync('package.json', source);
     writeFileSync(lockFile, originalLock);
     throw error;
   }
 }
-
-if (!upToDate(locked)) refresh();
-else if (!lockOnly && !installed()) installPackages();
-console.log(entries.map(([name, version]) => name + '@' + version).join(', '));
