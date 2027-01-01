@@ -69,5 +69,10 @@
     "typescript": "5.9.3",
     "vite": "6.4.6"
   },
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "overrides": {
+    "@fae-suite/core": "$@fae-suite/core",
+    "@fae-suite/ui": "$@fae-suite/ui",
+    "@fae-suite/charts-core": "$@fae-suite/charts-core"
+  }
 }
